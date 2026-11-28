@@ -3,18 +3,25 @@ Build a simple sentence for each RxItem in the patient's language (Hindi or Punj
 data/rx/rx_templates.json, plus the morning / afternoon / night dose slots the patient screen
 and PDF show. Haryanvi patients get Hindi.
 
+The doctor sets how often by picking the times of day, written as a dose pattern:
+morning-afternoon-night, "1" for a dose and "0" for none ("1-0-1" = morning and night).
+
 Output example (hi):
-  "Paracetamol 500 mg की एक गोली, दिन में तीन बार, खाना खाने के बाद, 3 दिन तक।"
+  "Paracetamol 500 mg की एक गोली, दिन में तीन बार, सुबह, दोपहर और रात, खाना खाने के बाद, 3 दिन तक।"
 """
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 
 from ..paths import DATA_DIR
-from .rx_parse import RxItem
+from .rx_item import RxItem
 
-# Which times of day each frequency code covers: morning, afternoon, night.
+_PATTERN = re.compile(r"^([01])-([01])-([01])$")
+_SLOT_KEYS = ("morning", "afternoon", "night")
+
+# Fixed frequency codes saved by older builds, before the doctor could pick any pattern.
 _SLOTS: dict[str, tuple[bool, bool, bool]] = {
     "od": (True, False, False),
     "morning": (True, False, False),
@@ -37,9 +44,35 @@ def _t(lang: str) -> dict:
     return _all_templates()["pa" if lang == "pa" else "hi"]
 
 
+def _slots_of(frequency: str) -> tuple[bool, bool, bool]:
+    m = _PATTERN.match(frequency or "")
+    if m:
+        morning, afternoon, night = (d == "1" for d in m.groups())
+        return morning, afternoon, night
+    return _SLOTS.get(frequency or "", (False, False, False))
+
+
 def dose_slots(frequency: str) -> dict[str, bool]:
-    m, a, n = _SLOTS.get(frequency or "", (False, False, False))
+    m, a, n = _slots_of(frequency)
     return {"morning": m, "afternoon": a, "night": n}
+
+
+def frequency_text(frequency: str, lang: str = "hi") -> str:
+    """How often, in the patient's language: "दिन में दो बार, सुबह और रात" for "1-0-1"."""
+    t = _t(lang)
+    if not _PATTERN.match(frequency or ""):
+        return t["frequency"].get(frequency or "", "")
+    on = [key for key, taken in zip(_SLOT_KEYS, _slots_of(frequency)) if taken]
+    if not on:
+        return ""
+    p = t["pattern"]
+    times = p["times"][str(len(on))]
+    # The time said last (or alone) carries the postposition: "सुबह और रात को", "ਸਵੇਰੇ ਅਤੇ ਦੁਪਹਿਰ ਨੂੰ".
+    last = p["last"][on[-1]]
+    if len(on) == 1:
+        return f"{times}, {last}"
+    words = [p["slot"][key] for key in on[:-1]]
+    return f"{times}, {', '.join(words)} {p['and']} {last}"
 
 
 def duration_text(item: RxItem, lang: str = "en") -> str:
@@ -58,9 +91,6 @@ def duration_text(item: RxItem, lang: str = "en") -> str:
 
 def explain_item(item: RxItem, lang: str = "hi") -> str:
     """One sentence for a single RxItem in the patient's language."""
-    if item.parse_error:
-        return f"[{item.original_line}]"
-
     t = _t(lang)
     form = t["form"].get(item.form, item.form)
     count = t["count"].get(item.dose_count, item.dose_count)
@@ -70,8 +100,9 @@ def explain_item(item: RxItem, lang: str = "hi") -> str:
         name_part = f"{name_part} {item.strength}"
 
     parts: list[str] = [f"{name_part} {t['of']} {count} {form}"]
-    if item.frequency and t["frequency"].get(item.frequency):
-        parts.append(t["frequency"][item.frequency])
+    freq = frequency_text(item.frequency, lang)
+    if freq:
+        parts.append(freq)
     if item.timing and t["timing"].get(item.timing):
         parts.append(t["timing"][item.timing])
     if item.duration_days:

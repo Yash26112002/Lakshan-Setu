@@ -5,7 +5,7 @@ from sqlmodel import Session as DbSession, select
 
 from ..models import Finding, Session as PatientSession, Utterance
 from ..schemas import History, TranscriptEntry
-from ..views import chief_complaint, finding_out
+from ..views import as_utc, chief_complaint, finding_out
 
 
 def build_history(db: DbSession, patient_session: PatientSession) -> History:
@@ -27,7 +27,7 @@ def build_history(db: DbSession, patient_session: PatientSession) -> History:
         asked_for_medicine=patient_session.asked_for_medicine,
         transcript=[
             TranscriptEntry(
-                at=u.created_at.strftime("%H:%M"),
+                at=as_utc(u.created_at),
                 text=u.text_original,
                 source=u.source,
                 english_gist=u.english_gist,

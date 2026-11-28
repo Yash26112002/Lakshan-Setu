@@ -5,8 +5,8 @@ Session status lifecycle (patient visit):
   intake      patient is speaking or typing at the kiosk
   waiting     patient pressed "send to doctor"; in the doctor's queue
   in_consult  a doctor opened the visit
-  done        doctor sent the prescription to the patient
-  seen        doctor closed the visit without a prescription
+  done        doctor sent the prescription to the patient (the only way a visit closes)
+  seen        legacy: closed without a prescription by older builds; no longer set
 """
 from __future__ import annotations
 
@@ -119,7 +119,7 @@ class Prescription(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
     session_id: int = Field(foreign_key="sessions.id")
-    dictation_en: str = ""
+    dictation_en: str = ""      # legacy column, unused: kept so old SQLite files still insert
     items_json: str = "[]"
     explanation_hi: str = ""
     explanation_pa: str = ""

@@ -85,6 +85,8 @@ export const pa: Strings = {
     sendError: "ਜਵਾਬ ਨਹੀਂ ਭੇਜ ਸਕੇ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", // TODO verify
     sending: "ਭੇਜ ਰਹੇ ਹਾਂ…", // TODO verify
     answerLabel: "ਮਾਈਕ ਦਬਾ ਕੇ ਜਵਾਬ ਬੋਲੋ", // TODO verify
+    chooseAnswer: "ਜਵਾਬ ਚੁਣੋ", // TODO verify
+    orSpeak: "ਜਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਜਵਾਬ ਬੋਲੋ", // TODO verify
   },
   done: {
     thanks: (name: string): string =>

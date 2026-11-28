@@ -1,6 +1,5 @@
 """
 Prescription / explain-back:
-  POST /api/sessions/{id}/rx           doctor: parse dictation into medicine rows
   POST /api/doctor/rx/preview          doctor: Hindi lines + dose slots for rows being edited
   POST /api/sessions/{id}/rx/approve   doctor: send the prescription to the patient
   GET  /api/sessions/{id}/rx           patient: 404 until the doctor sends it
@@ -19,15 +18,13 @@ from ..db import get_session
 from ..models import Doctor, Prescription, Session as PatientSession
 from ..pipeline.consult import load_advice
 from ..pipeline.rx_explain import explain_items
-from ..pipeline.rx_parse import RxItem, parse_dictation
+from ..pipeline.rx_item import RxItem
 from ..schemas import (
     PrescriptionOut,
     RxApproveRequest,
     RxApproveResponse,
     RxItemSchema,
     RxLineOut,
-    RxParseRequest,
-    RxParseResponse,
     RxPreviewRequest,
 )
 from ..views import approved_prescription, prescription_out, rx_line
@@ -48,35 +45,6 @@ def _get_or_create(db: DbSession, session_id: int) -> Prescription:
     if rx is None:
         rx = Prescription(session_id=session_id)
     return rx
-
-
-@router.post("/sessions/{session_id}/rx", response_model=RxParseResponse, status_code=200)
-def rx_parse(
-    session_id: int,
-    body: RxParseRequest,
-    db: DbSession = Depends(get_session),
-    _doctor: Doctor = Depends(current_doctor),
-) -> RxParseResponse:
-    items = parse_dictation(body.dictation_en)
-    if not items:
-        raise HTTPException(status_code=422, detail="Could not find any medicine in the dictation")
-
-    explanation = explain_items(items, "hi")
-    explanation_pa = explain_items(items, "pa")
-    rx = _get_or_create(db, session_id)
-    rx.dictation_en = body.dictation_en
-    rx.items_json = _items_to_json(items)
-    rx.explanation_hi = explanation
-    rx.explanation_pa = explanation_pa
-    rx.approved_at = None
-    db.add(rx)
-    db.commit()
-
-    return RxParseResponse(
-        items=[RxItemSchema(**asdict(i)) for i in items],
-        explanation_hi=explanation,
-        explanation_pa=explanation_pa,
-    )
 
 
 @router.post("/doctor/rx/preview", response_model=list[RxLineOut])

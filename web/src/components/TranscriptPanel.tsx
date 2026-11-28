@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { PatientLang } from "@/lib/types";
+import { clockTime } from "@/lib/utils";
 
 interface TranscriptEntry {
+  /** UTC timestamp (ISO 8601). */
   at: string;
   text: string;
   source: string;
@@ -44,7 +46,7 @@ export function TranscriptPanel({ transcript, language }: TranscriptPanelProps) 
               >
                 <div className="flex gap-4 px-4 py-2.5 text-sm">
                   <span className="text-xs text-ink-muted font-mono whitespace-nowrap pt-0.5 w-12 shrink-0">
-                    {t.at}
+                    {clockTime(t.at)}
                   </span>
                   <div className="flex-1 min-w-0">
                     <div lang={language === "pa" ? "pa" : "hi"} className="font-devanagari text-ink leading-relaxed">

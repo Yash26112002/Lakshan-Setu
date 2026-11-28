@@ -115,18 +115,20 @@ async def answer_doctor_question(
         if not any(o.get("code") == body.code for o in options):
             raise HTTPException(status_code=422, detail="Unknown option")
         q.answer_code = body.code
-        q.answer_text = option_label(options, body.code, "hi")
+        q.answer_text = option_label(options, body.code, ps.language)
         q.answer_en = option_label(options, body.code, "en")
     elif text:
         q.answer_text = text
         code = resolve_answer(q.kind, options, text)
         if code:
             q.answer_code = code
-        # The answer can mention new symptoms: record them too.
-        turn = process_utterance(db, ps, text, source=body.source, in_consult=True)
         # Always give the doctor a full English rendering of what the patient said,
         # not just a short Yes/No label, so the detail is not lost.
-        gist = await translate(text, sarvam_code(ps.language), "en-IN")
+        translation = await translate(text, sarvam_code(ps.language), "en-IN")
+        # The answer can mention new symptoms: record them too. The transcript line
+        # carries the same English as every other line the patient spoke.
+        turn = process_utterance(db, ps, text, source=body.source, english_gist=translation, in_consult=True)
+        gist = translation
         if not gist and code:
             gist = option_label(options, code, "en")
         if not gist and turn.matches:

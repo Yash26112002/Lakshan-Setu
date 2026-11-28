@@ -87,20 +87,17 @@ export const site = {
   founders: [
     {
       name: "Yash Sangwan",
-      role: "Co-founder, voice pipeline and word matching",
-      // Fill in your own background. Template:
-      // "[Course / job, college / company]. [One thing you built before]. [One line on why
-      //  patients' words getting lost in a short consult matters to you.]"
-      bio: "Replace this with your background: where you study or work, and what you built before. Add one line on why patients' words getting lost matters to you.",
+      role: "Application developer",
+      bio: "",
       photo: "/founders/yash.jpg",
       linkedin: "",
       github: "",
     },
     {
-      name: "Founder Two",
-      role: "Co-founder, product and doctor experience",
-      bio: "Replace this with your teammate's background and what they owned in Lakshan Setu: the doctor screens, the prescription flow, the demo.",
-      photo: "/founders/founder-2.jpg",
+      name: "Pradyumn Bagry",
+      role: "Application developer",
+      bio: "",
+      photo: "/founders/pradyumn.jpg",
       linkedin: "",
       github: "",
     },

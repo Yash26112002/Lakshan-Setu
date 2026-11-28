@@ -25,6 +25,26 @@ Smallest sensible assumptions made while building Phase 1 (red flags and follow-
 - Browser speech: `browserStt.ts` and the `speechSynthesis` branch of `speak.ts`. The runtime LLM translation path (`_llm` and the `LLM_*` settings).
 - The "Not matched in the lexicon" section and its `not_understood` data (already removed from the doctor's screen).
 - Patient screens no longer show Yes/No or choice buttons; the patient answers the doctor's questions by voice or by typing. The answer endpoint still accepts a tapped option code.
+- "Close without prescription" on the consult screen and `POST /api/doctor/sessions/{id}/seen`. A visit now closes only when the doctor sends a prescription. Visits that older builds closed this way keep the `seen` status and still show as closed.
+- The "Yes / No buttons" / "Spoken answer" toggle for the doctor's own questions. It confused more than it helped. The doctor types or speaks a custom question, and the patient answers it by speaking or typing (`kind` is always `free`; a `kind` sent by an old screen is ignored).
+- Prescription dictation: the "Dictate or paste" box, its mic, "Fill rows from dictation", `POST /api/sessions/{id}/rx` and `pipeline/rx_parse.py`. The doctor fills the medicine rows by hand. `RxItem` moved to `pipeline/rx_item.py` without `parse_error` / `original_line`; old saved prescriptions that still carry those keys load as before. `Prescription.dictation_en` stays as an unused legacy column so old SQLite files still insert.
+
+## Answering the doctor's questions
+
+- Ready-made Yes/No and choice questions show big option buttons on the patient's screen. The patient can tap one, or still speak or type. The doctor's own questions show only the mic and the text box.
+- A tapped answer is stored in the patient's language (Punjabi label for Punjabi patients) with the English label for the doctor.
+- A spoken or typed answer is translated once. The same English goes on the question card and on its line in the full transcript, so every transcript line has an English gist, not only the lines from before the doctor's questions.
+
+## Dose pattern
+
+- The doctor picks the times of day for each medicine by tapping morning, afternoon and night, so any combination works (1-0-0, 0-1-0, 1-1-0, …). The buttons read as the usual 1-0-1 pattern. At least one time stays on.
+- `frequency` holds the pattern itself (`"1-0-1"`). `rx_explain.py` turns it into the patient's sentence from the `pattern` section of `data/rx/rx_templates.json`: "दिन में दो बार, सुबह और रात को" / "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ, ਸਵੇਰੇ ਅਤੇ ਰਾਤ ਨੂੰ". The patient's screen, the preview and the PDF use the same three slots.
+- The old fixed codes (`od`, `bd`, `tds`, `qid`, `at_night`, …) still read as before, so prescriptions saved by older builds are unchanged.
+- "4 times a day" (1-1-1-1) is no longer offered. It only ever showed as three slots on the patient's screen and the PDF.
+
+## Times
+
+The server stores and sends every time as UTC. The doctor's screen shows each one as a 24-hour "HH:MM" in its own local time zone (`clockTime` in `web/src/lib/utils.ts`). The transcript used to send a bare "HH:MM" formatted on the server in UTC, so it read 5:30 behind in India. The PDF slip prints IST.
 
 ## Queue order
 

@@ -121,7 +121,6 @@ class AskQuestionRequest(BaseModel):
     template_id: Optional[str] = None
     text_en: Optional[str] = None
     text_hi: Optional[str] = None
-    kind: str = Field(default="free", pattern="^(yes_no|choice|free)$")
 
 
 class ConsultQuestionOut(BaseModel):
@@ -185,7 +184,7 @@ class FindingOut(BaseModel):
 
 
 class TranscriptEntry(BaseModel):
-    at: str
+    at: datetime  # UTC; the screen shows it in local time
     text: str
     source: str
     english_gist: Optional[str] = None
@@ -230,18 +229,6 @@ class RxItemSchema(BaseModel):
     timing: str = ""
     duration_days: Optional[int] = None
     duration_weeks: Optional[int] = None
-    parse_error: bool = False
-    original_line: str = ""
-
-
-class RxParseRequest(BaseModel):
-    dictation_en: str
-
-
-class RxParseResponse(BaseModel):
-    items: list[RxItemSchema]
-    explanation_hi: str
-    explanation_pa: str = ""
 
 
 class AdviceItem(BaseModel):

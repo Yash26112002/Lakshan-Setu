@@ -224,14 +224,6 @@ export interface RxItem {
   timing: string;
   duration_days: number | null;
   duration_weeks: number | null;
-  parse_error: boolean;
-  original_line: string;
-}
-
-export interface RxParseResponse {
-  items: RxItem[];
-  explanation_hi: string;
-  explanation_pa: string;
 }
 
 export interface RxApproveRequest {

@@ -1,6 +1,8 @@
 """Full end-to-end API tests with no environment variables (typing-only mode)."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
@@ -120,10 +122,15 @@ def test_full_patient_to_doctor_flow(client: TestClient) -> None:
     ).json()
     assert patched["duration"] == "since 8 am"
 
-    seen = client.post(f"/api/doctor/sessions/{s2['id']}/seen", headers=doc).json()
-    assert seen == {"ok": True}
+    # A visit closes only with a prescription: there is no "close without one" endpoint.
+    assert client.post(f"/api/doctor/sessions/{s2['id']}/seen", headers=doc).status_code in (404, 405)
     queue_after = client.get("/api/doctor/queue", headers=doc).json()
-    assert all(entry["id"] != s2["id"] for entry in queue_after)
+    assert any(entry["id"] == s2["id"] for entry in queue_after)
+
+    # Transcript times are full UTC timestamps, so each screen shows its own local time.
+    at = datetime.fromisoformat(hist["transcript"][0]["at"].replace("Z", "+00:00"))
+    assert at.utcoffset() == timedelta(0)
+    assert abs(datetime.now(timezone.utc) - at) < timedelta(minutes=5)
 
 
 def test_patient_state_shape(client: TestClient) -> None:
@@ -148,11 +155,13 @@ def test_openapi_docs_lists_endpoints(client: TestClient) -> None:
         "/api/doctor/queue",
         "/api/doctor/sessions/{session_id}",
         "/api/doctor/findings/{finding_id}",
-        "/api/doctor/sessions/{session_id}/seen",
         "/api/stt",
         "/api/tts",
     }
     assert expected.issubset(paths)
+    assert "/api/doctor/sessions/{session_id}/seen" not in paths
+    # The prescription is filled in by hand: no endpoint turns a dictation into medicine rows.
+    assert "post" not in schema["paths"].get("/api/sessions/{session_id}/rx", {})
     assert not any("follow-ups" in p for p in paths)
 
 

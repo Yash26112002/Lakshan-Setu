@@ -23,7 +23,6 @@ export function AskPanel({
   askedTemplateTexts: Set<string>;
 }) {
   const queryClient = useQueryClient();
-  const [kind, setKind] = useState<"yes_no" | "free">("yes_no");
   const [textHi, setTextHi] = useState("");
   const [textEn, setTextEn] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -137,7 +136,7 @@ export function AskPanel({
           className="mt-3 flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
-            ask.mutate({ text_hi: textHi.trim() || undefined, text_en: textEn.trim() || undefined, kind });
+            ask.mutate({ text_hi: textHi.trim() || undefined, text_en: textEn.trim() || undefined });
           }}
         >
           <textarea
@@ -182,26 +181,7 @@ export function AskPanel({
           {!config?.translate && (
             <p className="text-[13px] text-ink-faint">English questions also need a Sarvam key. Write the question in Hindi instead.</p>
           )}
-          <div className="flex items-center justify-between gap-3">
-            <div role="radiogroup" aria-label="How the patient answers" className="inline-flex rounded-xl border border-line bg-paper p-1 text-[14px] font-semibold">
-              {(
-                [
-                  ["yes_no", "Yes / No buttons"],
-                  ["free", "Spoken answer"],
-                ] as const
-              ).map(([k, label]) => (
-                <button
-                  key={k}
-                  type="button"
-                  role="radio"
-                  aria-checked={kind === k}
-                  onClick={() => setKind(k)}
-                  className={cn("rounded-lg px-3 py-1.5", kind === k ? "bg-stamp text-white" : "text-ink-muted hover:text-ink")}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+          <div className="flex justify-end">
             <Button type="submit" disabled={busy || (!textHi.trim() && !textEn.trim())}>
               {ask.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               Ask

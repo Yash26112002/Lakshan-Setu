@@ -16,7 +16,7 @@ from .models import (
 )
 from .pipeline.lexicon import may_mean_labels
 from .pipeline.rx_explain import dose_slots, duration_text, explain_item, explain_items, follow_up_text, timing_text
-from .pipeline.rx_parse import RxItem
+from .pipeline.rx_item import RxItem
 from .schemas import (
     AdviceItem,
     ConsultQuestionOut,

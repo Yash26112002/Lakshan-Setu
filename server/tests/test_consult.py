@@ -1,6 +1,7 @@
 """The live consult loop: patient sends -> doctor asks -> patient answers -> prescription + PDF."""
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 
 from tests.test_api import _doctor_headers, client  # noqa: F401  (pytest fixture)
@@ -81,12 +82,13 @@ def test_full_consult_loop(client: TestClient) -> None:
     assert hist["questions"][0]["answer_code"] == "no"
     assert hist["questions"][0]["answer_en"] == "No"
 
-    # Custom question in Hindi (works with no keys), spoken free answer
+    # Custom question in Hindi (works with no keys): always answered by speaking or typing
     q2 = client.post(
         f"/api/doctor/sessions/{sid}/questions",
-        json={"text_hi": "खाना कितना खा रहे हो?", "kind": "free"},
+        json={"text_hi": "खाना कितना खा रहे हो?"},
         headers=doc,
     ).json()
+    assert (q2["kind"], q2["options"]) == ("free", [])
     client.post(f"/api/sessions/{sid}/questions/{q2['id']}/answer", json={"text": "जी उचटता है, भूख नहीं लगती"})
     hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
     assert hist["questions"][1]["answer_text"].startswith("जी उचटता")
@@ -94,7 +96,7 @@ def test_full_consult_loop(client: TestClient) -> None:
 
     # English-only custom question needs a Sarvam key -> clear 422 without one
     en_only = client.post(
-        f"/api/doctor/sessions/{sid}/questions", json={"text_en": "Any cough?", "kind": "yes_no"}, headers=doc
+        f"/api/doctor/sessions/{sid}/questions", json={"text_en": "Any cough?"}, headers=doc
     )
     assert en_only.status_code == 422
 
@@ -143,6 +145,49 @@ def test_yes_answer_is_only_recorded(client: TestClient) -> None:
     assert state["status"] == "in_consult"
     hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
     assert hist["questions"][0]["answer_code"] == "yes"
+
+
+def test_custom_question_ignores_an_old_yes_no_kind(client: TestClient) -> None:
+    """There is no Yes/No toggle for the doctor's own questions any more: a stale screen sending one gets a spoken question."""
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    client.post(f"/api/sessions/{sid}/finish")
+    q = client.post(
+        f"/api/doctor/sessions/{sid}/questions", json={"text_hi": "खांसी है?", "kind": "yes_no"}, headers=doc
+    ).json()
+    assert (q["kind"], q["options"]) == ("free", [])
+
+
+def test_spoken_answer_gets_an_english_gist_in_the_transcript(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Answers to the doctor's questions read in English in the full transcript, like the first lines."""
+    from app.routers import sessions as sessions_router
+
+    async def fake_translate(text: str, source: str, target: str) -> str:
+        return {"मुझे बुखार है": "I have fever", "हाँ जी, रात को पसीना आता है": "Yes, I sweat at night"}[text]
+
+    monkeypatch.setattr(sessions_router, "translate", fake_translate)
+    doc = _doctor_headers(client)
+    sid = _new_patient(client, "रमेश", 54)
+    client.post(f"/api/sessions/{sid}/utterances", json={"text": "मुझे बुखार है", "source": "typed"})
+    client.post(f"/api/sessions/{sid}/finish")
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "sweating"}, headers=doc).json()
+    client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"text": "हाँ जी, रात को पसीना आता है"})
+
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert [t["english_gist"] for t in hist["transcript"]] == ["I have fever", "Yes, I sweat at night"]
+    assert hist["questions"][0]["answer_en"] == "Yes, I sweat at night"
+
+
+def test_tapped_answer_is_kept_in_the_patients_language(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ", "age": 45, "language": "pa"}).json()["id"]
+    client.post(f"/api/sessions/{sid}/finish")
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "fever"}, headers=doc).json()
+    client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"code": "no"})
+    answered = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()["questions"][0]
+    assert (answered["answer_code"], answered["answer_text"], answered["answer_en"]) == ("no", "ਨਹੀਂ", "No")
 
 
 def test_session_language_is_stored_and_validated(client: TestClient) -> None:
@@ -314,3 +359,41 @@ def test_gurmukhi_font_covers_every_punjabi_string_the_slip_can_print() -> None:
 
     chars = {c for t in [*strings(rx), *advice, *strings(_TEXT["pa"])] for c in t if not c.isspace()}
     assert not {c for c in chars if ord(c) not in cmap}
+
+
+def test_any_dose_pattern_the_doctor_picks(client: TestClient) -> None:
+    """The doctor taps morning / afternoon / night; "0-1-1" was not one of the old fixed buttons."""
+    doc = _doctor_headers(client)
+    item = {"medicine": "Cetirizine", "strength": "10 mg", "dose_count": "1", "form": "tablet",
+            "frequency": "0-1-1", "timing": "after_food", "duration_days": 5}
+    line = client.post("/api/doctor/rx/preview", json={"items": [item]}, headers=doc).json()[0]
+    assert line["slots"] == {"morning": False, "afternoon": True, "night": True}
+    assert line["explain_hi"] == "Cetirizine 10 mg की एक गोली, दिन में दो बार, दोपहर और रात को, खाना खाने के बाद, 5 दिन तक।"
+    assert "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ, ਦੁਪਹਿਰ ਅਤੇ ਰਾਤ ਨੂੰ" in line["explain_pa"]
+
+    sid = _new_patient(client)
+    client.post(f"/api/sessions/{sid}/finish")
+    sent = client.post(f"/api/sessions/{sid}/rx/approve", json={"items": [item], "advice_codes": []}, headers=doc)
+    assert sent.status_code == 200, sent.text
+    rx = client.get(f"/api/sessions/{sid}/state").json()["prescription"]
+    assert rx["items"][0]["frequency"] == "0-1-1"
+    assert rx["items"][0]["slots"] == {"morning": False, "afternoon": True, "night": True}
+    assert client.get(f"/api/sessions/{sid}/prescription.pdf").status_code == 200
+
+
+def test_dose_pattern_wording_for_every_combination() -> None:
+    from itertools import product
+
+    from app.pipeline.rx_explain import dose_slots, frequency_text
+
+    for bits in product("01", repeat=3):
+        pattern = "-".join(bits)
+        slots = dose_slots(pattern)
+        assert [slots["morning"], slots["afternoon"], slots["night"]] == [b == "1" for b in bits]
+        for lang in ("hi", "pa"):
+            assert bool(frequency_text(pattern, lang)) == ("1" in bits), (pattern, lang)
+    assert frequency_text("1-0-0", "hi") == "दिन में एक बार, सुबह"
+    assert frequency_text("1-1-1", "hi") == "दिन में तीन बार, सुबह, दोपहर और रात को"
+    # Codes saved by older builds still read the same.
+    assert frequency_text("tds", "hi") == "दिन में तीन बार"
+    assert dose_slots("bd") == {"morning": True, "afternoon": False, "night": True}

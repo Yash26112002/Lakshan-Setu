@@ -93,6 +93,12 @@ def resolve_answer(kind: str, options: list[dict[str, Any]], text: str) -> Optio
 
 
 def option_label(options: list[dict[str, Any]], code: str, lang: str = "en") -> str:
-    key = "label_en" if lang == "en" else "label_hi"
+    """An option's label in English, Punjabi, or Hindi (also used for Haryanvi)."""
     opt = next((o for o in options if o.get("code") == code), None)
-    return str(opt.get(key, code)) if opt else code
+    if not opt:
+        return code
+    if lang == "en":
+        return str(opt.get("label_en") or code)
+    if lang == "pa" and opt.get("label_pa"):
+        return str(opt["label_pa"])
+    return str(opt.get("label_hi") or code)

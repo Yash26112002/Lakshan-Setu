@@ -1,13 +1,11 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Mic, Moon, Plus, Send, Square, Sun, Sunrise, Trash2, Wand2 } from "lucide-react";
-import { VoiceOffNote } from "@/components/VoiceOffNote";
+import { Loader2, Moon, Plus, Send, Sun, Sunrise, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { adviceText, explainText, rxLang } from "@/lib/rxText";
-import type { AdviceItem, PatientLang, RxItem, RxLine, RxParseResponse } from "@/lib/types";
+import type { AdviceItem, PatientLang, RxItem, RxLine } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { useDictation } from "@/lib/voice/useDictation";
 
 const COMMON_MEDICINES = [
   "Paracetamol", "Ibuprofen", "Diclofenac", "Pantoprazole", "Omeprazole", "Ranitidine", "Ondansetron",
@@ -16,13 +14,62 @@ const COMMON_MEDICINES = [
   "Telmisartan", "Atorvastatin", "ORS", "Calcium", "Vitamin D3", "Iron and Folic Acid", "Multivitamin",
 ];
 
-const PATTERNS: Array<{ code: string; pattern: string; label: string }> = [
-  { code: "od", pattern: "1-0-0", label: "Once" },
-  { code: "bd", pattern: "1-0-1", label: "Twice" },
-  { code: "tds", pattern: "1-1-1", label: "Thrice" },
-  { code: "qid", pattern: "1-1-1-1", label: "4 times" },
-  { code: "at_night", pattern: "0-0-1", label: "Night" },
-];
+// The dose pattern is morning-afternoon-night, "1" for a dose and "0" for none: "1-0-1".
+const SLOTS = [
+  { name: "morning", Icon: Sunrise },
+  { name: "afternoon", Icon: Sun },
+  { name: "night", Icon: Moon },
+] as const;
+const TIMES_A_DAY = ["", "Once a day", "Twice a day", "Thrice a day"];
+
+function slotsOf(frequency: string): boolean[] {
+  const digits = frequency.split("-");
+  return digits.length === 3 ? digits.map((d) => d === "1") : [true, false, true];
+}
+
+function patternOf(slots: boolean[]): string {
+  return slots.map((on) => (on ? "1" : "0")).join("-");
+}
+
+/** Tap a time of day to give or skip the dose then. At least one stays on. */
+function DosePattern({ frequency, onChange }: { frequency: string; onChange: (frequency: string) => void }) {
+  const slots = slotsOf(frequency);
+  const count = slots.filter(Boolean).length;
+  const when = SLOTS.filter((_, k) => slots[k]).map((s) => s.name);
+  return (
+    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <div role="group" aria-label="Dose pattern: morning, afternoon, night" className="flex items-center gap-1">
+        {SLOTS.map(({ name, Icon }, k) => {
+          const on = slots[k];
+          const onlyOne = on && count === 1;
+          return (
+            <Fragment key={name}>
+              {k > 0 && <span aria-hidden="true" className="font-bold text-ink-faint">-</span>}
+              <button
+                type="button"
+                aria-pressed={on}
+                aria-label={`Dose in the ${name}`}
+                title={onlyOne ? "At least one time of day" : `${on ? "No dose" : "Dose"} in the ${name}`}
+                disabled={onlyOne}
+                onClick={() => onChange(patternOf(slots.map((s, i) => (i === k ? !s : s))))}
+                className={cn(
+                  "tabular flex h-9 items-center gap-1 rounded-lg border px-2.5 text-[15px] font-bold disabled:cursor-not-allowed",
+                  on ? "border-stamp bg-stamp text-white" : "border-line text-ink-faint hover:border-stamp/40 hover:text-ink"
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {on ? "1" : "0"}
+              </button>
+            </Fragment>
+          );
+        })}
+      </div>
+      <span className="text-[13px] text-ink-muted">
+        {TIMES_A_DAY[count]}: {when.join(", ")}
+      </span>
+    </div>
+  );
+}
 
 const TIMINGS = [
   { value: "after_food", label: "After food" },
@@ -49,12 +96,10 @@ function emptyItem(): RxItem {
     strength: "",
     dose_count: "1",
     form: "tablet",
-    frequency: "bd",
+    frequency: "1-0-1",
     timing: "after_food",
     duration_days: 5,
     duration_weeks: null,
-    parse_error: false,
-    original_line: "",
   };
 }
 
@@ -86,7 +131,6 @@ export function PrescribePanel({
   const [customAdvice, setCustomAdvice] = useState("");
   const [followUp, setFollowUp] = useState<number | null>(null);
   const [notes, setNotes] = useState("");
-  const [dictation, setDictation] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const { data: adviceOptions = [] } = useQuery<AdviceItem[]>({
@@ -102,18 +146,6 @@ export function PrescribePanel({
     queryFn: () => api.post<RxLine[]>("/doctor/rx/preview", { items: debounced }),
     enabled: debounced.length > 0,
     placeholderData: (prev) => prev,
-  });
-
-  const mic = useDictation("en", (t) => setDictation((prev) => (prev.trim() ? `${prev.trim()}. ${t}` : t)));
-
-  const parse = useMutation({
-    mutationFn: (text: string) => api.post<RxParseResponse>(`/sessions/${sessionId}/rx`, { dictation_en: text }),
-    onSuccess: (res) => {
-      setItems((prev) => [...prev.filter((i) => i.medicine.trim()), ...res.items]);
-      setDictation("");
-      setError(null);
-    },
-    onError: (e: Error) => setError(e.message),
   });
 
   const send = useMutation({
@@ -135,56 +167,10 @@ export function PrescribePanel({
   });
 
   const update = (idx: number, patch: Partial<RxItem>) =>
-    setItems((prev) => prev.map((it, i) => (i === idx ? { ...it, ...patch, parse_error: false } : it)));
+    setItems((prev) => prev.map((it, i) => (i === idx ? { ...it, ...patch } : it)));
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Dictation */}
-      <section>
-        <label htmlFor="rx-dictate" className="text-[14px] font-semibold text-ink-muted">
-          Dictate or paste, then fill the rows
-        </label>
-        <div className="mt-2 flex gap-2">
-          <textarea
-            id="rx-dictate"
-            rows={2}
-            value={dictation}
-            onChange={(e) => setDictation(e.target.value)}
-            placeholder="Paracetamol 500 one tablet three times a day after food for 3 days"
-            className="field min-h-[72px] flex-1 resize-none text-[15px]"
-          />
-          <button
-            type="button"
-            onClick={mic.toggle}
-            disabled={!mic.supported || mic.transcribing}
-            aria-label={mic.listening ? "Stop dictation" : "Dictate in English"}
-            className={cn(
-              "flex w-12 shrink-0 items-center justify-center rounded-xl text-white disabled:opacity-40",
-              mic.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
-            )}
-          >
-            {mic.transcribing ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : mic.listening ? (
-              <Square className="h-4 w-4" />
-            ) : (
-              <Mic className="h-5 w-5" />
-            )}
-          </button>
-        </div>
-        <VoiceOffNote className="mt-1 text-[13px]" />
-        <Button
-          variant="outline"
-          size="sm"
-          className="mt-2"
-          disabled={!dictation.trim() || parse.isPending}
-          onClick={() => parse.mutate(dictation.trim())}
-        >
-          {parse.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
-          Fill rows from dictation
-        </Button>
-      </section>
-
       {/* Medicine rows */}
       <section className="flex flex-col gap-3">
         <h3 className="text-[14px] font-semibold text-ink-muted">Medicines</h3>
@@ -194,13 +180,7 @@ export function PrescribePanel({
           ))}
         </datalist>
         {items.map((it, idx) => (
-          <div
-            key={idx}
-            className={cn("rounded-2xl border bg-paper p-3.5", it.parse_error ? "border-alert/50" : "border-line")}
-          >
-            {it.parse_error && (
-              <p className="mb-2 text-[13px] font-semibold text-alert">Couldn't read this line. Fix the name.</p>
-            )}
+          <div key={idx} className="rounded-2xl border border-line bg-paper p-3.5">
             <div className="flex gap-2">
               <input
                 list="common-medicines"
@@ -227,26 +207,7 @@ export function PrescribePanel({
               </button>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Dose pattern">
-              {PATTERNS.map((p) => (
-                <button
-                  key={p.code}
-                  type="button"
-                  role="radio"
-                  aria-checked={it.frequency === p.code}
-                  onClick={() => update(idx, { frequency: p.code })}
-                  title={p.label}
-                  className={cn(
-                    "tabular rounded-lg border px-2.5 py-1 text-[14px] font-bold",
-                    it.frequency === p.code
-                      ? "border-stamp bg-stamp text-white"
-                      : "border-line text-ink-muted hover:border-stamp/40 hover:text-ink"
-                  )}
-                >
-                  {p.pattern}
-                </button>
-              ))}
-            </div>
+            <DosePattern frequency={it.frequency} onChange={(frequency) => update(idx, { frequency })} />
 
             <div className="mt-2.5 grid grid-cols-[auto_1fr_1fr_auto] items-center gap-2 text-[14px]">
               <select

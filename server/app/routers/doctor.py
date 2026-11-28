@@ -1,5 +1,6 @@
-"""Doctor side: queue, stats, patient history, questions to the patient, close visit.
+"""Doctor side: queue, stats, patient history, questions to the patient.
 
+A visit closes only when the doctor sends a prescription (see routers/rx.py).
 Every endpoint here needs a signed-in doctor (Authorization: Bearer <token>).
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ from ..models import (
     Finding,
     Session as PatientSession,
 )
-from ..pipeline.consult import YES_NO_OPTIONS, load_advice, load_question_templates, question_template
+from ..pipeline.consult import load_advice, load_question_templates, question_template
 from ..pipeline.summary import build_history
 from ..providers.translate import translate
 from ..schemas import (
@@ -37,6 +38,7 @@ from ..schemas import (
 )
 from ..views import (
     approved_prescription,
+    as_utc,
     finding_out,
     open_question,
     prescription_out,
@@ -125,7 +127,7 @@ def get_session_history(
         {
             "status": ps.status,
             "doctor_name": doctor.name if doctor else None,
-            "submitted_at": ps.submitted_at.isoformat() if ps.submitted_at else None,
+            "submitted_at": as_utc(ps.submitted_at).isoformat() if ps.submitted_at else None,
         }
     )
     questions = db.exec(
@@ -177,10 +179,8 @@ async def ask_question(
     else:
         text_en = (body.text_en or "").strip()
         text_hi = (body.text_hi or "").strip()
-        kind = body.kind
-        options = YES_NO_OPTIONS if kind == "yes_no" else []
-        if kind == "choice":
-            raise HTTPException(status_code=422, detail="Custom questions can be yes/no or a spoken answer")
+        # The doctor's own questions are answered by speaking or typing.
+        kind, options = "free", []
         # The doctor may type English or code-mixed Hinglish into the Hindi box.
         # If the "Hindi" text has any English letters, translate the whole thing so
         # the patient gets pure Hindi they can read and hear — never Hinglish.
@@ -268,18 +268,3 @@ def patch_finding(
     db.refresh(f)
 
     return finding_out(f)
-
-
-@router.post("/doctor/sessions/{session_id}/seen", response_model=HealthResponse)
-def mark_seen(
-    session_id: int,
-    db: DbSession = Depends(get_session),
-) -> HealthResponse:
-    """Close the visit without sending a prescription."""
-    ps = _visit(db, session_id)
-    if ps.status != "done":
-        ps.status = "seen"
-    ps.closed_at = ps.closed_at or datetime.now(timezone.utc)
-    db.add(ps)
-    db.commit()
-    return HealthResponse(ok=True)

@@ -70,7 +70,7 @@ Patient picks a language (Hindi / Haryanvi / Punjabi), then speaks or types
    Doctor writes medicines (1-0-1 pattern, food timing, days)
         │
         ▼ server/app/pipeline/
-  rx_parse.py → rx_explain.py → Hindi lines + morning/afternoon/night slots
+  rx_explain.py → Hindi or Punjabi lines + morning/afternoon/night slots
         │
    Patient hears "धन्यवाद", sees the medicines, downloads a bilingual PDF (server/app/pdf.py)
 ```
@@ -98,8 +98,8 @@ One container: FastAPI serves `/api` and the built React app at `/`. SQLite data
 1. **Patient picks a language** (हिन्दी, हरियाणवी or ਪੰਜਾਬੀ), then signs in with name and age (gender optional) at `/patient`. Big buttons, prompts read aloud.
 2. **Patient speaks.** The transcript appears in Devanagari or Gurmukhi and lexicon matches are highlighted. The app only listens: it never asks the patient a question of its own.
 3. **Send to doctor** (button, or say "बस" / "ਬੱਸ"). The patient sees their queue position, then "the doctor is reading" when a doctor opens the visit.
-4. **Doctor asks.** One tap on a ready-made question, or a custom one typed or spoken in English. It appears on the patient's screen in their language and is read aloud. The patient answers by voice; the answer reaches the doctor in the patient's words plus an English translation.
-5. **Doctor prescribes.** Dose pattern (1-0-1), food timing, days, advice, follow-up date, with a live preview of the Hindi the patient will hear.
+4. **Doctor asks.** One tap on a ready-made question, or a custom one typed or spoken in English. It appears on the patient's screen in their language and is read aloud. For a ready-made question the patient can tap Yes / No or one of its choices; any question can be answered by voice or typing; the answer reaches the doctor in the patient's words plus an English translation, which also appears on that line of the full transcript.
+5. **Doctor prescribes.** Dose pattern (tap morning / afternoon / night, shown as 1-0-1), food timing, days, advice, follow-up date, with a live preview of the Hindi the patient will hear. Sending the prescription is the only way to close a visit.
 6. **Patient hears "धन्यवाद"**, sees each medicine with morning / afternoon / night marked, and is told to press the green button to **download the PDF slip**.
 
 ---

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill } from "lucide-react";
 import { AskPanel } from "@/components/doctor/AskPanel";
 import { DoctorShell } from "@/components/doctor/DoctorShell";
 import { LanguageBadge } from "@/components/doctor/LanguageBadge";
@@ -14,11 +14,7 @@ import { TranscriptPanel } from "@/components/TranscriptPanel";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import type { ConsultQuestion, FindingOut, History, PatientLang, Prescription, QueueEntry } from "@/lib/types";
-import { cn } from "@/lib/utils";
-
-function time(iso: string): string {
-  return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-}
+import { clockTime as time, cn } from "@/lib/utils";
 
 function Card({ title, children, className }: { title?: string; children: React.ReactNode; className?: string }) {
   return (
@@ -132,14 +128,6 @@ export default function DoctorConsult() {
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["history", sessionId] }),
   });
 
-  const close = useMutation({
-    mutationFn: () => api.post(`/doctor/sessions/${sessionId}/seen`),
-    onSuccess: () => {
-      void queryClient.invalidateQueries();
-      navigate("/doctor");
-    },
-  });
-
   const nextPatient = useCallback(() => {
     const next = queue.find((e) => String(e.id) !== sessionId && e.status !== "intake");
     navigate(next ? `/doctor/${next.id}` : "/doctor");
@@ -198,7 +186,6 @@ export default function DoctorConsult() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 px-2 text-[12px] text-ink-faint">J and K move between patients</p>
           </div>
         </aside>
 
@@ -229,11 +216,6 @@ export default function DoctorConsult() {
                     )}
                   </div>
                 </div>
-                {!closed && (
-                  <Button variant="ghost" size="sm" onClick={() => close.mutate()} disabled={close.isPending}>
-                    <XCircle className="h-4 w-4" aria-hidden="true" /> Close without prescription
-                  </Button>
-                )}
               </div>
 
               <Card title="Chief complaint">
@@ -274,6 +256,7 @@ export default function DoctorConsult() {
                 <SentSummary rx={history.prescription} sessionId={Number(sessionId)} language={s.language} onNext={nextPatient} />
               </div>
             ) : closed ? (
+              // Only visits closed by older builds, before a prescription was required, end up here.
               <div className="p-6 text-[15px] text-ink-muted">This visit was closed without a prescription.</div>
             ) : (
               <>

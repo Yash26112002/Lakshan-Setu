@@ -84,6 +84,8 @@ export const hi = {
     sendError: "जवाब नहीं भेज पाए। फिर से कोशिश कीजिए।",
     sending: "भेज रहे हैं…",
     answerLabel: "माइक दबाकर जवाब बोलिए",
+    chooseAnswer: "जवाब चुनिए",
+    orSpeak: "या माइक दबाकर जवाब बोलिए",
   },
   done: {
     thanks: (name: string): string =>

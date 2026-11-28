@@ -1,12 +1,40 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Volume2 } from "lucide-react";
+import {
+  Activity,
+  Calendar,
+  Check,
+  Droplets,
+  HeartPulse,
+  Loader2,
+  RotateCw,
+  Sun,
+  Volume2,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
 import { Button } from "@/components/ui/button";
 import { useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
-import type { ConsultQuestion, PatientLang, PatientState } from "@/lib/types";
+import type { ConsultQuestion, PatientLang, PatientState, QuestionOption } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import type { Speaker } from "./PatientApp";
+
+const OPTION_ICONS: Record<string, LucideIcon> = {
+  check: Check,
+  x: X,
+  sun: Sun,
+  calendar: Calendar,
+  activity: Activity,
+  "rotate-cw": RotateCw,
+  "heart-pulse": HeartPulse,
+  droplets: Droplets,
+};
+
+function optionLabel(option: QuestionOption, lang: PatientLang): string {
+  return lang === "pa" && option.label_pa ? option.label_pa : option.label_hi;
+}
 
 /** The doctor's question in the patient's language. Punjabi patients get the Punjabi text when
  *  the server has one; otherwise they get the Hindi text, read with the Hindi voice. */
@@ -46,8 +74,12 @@ export function QuestionStage({
     })();
   }, [question.id, text, spokenLang, speaker, t]);
 
+  // One answer per question: a tap must not race a spoken answer that is still being transcribed.
+  const answeredFor = useRef<number | null>(null);
   const send = useCallback(
-    async (body: { text: string; source: string }) => {
+    async (body: { text: string; source: string } | { code: string }) => {
+      if (answeredFor.current === question.id) return;
+      answeredFor.current = question.id;
       setBusy(true);
       setError(null);
       try {
@@ -55,6 +87,7 @@ export function QuestionStage({
         void speaker.say(t.question.sentThanks);
         onAnswered();
       } catch {
+        answeredFor.current = null; // let the patient try again
         setError(t.question.sendError);
       } finally {
         setBusy(false);
@@ -64,6 +97,9 @@ export function QuestionStage({
   );
 
   const doctorName = state.doctor?.name ?? t.question.defaultDoctor;
+  // Yes/No and ready-made choice questions get big buttons; the patient can still speak or type.
+  const options = question.options;
+  const optionLang: PatientLang = lang === "pa" ? "pa" : "hi";
 
   return (
     <section className="overflow-hidden rounded-[28px] border-2 border-marigold bg-paper shadow-lift" aria-live="assertive">
@@ -90,13 +126,37 @@ export function QuestionStage({
               <span lang={htmlLang}>{t.question.sending}</span>
             </p>
           ) : (
-            <VoiceAnswer
-              key={`${question.id}-${readyToListen}`}
-              big
-              autoStart={readyToListen}
-              label={t.question.answerLabel}
-              onSubmit={(answer, source) => void send({ text: answer, source })}
-            />
+            <div className="flex flex-col gap-8">
+              {options.length > 0 && (
+                <div
+                  role="group"
+                  aria-label={t.question.chooseAnswer}
+                  className={cn("grid gap-3", options.length === 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2")}
+                >
+                  {options.map((o) => {
+                    const Icon = OPTION_ICONS[o.icon];
+                    return (
+                      <button
+                        key={o.code}
+                        type="button"
+                        onClick={() => void send({ code: o.code })}
+                        className="flex min-h-[88px] items-center justify-center gap-3 rounded-2xl border-2 border-line bg-paper px-5 py-4 text-[28px] font-semibold text-ink transition-colors hover:border-stamp/40 hover:bg-stamp-soft/40 active:border-stamp active:bg-stamp-soft"
+                      >
+                        {Icon && <Icon className="h-8 w-8 shrink-0 text-stamp" aria-hidden="true" />}
+                        <span lang={optionLang}>{optionLabel(o, optionLang)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <VoiceAnswer
+                key={`${question.id}-${readyToListen}`}
+                big={options.length === 0}
+                autoStart={readyToListen}
+                label={options.length > 0 ? t.question.orSpeak : t.question.answerLabel}
+                onSubmit={(answer, source) => void send({ text: answer, source })}
+              />
+            </div>
           )}
           {error && <p className="mt-3 text-center text-[18px] font-semibold text-alert">{error}</p>}
         </div>
