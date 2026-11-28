@@ -172,22 +172,22 @@ const PROBLEMS: Array<{ phrase: string; lang: "hi" | "pa"; language: string; tit
     phrase: "जी उचटना",
     lang: "hi",
     language: "Haryanvi",
-    title: "One phrase, three meanings",
-    body: "It can mean no appetite, nausea, or low mood. A translator picks one; the app keeps the patient's own words and tells the doctor the phrase can mean more than one thing.",
+    title: "The doctor is new to the village. The phrase is not.",
+    body: "Doctors are often transferred to villages where they do not speak the local language. This phrase can mean no appetite, nausea, or low mood. A translator picks one; the app keeps the patient's own words and tells the doctor it can mean more than one thing.",
   },
   {
     phrase: "ਸਿਰ ਭਾਰਾ ਲੱਗਦਾ ਹੈ",
     lang: "pa",
     language: "Punjabi",
-    title: "Everyday words, not textbook ones",
-    body: "People describe how it feels, not the medical name. The app keeps their exact words beside a clear English term, so the doctor can judge.",
+    title: "Villagers describe how it feels, not the medical name",
+    body: "A doctor trained in another state hears everyday words, not textbook ones. The app keeps the patient's exact words beside a clear English term, so the doctor can judge.",
   },
   {
     phrase: "दवाई कब खानी है?",
     lang: "hi",
     language: "Hindi",
-    title: "Medicines leave the room unexplained",
-    body: "The doctor writes in English. The patient hears every medicine read aloud in their own language and takes home a slip with morning, afternoon and night marked.",
+    title: "Medicines leave unexplained",
+    body: "The doctor writes in English. The patient hears every medicine read aloud in their own language and gets a slip with morning, afternoon and night marked.",
   },
 ];
 
@@ -196,8 +196,8 @@ function Problem() {
     <section className="bg-paper py-20 lg:py-24">
       <Container>
         <SectionHead
-          title="What gets lost in a two-minute consult"
-          sub="Clinic visits are short, and the doctor and patient often do not share a language fully. Three things slip through most often."
+          title="When the doctor and the village do not share a language"
+          sub="Doctors are often transferred to villages where they do not speak the local language, and a consult is short. Three things slip through most often."
         />
         <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
           {PROBLEMS.map((p, i) => (
@@ -210,6 +210,15 @@ function Problem() {
               <p className="mt-2 text-[17px] leading-relaxed text-ink-muted">{p.body}</p>
             </article>
           ))}
+        </div>
+        <div className="mt-14 rounded-[22px] border border-line bg-canvas px-7 py-7 md:px-10">
+          <h3 className="text-[22px] font-bold text-ink">Care that reaches the village</h3>
+          <p className="mt-2 max-w-3xl text-[17px] leading-relaxed text-ink-muted">
+            The patient does not have to be in the same room. From a village health post or a phone, they say what is wrong in
+            their own language. The doctor, at a clinic far away, reads a clear English history, asks questions that the
+            patient hears in their own language, and sends back a prescription they can hear and download. No long journey just
+            to be understood.
+          </p>
         </div>
       </Container>
     </section>

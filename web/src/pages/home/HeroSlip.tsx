@@ -26,7 +26,7 @@ export function HeroSlip() {
 
   useEffect(() => {
     if (reduce || paused) return;
-    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 5600);
+    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 4000);
     return () => window.clearTimeout(t);
   }, [idx, paused, reduce]);
 
