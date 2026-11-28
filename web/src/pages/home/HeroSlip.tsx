@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Mic } from "lucide-react";
-import { heroExamples } from "@/content/site";
-import { LANGUAGE_NAMES } from "@/lib/languages";
+import { heroExamples, htmlLangOf, languageName, liveLanguageList } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function Highlighted({ text, match, animate }: { text: string; match: string; animate: boolean }) {
@@ -26,7 +25,7 @@ export function HeroSlip() {
 
   useEffect(() => {
     if (reduce || paused) return;
-    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 4000);
+    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 2000);
     return () => window.clearTimeout(t);
   }, [idx, paused, reduce]);
 
@@ -53,7 +52,7 @@ export function HeroSlip() {
 
           <p
             key={`said-${idx}`}
-            lang={ex.language === "pa" ? "pa" : "hi"}
+            lang={htmlLangOf(ex.language)}
             className="mt-5 font-display text-[30px] leading-[1.35] text-ink sm:text-[36px]"
           >
             <Highlighted text={ex.said} match={ex.match} animate={!reduce} />
@@ -61,7 +60,7 @@ export function HeroSlip() {
 
           <p className="mt-4 flex items-center gap-2 text-[15px] text-ink-muted">
             <span className="rounded-full bg-canvas px-2.5 py-0.5 text-[13px] font-semibold text-ink ring-1 ring-line">
-              {LANGUAGE_NAMES[ex.language]}
+              {languageName(ex.language)}
             </span>
             {!ex.verified && (
               <span className="rounded border border-amber-200 bg-caution-bg px-1.5 py-0.5 text-[11px] text-caution">
@@ -84,14 +83,14 @@ export function HeroSlip() {
           <div key={`doc-${idx}`} className="mt-2 flex flex-wrap items-center gap-3">
             <p className="text-[24px] font-semibold leading-snug text-ink">{ex.doctor}</p>
           </div>
-          <p lang={ex.language === "pa" ? "pa" : "hi"} className="mt-1 text-[15px] text-ink-muted">
+          <p lang={htmlLangOf(ex.language)} className="mt-1 text-[15px] text-ink-muted">
             Patient's words kept beside it: <span className="hl text-ink">{ex.match}</span>
           </p>
         </div>
       </div>
 
       <figcaption className="mt-4 flex items-center justify-between gap-4 px-1 text-[14px] text-ink-muted">
-        <span>Phrases from our Hindi, Haryanvi and Punjabi lexicons</span>
+        <span>Phrases from our {liveLanguageList()} lexicons</span>
         <span className="flex gap-1.5" role="tablist" aria-label="Examples">
           {heroExamples.map((e, i) => (
             <button
