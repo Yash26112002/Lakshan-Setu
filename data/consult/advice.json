@@ -1,0 +1,11 @@
+[
+  {"code": "rest", "en": "Take rest", "hi": "आराम कीजिए।"},
+  {"code": "fluids", "en": "Drink plenty of water and fluids", "hi": "पानी और तरल चीज़ें ज़्यादा पीजिए।"},
+  {"code": "light_food", "en": "Eat light, home-cooked food", "hi": "हल्का, घर का बना खाना खाइए।"},
+  {"code": "avoid_oily", "en": "Avoid oily and spicy food", "hi": "तला-भुना और मसालेदार खाना मत खाइए।"},
+  {"code": "less_salt", "en": "Reduce salt", "hi": "नमक कम खाइए।"},
+  {"code": "no_tobacco", "en": "Stop smoking and tobacco", "hi": "बीड़ी, सिगरेट और तंबाकू बंद कीजिए।"},
+  {"code": "full_course", "en": "Complete the full course of medicine", "hi": "दवाई का पूरा कोर्स कीजिए, बीच में मत छोड़िए।"},
+  {"code": "blood_test", "en": "Get the blood test done", "hi": "खून की जाँच करवाइए।"},
+  {"code": "come_back_if_worse", "en": "Come back immediately if it gets worse", "hi": "तकलीफ़ बढ़े तो तुरंत अस्पताल आइए।"}
+]

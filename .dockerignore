@@ -1,0 +1,16 @@
+# Keep the image clean and the build reproducible.
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+web/dist
+web/tsconfig.tsbuildinfo
+var
+server/var
+.env
+.git
+.vexp
+.vscode
+.claude
+.agents
+**/.DS_Store

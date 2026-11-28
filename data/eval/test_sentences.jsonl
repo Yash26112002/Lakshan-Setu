@@ -1,0 +1,30 @@
+{"id":"s01","sentence":"जी उचटता पड़ा है","expected_codes":["loss_of_appetite","nausea","low_mood"],"plain_translation":"feeling of unease or disturbance","plain_correct":false}
+{"id":"s02","sentence":"ना खान में जी करता","expected_codes":["loss_of_appetite","nausea","low_mood"],"plain_translation":"no feeling in eating","plain_correct":false}
+{"id":"s03","sentence":"खाने का मन नहीं करता","expected_codes":["loss_of_appetite","nausea","low_mood"],"plain_translation":"don't feel like eating","plain_correct":true}
+{"id":"s04","sentence":"माथा भन्ना रहा है सुबह से","expected_codes":["headache","dizziness"],"plain_translation":"head is buzzing since morning","plain_correct":false}
+{"id":"s05","sentence":"कदे माथा भन्ना आवे से","expected_codes":["headache","dizziness"],"plain_translation":"sometimes head becomes bhanna","plain_correct":false}
+{"id":"s06","sentence":"सिर भन्नाना शुरू हो गया","expected_codes":["headache","dizziness"],"plain_translation":"head started bhannana","plain_correct":false}
+{"id":"s07","sentence":"चक्कर आवे है खड़े होने पर","expected_codes":["vertigo","near_fainting"],"plain_translation":"dizziness comes on standing","plain_correct":true}
+{"id":"s08","sentence":"सिर घूम रया है","expected_codes":["vertigo","near_fainting"],"plain_translation":"head is rotating / spinning","plain_correct":false}
+{"id":"s09","sentence":"आखा के आगे अंधेरा छा जावे","expected_codes":["near_fainting"],"plain_translation":"akhaa — darkness spreads in front","plain_correct":false}
+{"id":"s10","sentence":"आँखों के आगे अंधेरा आ जावे","expected_codes":["near_fainting"],"plain_translation":"darkness comes in front of eyes","plain_correct":true}
+{"id":"s11","sentence":"जी घबरावे है","expected_codes":["palpitations","anxiety","nausea"],"plain_translation":"ji is scared / uneasy","plain_correct":false}
+{"id":"s12","sentence":"दिल घबराना से रात को","expected_codes":["palpitations","anxiety","nausea"],"plain_translation":"heart is scared / palpitating at night","plain_correct":true}
+{"id":"s13","sentence":"सीने में गैस का दर्द है","expected_codes":["chest_pain"],"plain_translation":"gas pain in chest (misidentified as gas)","plain_correct":false}
+{"id":"s14","sentence":"छाती में दर्द हो रया","expected_codes":["chest_pain"],"plain_translation":"pain in chest","plain_correct":true}
+{"id":"s15","sentence":"सीने में जकड़न लगती है","expected_codes":["chest_pain"],"plain_translation":"tightness in chest","plain_correct":false}
+{"id":"s16","sentence":"पेट में मरोड़ है","expected_codes":["abdominal_cramps"],"plain_translation":"twisting pain in stomach","plain_correct":false}
+{"id":"s17","sentence":"पेट में ऐंठन और दर्द","expected_codes":["abdominal_cramps"],"plain_translation":"cramps and pain in stomach","plain_correct":true}
+{"id":"s18","sentence":"बदन टूट रया है","expected_codes":["body_aches"],"plain_translation":"body is breaking / body is unwell","plain_correct":false}
+{"id":"s19","sentence":"हाथ-पैर टूटना से","expected_codes":["body_aches"],"plain_translation":"hands and feet are breaking — body ache","plain_correct":false}
+{"id":"s20","sentence":"ताप आवे है दो दिन से","expected_codes":["fever"],"plain_translation":"taap — meaning unclear","plain_correct":false}
+{"id":"s21","sentence":"बुखार चढ़ रया है","expected_codes":["fever"],"plain_translation":"fever is rising","plain_correct":true}
+{"id":"s22","sentence":"बदन गरम है","expected_codes":["fever"],"plain_translation":"body is warm / hot","plain_correct":true}
+{"id":"s23","sentence":"साँस फूले है चलने पर","expected_codes":["breathlessness"],"plain_translation":"breath gets full on walking","plain_correct":false}
+{"id":"s24","sentence":"दम फूलना शुरू हो गया","expected_codes":["breathlessness"],"plain_translation":"dam phoolna — breath is filling up","plain_correct":false}
+{"id":"s25","sentence":"बेहोश हो जावे","expected_codes":["fainting"],"plain_translation":"become unconscious","plain_correct":false}
+{"id":"s26","sentence":"गश आना हो गया","expected_codes":["fainting"],"plain_translation":"gash — meaning unclear","plain_correct":false}
+{"id":"s27","sentence":"गश खा गया खड़े-खड़े","expected_codes":["fainting"],"plain_translation":"gash kha gaya — meaning unclear","plain_correct":false}
+{"id":"s28","sentence":"मुँह टेढ़ा हो गया","expected_codes":["one_sided_weakness"],"plain_translation":"mouth became crooked / twisted","plain_correct":true}
+{"id":"s29","sentence":"एक तरफ़ का हाथ सुन्न","expected_codes":["one_sided_weakness"],"plain_translation":"one side arm numb","plain_correct":true}
+{"id":"s30","sentence":"एक साइड कमज़ोरी आ गई","expected_codes":["one_sided_weakness"],"plain_translation":"one side weakness","plain_correct":true}

@@ -1,0 +1,18 @@
+.env
+var/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+node_modules/
+web/dist/
+*.egg-info/
+.DS_Store
+
+# Local editor / AI-tooling config (machine-specific, not needed to run the app)
+.vexp/
+.claude/
+.agents/
+.vscode/
+.env.local

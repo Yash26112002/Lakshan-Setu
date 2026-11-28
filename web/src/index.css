@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    font-family: "Mukta", ui-sans-serif, system-ui, sans-serif;
+    background-color: #f3f5fa;
+    color: #16204a;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f2a20c;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #fff3d6;
+    color: #16204a;
+  }
+
+  .font-devanagari {
+    font-family: "Mukta", sans-serif;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* The marigold highlighter stroke over a patient's own words. */
+  .hl {
+    background-image: linear-gradient(
+      transparent 58%,
+      rgba(242, 162, 12, 0.45) 58%,
+      rgba(242, 162, 12, 0.45) 92%,
+      transparent 92%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.12em;
+    border-radius: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .hl-sweep {
+    background-size: 0% 100%;
+    animation: hl-sweep 0.9s 0.35s ease-out forwards;
+  }
+
+  @keyframes hl-sweep {
+    to {
+      background-size: 100% 100%;
+    }
+  }
+
+  /* Faint ruled lines, like an OPD register. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(43, 63, 160, 0.09) 39px,
+      rgba(43, 63, 160, 0.09) 40px
+    );
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink placeholder:text-ink-faint
+      transition-colors focus:border-stamp focus:outline-none focus:ring-4 focus:ring-stamp/15;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[15px] font-semibold text-ink;
+  }
+}

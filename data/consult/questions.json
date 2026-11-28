@@ -1,0 +1,17 @@
+[
+  {"id": "since_when", "group": "Timing", "en": "Since when do you have this problem?", "hi": "यह तकलीफ़ कब से है?", "kind": "choice", "options": [{"code": "today", "label_hi": "आज से", "label_en": "Since today", "icon": "sun"}, {"code": "few_days", "label_hi": "2-3 दिन से", "label_en": "2–3 days", "icon": "calendar"}, {"code": "one_week", "label_hi": "एक हफ़्ते से", "label_en": "About a week", "icon": "calendar"}, {"code": "month_plus", "label_hi": "एक महीने से ज़्यादा", "label_en": "More than a month", "icon": "calendar"}]},
+  {"id": "constant_or_on_off", "group": "Timing", "en": "Is it there all the time, or does it come and go?", "hi": "यह तकलीफ़ हर समय रहती है या आती-जाती है?", "kind": "choice", "options": [{"code": "constant", "label_hi": "हर समय", "label_en": "All the time", "icon": "activity"}, {"code": "on_off", "label_hi": "आती-जाती है", "label_en": "Comes and goes", "icon": "rotate-cw"}]},
+  {"id": "where_pain", "group": "Timing", "en": "Where exactly is the pain? Please describe.", "hi": "दर्द ठीक-ठीक कहाँ होता है? बोलकर बताइए।", "kind": "free"},
+  {"id": "fever", "group": "Other symptoms", "en": "Do you have fever?", "hi": "क्या आपको बुखार है?", "kind": "yes_no", "yes_code": "fever"},
+  {"id": "vomiting", "group": "Other symptoms", "en": "Have you vomited?", "hi": "क्या उल्टी हुई है?", "kind": "yes_no", "yes_code": "vomiting"},
+  {"id": "sweating", "group": "Other symptoms", "en": "Do you sweat when the pain comes?", "hi": "दर्द के साथ पसीना आता है?", "kind": "yes_no", "yes_code": "sweating"},
+  {"id": "breathless_walking", "group": "Other symptoms", "en": "Do you get breathless when you walk?", "hi": "चलने पर साँस फूलती है?", "kind": "yes_no", "yes_code": "breathlessness"},
+  {"id": "urine_stool", "group": "Other symptoms", "en": "Any change in urine or stools?", "hi": "पेशाब या शौच में कोई बदलाव है?", "kind": "yes_no"},
+  {"id": "eating", "group": "Other symptoms", "en": "Are you able to eat properly?", "hi": "क्या आप ठीक से खाना खा पा रहे हैं?", "kind": "yes_no"},
+  {"id": "bp_sugar", "group": "History", "en": "Do you have BP or sugar (diabetes)?", "hi": "क्या आपको बी.पी. या शुगर है?", "kind": "choice", "options": [{"code": "bp", "label_hi": "बी.पी.", "label_en": "Hypertension", "icon": "heart-pulse"}, {"code": "sugar", "label_hi": "शुगर", "label_en": "Diabetes", "icon": "droplets"}, {"code": "both", "label_hi": "दोनों", "label_en": "Both", "icon": "check"}, {"code": "none", "label_hi": "कोई नहीं", "label_en": "Neither", "icon": "x"}]},
+  {"id": "regular_medicines", "group": "History", "en": "Do you take any medicines every day? Which ones?", "hi": "क्या आप रोज़ कोई दवाई लेते हैं? कौन सी?", "kind": "free"},
+  {"id": "allergy", "group": "History", "en": "Are you allergic to any medicine?", "hi": "क्या आपको किसी दवाई से एलर्जी है?", "kind": "yes_no"},
+  {"id": "pregnant", "group": "History", "en": "Are you pregnant?", "hi": "क्या आप गर्भवती हैं?", "kind": "yes_no"},
+  {"id": "tobacco", "group": "Habits", "en": "Do you smoke or chew tobacco?", "hi": "क्या आप बीड़ी, सिगरेट या तंबाकू लेते हैं?", "kind": "yes_no"},
+  {"id": "sleep", "group": "Habits", "en": "Are you sleeping well?", "hi": "क्या रात को नींद ठीक से आती है?", "kind": "yes_no"}
+]
