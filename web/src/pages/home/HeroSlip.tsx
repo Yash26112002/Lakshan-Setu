@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Check, Mic } from "lucide-react";
+import { Mic } from "lucide-react";
 import { heroExamples } from "@/content/site";
+import { LANGUAGE_NAMES } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 
 function Highlighted({ text, match, animate }: { text: string; match: string; animate: boolean }) {
@@ -50,29 +51,24 @@ export function HeroSlip() {
             <span className="tabular font-bold text-ink">Token #{14 + idx}</span>
           </div>
 
-          <p key={`said-${idx}`} lang="hi" className="mt-5 font-display text-[30px] leading-[1.35] text-ink sm:text-[36px]">
+          <p
+            key={`said-${idx}`}
+            lang={ex.language === "pa" ? "pa" : "hi"}
+            className="mt-5 font-display text-[30px] leading-[1.35] text-ink sm:text-[36px]"
+          >
             <Highlighted text={ex.said} match={ex.match} animate={!reduce} />
           </p>
 
-          <div className="mt-4 min-h-[64px]">
-            {ex.asked ? (
-              <div key={`ask-${idx}`} className="flex flex-col gap-2 text-[15px]">
-                <p lang="hi" className="text-ink-muted">
-                  <span className="font-semibold text-ink">The app asks once: </span>
-                  {ex.asked}
-                </p>
-                <span
-                  lang="hi"
-                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-marigold/50 bg-marigold-soft px-3 py-1 font-semibold text-marigold-deep"
-                >
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  {ex.answer}
-                </span>
-              </div>
-            ) : (
-              <p className="text-[15px] text-ink-muted">Matched in the lexicon without needing a question.</p>
+          <p className="mt-4 flex items-center gap-2 text-[15px] text-ink-muted">
+            <span className="rounded-full bg-canvas px-2.5 py-0.5 text-[13px] font-semibold text-ink ring-1 ring-line">
+              {LANGUAGE_NAMES[ex.language]}
+            </span>
+            {!ex.verified && (
+              <span className="rounded border border-amber-200 bg-caution-bg px-1.5 py-0.5 text-[11px] text-caution">
+                pending native check
+              </span>
             )}
-          </div>
+          </p>
         </div>
 
         {/* The bridge */}
@@ -86,23 +82,16 @@ export function HeroSlip() {
         <div className="bg-canvas px-7 pb-7 pt-4 sm:px-9">
           <p className="text-[14px] font-semibold text-ink-muted">On the doctor's screen</p>
           <div key={`doc-${idx}`} className="mt-2 flex flex-wrap items-center gap-3">
-            <p className={cn("text-[24px] font-semibold leading-snug", ex.tone === "urgent" ? "text-alert" : "text-ink")}>
-              {ex.doctor}
-            </p>
-            {ex.tone === "urgent" && (
-              <span className="-rotate-3 rounded-md border-2 border-alert px-2 py-0.5 text-[13px] font-bold text-alert">
-                See first
-              </span>
-            )}
+            <p className="text-[24px] font-semibold leading-snug text-ink">{ex.doctor}</p>
           </div>
-          <p lang="hi" className="mt-1 text-[15px] text-ink-muted">
+          <p lang={ex.language === "pa" ? "pa" : "hi"} className="mt-1 text-[15px] text-ink-muted">
             Patient's words kept beside it: <span className="hl text-ink">{ex.match}</span>
           </p>
         </div>
       </div>
 
       <figcaption className="mt-4 flex items-center justify-between gap-4 px-1 text-[14px] text-ink-muted">
-        <span>Real phrases from our Haryanvi lexicon</span>
+        <span>Phrases from our Hindi, Haryanvi and Punjabi lexicons</span>
         <span className="flex gap-1.5" role="tablist" aria-label="Examples">
           {heroExamples.map((e, i) => (
             <button

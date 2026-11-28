@@ -1,0 +1,447 @@
+[
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ताप",
+    "चढ",
+    "मन्नै",
+    "बुखार"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sweating",
+  "slots": [
+   [
+    "पसीना"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "weakness",
+  "slots": [
+   [
+    "थकान"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "loss_of_appetite",
+  "slots": [
+   [
+    "भूख"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "head_pressure",
+  "slots": [
+   [
+    "माथा"
+   ],
+   [
+    "भारी"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "चक्कर"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_pain",
+  "slots": [
+   [
+    "आंख"
+   ],
+   [
+    "दर्द",
+    "दुखै",
+    "उठै"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_itching",
+  "slots": [
+   [
+    "खुजली"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nosebleed",
+  "slots": [
+   [
+    "नाक"
+   ],
+   [
+    "खून",
+    "आया"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sore_throat",
+  "slots": [
+   [
+    "निगलण"
+   ],
+   [
+    "दर्द",
+    "दुखै",
+    "उठै"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "cough",
+  "slots": [
+   [
+    "खांसी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "breathlessness",
+  "slots": [
+   [
+    "सांस"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pain",
+  "slots": [
+   [
+    "छाती"
+   ],
+   [
+    "दर्द",
+    "दुखै",
+    "उठै"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pressure",
+  "slots": [
+   [
+    "छाती"
+   ],
+   [
+    "भारी"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_burning",
+  "slots": [
+   [
+    "छाती"
+   ],
+   [
+    "जलन"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "पेट"
+   ],
+   [
+    "दर्द",
+    "दुखै",
+    "उठै"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "vomiting",
+  "slots": [
+   [
+    "उल्टी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "diarrhoea",
+  "slots": [
+   [
+    "रे",
+    "दस्त"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_pressure",
+  "slots": [
+   [
+    "पेट"
+   ],
+   [
+    "भारी"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "burning_urination",
+  "slots": [
+   [
+    "पेशाब"
+   ],
+   [
+    "जलन"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blood_in_urine",
+  "slots": [
+   [
+    "पेशाब"
+   ],
+   [
+    "खून",
+    "आया"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "urine_pressure",
+  "slots": [
+   [
+    "पेशाब"
+   ],
+   [
+    "भारी"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "हाथ",
+    "जोडां",
+    "पैर",
+    "पैरां",
+    "गया"
+   ],
+   [
+    "दर्द",
+    "दुखै",
+    "उठै"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "limb_swelling",
+  "slots": [
+   [
+    "हाथ",
+    "जोडां",
+    "पैर",
+    "पैरां",
+    "गया"
+   ],
+   [
+    "सूजन"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "itching",
+  "slots": [
+   [
+    "खुजली"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "insomnia",
+  "slots": [
+   [
+    "नींद"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "limb_bleeding",
+  "slots": [
+   [
+    "हाथ",
+    "जोडां",
+    "पैर",
+    "पैरां",
+    "गया"
+   ],
+   [
+    "खून",
+    "आया"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "limb_burning",
+  "slots": [
+   [
+    "हाथ",
+    "जोडां",
+    "पैर",
+    "पैरां",
+    "गया"
+   ],
+   [
+    "जलन"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ }
+]

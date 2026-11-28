@@ -1,0 +1,918 @@
+[
+ {
+  "concept": "chest_pain",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਸੀਨਾ",
+    "ਸੀਨੇ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ",
+    "ਜਕੜਨ",
+    "ਗੈਸ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "chest_burning",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਸੀਨਾ",
+    "ਸੀਨੇ"
+   ],
+   [
+    "ਜਲਣ",
+    "ਜਲਨ",
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "abdominal_cramps",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਮਰੋੜ",
+    "ਜਕੜਨ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "ਸਿਰ",
+    "ਮੱਥਾ",
+    "ਮੱਥੇ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "ਸਿਰਦਰਦ",
+    "ਸਿਰ-ਦਰਦ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "eye_pain",
+  "slots": [
+   [
+    "ਅੱਖ",
+    "ਅੱਖਾਂ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ",
+    "ਦੁਖਦੀਆਂ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "ear_pain",
+  "slots": [
+   [
+    "ਕੰਨ",
+    "ਕੰਨਾਂ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "sore_throat",
+  "slots": [
+   [
+    "ਗਲਾ",
+    "ਗਲੇ",
+    "ਗਲ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਖਰਾਸ਼",
+    "ਦੁਖਦਾ",
+    "ਸੋਜ",
+    "ਜਲਣ",
+    "ਖਰਜ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "ਕਮਰ",
+    "ਪਿੱਠ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "ਗੋਡੇ",
+    "ਗੋਡਿਆਂ",
+    "ਜੋੜ",
+    "ਜੋੜਾਂ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "body_aches",
+  "slots": [
+   [
+    "ਸਰੀਰ",
+    "ਬਦਨ",
+    "ਹੱਥ ਪੈਰ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ",
+    "ਟੁੱਟਣਾ",
+    "ਟੁੱਟਦਾ",
+    "ਟੁੱਟਦੀ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ਬੁਖ਼ਾਰ",
+    "ਬੁਖਾਰ",
+    "ਤਾਪ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "cough",
+  "slots": [
+   [
+    "ਖੰਘ",
+    "ਖੰਘਣਾ",
+    "ਖਾਂਸੀ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "ਜ਼ੁਕਾਮ",
+    "ਜੁਕਾਮ",
+    "ਨਜ਼ਲਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "ਨੱਕ"
+   ],
+   [
+    "ਵਗਣਾ",
+    "ਵਗਦਾ",
+    "ਵਗਦੀ",
+    "ਬੰਦ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "vomiting",
+  "slots": [
+   [
+    "ਉਲਟੀ",
+    "ਉਲਟੀਆਂ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "ਮਤਲੀ",
+    "ਜੀ ਕੱਚਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "ਜੀ",
+    "ਮਨ"
+   ],
+   [
+    "ਕੱਚਾ",
+    "ਕੱਚਾ-ਕੱਚਾ",
+    "ਮਿਚਲਾ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "diarrhoea",
+  "slots": [
+   [
+    "ਦਸਤ",
+    "ਪੇਚਸ਼"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "weakness",
+  "slots": [
+   [
+    "ਕਮਜ਼ੋਰੀ",
+    "ਕਮਜ਼ੋਰ",
+    "ਥਕਾਵਟ",
+    "ਥਕਾਨ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "burning_urination",
+  "slots": [
+   [
+    "ਪਿਸ਼ਾਬ",
+    "ਮੂਤ"
+   ],
+   [
+    "ਜਲਣ",
+    "ਜਲਨ",
+    "ਸਾੜ",
+    "ਸੜਨ",
+    "ਜਲਦਾ",
+    "ਜਲਦੀ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "insomnia",
+  "slots": [
+   [
+    "ਨੀਂਦ",
+    "ਨੀਂਦਰ"
+   ],
+   [
+    "ਨਹੀਂ",
+    "ਘੱਟ",
+    "ਨਾ"
+   ]
+  ],
+  "window": 3,
+  "ordered": true,
+  "negatable": false,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "loss_of_appetite",
+  "slots": [
+   [
+    "ਭੁੱਖ"
+   ],
+   [
+    "ਨਹੀਂ",
+    "ਘੱਟ",
+    "ਨਾ"
+   ]
+  ],
+  "window": 3,
+  "ordered": true,
+  "negatable": false,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "itching",
+  "slots": [
+   [
+    "ਖੁਜਲੀ",
+    "ਖਾਰਸ਼"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "sweating",
+  "slots": [
+   [
+    "ਪਸੀਨਾ",
+    "ਪਸੀਨੇ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "palpitations",
+  "slots": [
+   [
+    "ਧੜਕਣ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "breathlessness",
+  "slots": [
+   [
+    "ਸਾਹ"
+   ],
+   [
+    "ਫੁੱਲਣਾ",
+    "ਫੁੱਲਦਾ",
+    "ਫੁੱਲਦੀ",
+    "ਚੜ੍ਹਨਾ",
+    "ਚੜ੍ਹਦਾ",
+    "ਔਖਾ",
+    "ਔਖੀ",
+    "ਤਕਲੀਫ਼"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "ਚੱਕਰ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "ਸਿਰ"
+   ],
+   [
+    "ਘੁੰਮਣਾ",
+    "ਘੁੰਮਦਾ",
+    "ਘੁੰਮਦੀ",
+    "ਘੁੰਮ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "jee_ghabrana",
+  "slots": [
+   [
+    "ਜੀ"
+   ],
+   [
+    "ਘਬਰਾਉਣਾ",
+    "ਘਬਰਾਉਂਦਾ",
+    "ਘਬਰਾਉਂਦੀ",
+    "ਘਬਰਾ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "jee_ghabrana",
+  "slots": [
+   [
+    "ਘਬਰਾਹਟ",
+    "ਦਿਲ ਘਬਰਾਉਣਾ",
+    "ਦਿਲ ਘਬਰਾਉਂਦਾ",
+    "ਦਿਲ ਘਬਰਾਉਂਦੀ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "fainting",
+  "slots": [
+   [
+    "ਬੇਹੋਸ਼",
+    "ਬੇਹੋਸ਼ੀ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "fainting",
+  "slots": [
+   [
+    "ਗਸ਼"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "one_sided_weakness",
+  "slots": [
+   [
+    "ਮੂੰਹ"
+   ],
+   [
+    "ਟੇਢਾ",
+    "ਟੇਢੀ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "one_sided_weakness",
+  "slots": [
+   [
+    "ਇੱਕ",
+    "ਇਕ"
+   ],
+   [
+    "ਪਾਸੇ",
+    "ਪਾਸਾ",
+    "ਸਾਈਡ"
+   ],
+   [
+    "ਸੁੰਨ",
+    "ਕਮਜ਼ੋਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "numbness",
+  "slots": [
+   [
+    "ਹੱਥ",
+    "ਪੈਰ",
+    "ਬਾਂਹ",
+    "ਹੱਥ ਪੈਰ"
+   ],
+   [
+    "ਸੁੰਨ",
+    "ਸੁੰਨਾ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "limb_pain",
+  "slots": [
+   [
+    "ਹੱਥ",
+    "ਹੱਥਾਂ",
+    "ਪੈਰ",
+    "ਪੈਰਾਂ",
+    "ਬਾਂਹ",
+    "ਲੱਤ",
+    "ਲੱਤਾਂ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "bone_pain",
+  "slots": [
+   [
+    "ਹੱਡੀ",
+    "ਹੱਡੀਆਂ"
+   ],
+   [
+    "ਦਰਦ",
+    "ਪੀੜ",
+    "ਪੀੜਾ",
+    "ਦੁਖਦਾ",
+    "ਦੁਖਦੀ",
+    "ਦੁਖਦੇ"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "phlegm",
+  "slots": [
+   [
+    "ਬਲਗਮ",
+    "ਕਫ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "sneezing",
+  "slots": [
+   [
+    "ਛਿੱਕ",
+    "ਛਿੱਕਾਂ",
+    "ਛਿੱਕਣਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "blood_in_stool",
+  "slots": [
+   [
+    "ਮਲ",
+    "ਟੱਟੀ"
+   ],
+   [
+    "ਖੂਨ",
+    "ਲਹੂ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "blurred_vision",
+  "slots": [
+   [
+    "ਅੱਖ",
+    "ਅੱਖਾਂ",
+    "ਨਜ਼ਰ"
+   ],
+   [
+    "ਧੁੰਦਲਾ",
+    "ਧੁੰਦਲੀ",
+    "ਧੁੰਦਲਾਪਨ",
+    "ਧੁੰਦਲਾ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "ear_discharge",
+  "slots": [
+   [
+    "ਕੰਨ",
+    "ਕੰਨਾਂ"
+   ],
+   [
+    "ਵਗਣਾ",
+    "ਵਗਦਾ",
+    "ਵਗਦੀ",
+    "ਰਿਸਣਾ",
+    "ਪਸ",
+    "ਪੀਕ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਗੈਸ"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "ਗੈਸ ਬਣਨਾ",
+    "ਗੈਸ ਬਣਦੀ",
+    "ਗੈਸ ਬਣਦਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਫੁੱਲਣਾ",
+    "ਫੁੱਲਦਾ",
+    "ਫੁੱਲਦੀ",
+    "ਫੁੱਲਿਆ",
+    "ਅਫਾਰਾ"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "ਅਫਾਰਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "acidity",
+  "slots": [
+   [
+    "ਐਸਿਡਿਟੀ",
+    "ਖੱਟੇ ਡਕਾਰ",
+    "ਖੱਟਾ ਡਕਾਰ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "stomach_burning",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਜਲਣ",
+    "ਜਲਦਾ",
+    "ਜਲਦੀ",
+    "ਸੜਨ",
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ }
+]

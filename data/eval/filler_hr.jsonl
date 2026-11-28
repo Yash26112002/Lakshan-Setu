@@ -1,0 +1,10 @@
+{"id": "hr-filler-01", "language": "hr", "sentence": "मन्नै सुबह तै ताप सै", "expected": ["fever"], "highlight": "ताप"}
+{"id": "hr-filler-02", "language": "hr", "sentence": "मन्नै कल तै माथा भन्नावे सै", "expected": ["matha_bhannana"]}
+{"id": "hr-filler-03", "language": "hr", "sentence": "मन्नै खांसी सै", "expected": ["cough"], "highlight": "खांसी"}
+{"id": "hr-filler-04", "language": "hr", "sentence": "मन्नै बाहर तै आया तै पेट म दर्द सै", "expected": ["abdominal_pain"]}
+{"id": "hr-filler-05", "language": "hr", "sentence": "मन्नै घणे दिन तै चक्कर आवे सै", "expected": ["dizziness"], "highlight": "चक्कर"}
+{"id": "hr-filler-06", "language": "hr", "sentence": "म्हारे हाथ म दर्द सै", "expected": ["limb_pain"]}
+{"id": "hr-filler-07", "language": "hr", "sentence": "मन्नै कल तै जी उचटता सै", "expected": ["jee_uchatna"]}
+{"id": "hr-filler-08", "language": "hr", "sentence": "मन्नै उल्टी आवे सै", "expected": ["vomiting"], "highlight": "उल्टी"}
+{"id": "hr-filler-09", "language": "hr", "sentence": "मन्नै ताप कोनी सै", "denied": ["fever"], "highlight": "ताप"}
+{"id": "hr-filler-10", "language": "hr", "sentence": "मेरे छोरे नै सवेरे तै ताप सै", "expected": ["fever"], "highlight": "ताप"}

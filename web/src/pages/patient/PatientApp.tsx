@@ -5,8 +5,9 @@ import { Logo } from "@/components/brand/Logo";
 import { StepRail } from "@/components/patient/StepRail";
 import { ApiError, api } from "@/lib/api";
 import { getStoredVisit, setStoredVisit, type StoredVisit } from "@/lib/auth";
-import type { PatientState } from "@/lib/types";
+import type { PatientLang, PatientState } from "@/lib/types";
 import { useSpeaker } from "@/lib/voice/useSpeaker";
+import { LanguageProvider, useLanguage, useT } from "@/i18n";
 import { ClosedStage, DoneStage } from "./DoneStage";
 import { QuestionStage } from "./QuestionStage";
 import { RecordStage } from "./RecordStage";
@@ -18,7 +19,6 @@ type Stage = "signup" | "loading" | "record" | "waiting" | "question" | "done" |
 function stageOf(state: PatientState): Stage {
   switch (state.status) {
     case "intake":
-    case "follow_up":
       return "record";
     case "waiting":
     case "in_consult":
@@ -44,7 +44,27 @@ export type Speaker = ReturnType<typeof useSpeaker>;
 
 export default function PatientApp() {
   const [visit, setVisit] = useState<StoredVisit | null>(() => getStoredVisit());
-  const speaker = useSpeaker();
+  // The language chosen on the signup screen, before the visit exists.
+  const [draftLang, setDraftLang] = useState<PatientLang>("hi");
+  const lang = visit?.language ?? draftLang;
+
+  return (
+    <LanguageProvider lang={lang} setLang={setDraftLang}>
+      <PatientScreens visit={visit} setVisit={setVisit} />
+    </LanguageProvider>
+  );
+}
+
+function PatientScreens({
+  visit,
+  setVisit,
+}: {
+  visit: StoredVisit | null;
+  setVisit: (v: StoredVisit | null) => void;
+}) {
+  const { lang, htmlLang } = useLanguage();
+  const t = useT();
+  const speaker = useSpeaker(lang);
   const queryClient = useQueryClient();
 
   const { data: state, error } = useQuery<PatientState>({
@@ -60,7 +80,7 @@ export default function PatientApp() {
     setStoredVisit(null);
     setVisit(null);
     queryClient.removeQueries({ queryKey: ["patient-state"] });
-  }, [queryClient, speaker]);
+  }, [queryClient, setVisit, speaker]);
 
   // The visit no longer exists on the server (database reset): start fresh.
   useEffect(() => {
@@ -74,9 +94,9 @@ export default function PatientApp() {
   useEffect(() => {
     if (state?.status === "in_consult" && !state.question && announcedConsult.current !== state.id) {
       announcedConsult.current = state.id;
-      void speaker.say("डॉक्टर साहब आपकी बात पढ़ रहे हैं। थोड़ा इंतज़ार कीजिए।");
+      void speaker.say(t.app.doctorReading);
     }
-  }, [state, speaker]);
+  }, [state, speaker, t]);
 
   const refresh = useCallback(
     () => queryClient.invalidateQueries({ queryKey: ["patient-state", visit?.id] }),
@@ -84,7 +104,7 @@ export default function PatientApp() {
   );
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div lang={htmlLang} className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
           <Logo to="/" compact className="shrink-0" />
@@ -92,7 +112,7 @@ export default function PatientApp() {
           <div className="flex items-center gap-3">
             {visit && (
               <span className="hidden rounded-xl bg-canvas px-3 py-1 text-center leading-tight md:block">
-                <span lang="hi" className="block text-[12px] text-ink-muted">नंबर</span>
+                <span lang={htmlLang} className="block text-[12px] text-ink-muted">{t.app.number}</span>
                 <span className="tabular text-[20px] font-bold text-ink">#{visit.token_no}</span>
               </span>
             )}
@@ -109,18 +129,12 @@ export default function PatientApp() {
             className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 text-[19px] font-semibold text-white shadow-lift"
           >
             <Volume2 className="h-6 w-6" aria-hidden="true" />
-            <span lang="hi">आवाज़ सुनने के लिए यहाँ दबाइए</span>
+            <span lang={htmlLang}>{t.app.tapToHear}</span>
           </button>
         </div>
       )}
 
       <main className="mx-auto w-full max-w-[860px] px-5 pb-16 pt-8 sm:pt-10">
-        {speaker.noHindiVoice && (
-          <p className="mb-4 rounded-xl border border-marigold/40 bg-marigold-soft px-4 py-2 text-[15px] text-marigold-deep">
-            This browser has no Hindi voice, so prompts are shown on screen only. Chrome on Windows or Android has one.
-          </p>
-        )}
-
         {stage === "signup" && (
           <SignupStage
             speaker={speaker}
@@ -152,6 +166,8 @@ export default function PatientApp() {
 }
 
 function NewPatientButton({ onConfirm, confirmFirst }: { onConfirm: () => void; confirmFirst: boolean }) {
+  const t = useT();
+  const { htmlLang } = useLanguage();
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     if (!armed) return;
@@ -162,14 +178,14 @@ function NewPatientButton({ onConfirm, confirmFirst }: { onConfirm: () => void; 
   return (
     <button
       type="button"
-      lang="hi"
+      lang={htmlLang}
       onClick={() => (confirmFirst && !armed ? setArmed(true) : onConfirm())}
       className={`inline-flex h-11 items-center gap-2 rounded-xl px-3 text-[16px] font-semibold transition-colors ${
         armed ? "bg-alert text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
       }`}
     >
       <RotateCcw className="h-4 w-4" aria-hidden="true" />
-      {armed ? "हाँ, नया मरीज़" : "नया मरीज़"}
+      {armed ? t.app.newPatientConfirm : t.app.newPatient}
     </button>
   );
 }

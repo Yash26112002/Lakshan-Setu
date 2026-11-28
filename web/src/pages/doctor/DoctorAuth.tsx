@@ -84,9 +84,9 @@ export default function DoctorAuth() {
             Read every patient's own words before they sit down.
           </p>
           <ul className="mt-8 flex max-w-[26rem] flex-col gap-4 text-[17px] text-white/85">
-            <li>Urgent patients rise to the top of your queue, with the words that triggered the alert.</li>
-            <li>Ask a follow-up in one tap. The patient hears it in Hindi and answers by voice.</li>
-            <li>Write medicines as you normally would. The patient hears them in Hindi and downloads a slip.</li>
+            <li>Patients arrive in your queue in the order they were sent, with their own words beside each symptom.</li>
+            <li>Ask a question in one tap. The patient hears it in Hindi or Punjabi and answers by voice.</li>
+            <li>Write medicines as you normally would. The patient hears them read aloud and downloads a slip.</li>
           </ul>
         </div>
         <p lang="hi" className="font-display text-[22px] text-white/70">आपकी बोली, डॉक्टर की समझ।</p>

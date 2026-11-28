@@ -16,15 +16,19 @@ from ..paths import DATA_DIR
 from .normalise import normalise
 
 YES_NO_OPTIONS: list[dict[str, str]] = [
-    {"code": "yes", "label_hi": "हाँ", "label_en": "Yes", "icon": "check"},
-    {"code": "no", "label_hi": "नहीं", "label_en": "No", "icon": "x"},
+    {"code": "yes", "label_hi": "हाँ", "label_pa": "ਹਾਂ", "label_en": "Yes", "icon": "check"},
+    {"code": "no", "label_hi": "नहीं", "label_pa": "ਨਹੀਂ", "label_en": "No", "icon": "x"},
 ]
 
 # Negations are checked first: "नहीं होता" must read as "no".
-_NO_WORDS = {"नहीं", "नही", "ना", "न", "नइ", "नी", "कोनी", "कोन्या", "मत", "no", "nahi", "nahin", "na"}
+_NO_WORDS = {"नहीं", "नही", "ना", "न", "नइ", "नी", "कोनी", "कोन्या", "मत", "no", "nahi", "nahin", "na",
+            # Punjabi
+            "ਨਹੀਂ", "ਨਹੀ", "ਨਾ", "ਨਈਂ", "ਨਹੀਂਂ"}
 _YES_WORDS = {
     "हाँ", "हां", "हा", "हाँजी", "जी", "हम्म", "बिल्कुल", "सही", "है", "हैं", "होता", "होती",
     "आता", "आती", "आवे", "से", "yes", "haan", "han", "ha", "ji",
+    # Punjabi
+    "ਹਾਂ", "ਹਾਂਜੀ", "ਜੀ", "ਹੈ", "ਹਨ", "ਹੁੰਦਾ", "ਹੁੰਦੀ", "ਆਉਂਦਾ", "ਆਉਂਦੀ", "ਬਿਲਕੁਲ", "ਠੀਕ",
 }
 
 
@@ -75,11 +79,13 @@ def resolve_answer(kind: str, options: list[dict[str, Any]], text: str) -> Optio
     norm = normalise(text, apply_dialect=True).normalised
     scored: list[tuple[float, str]] = []
     for opt in options:
-        label = normalise(opt.get("label_hi", ""), apply_dialect=True).normalised
-        if not label:
-            continue
-        score = fuzz.partial_ratio(label, norm)
-        scored.append((score, opt["code"]))
+        # A patient may answer in Hindi, Haryanvi or Punjabi: compare with both labels.
+        best = 0.0
+        for key in ("label_hi", "label_pa"):
+            label = normalise(opt.get(key, ""), apply_dialect=True).normalised
+            if label:
+                best = max(best, fuzz.partial_ratio(label, norm))
+        scored.append((best, opt["code"]))
     scored.sort(reverse=True)
     if scored and scored[0][0] >= 85 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 5):
         return scored[0][1]

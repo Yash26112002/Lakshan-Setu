@@ -20,10 +20,11 @@ _LEXICON_DIR = next((p for p in _CANDIDATE_LEXICONS if p.exists()), _CANDIDATE_L
 
 
 def _lexicon_size() -> int:
-    phrases_file = _LEXICON_DIR / "phrases.json"
-    if not phrases_file.exists():
+    """How many symptoms the lexicon knows (concepts, not words)."""
+    path = _LEXICON_DIR / "concepts.json"
+    if not path.exists():
         return 0
-    data = json.loads(phrases_file.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     return len(data) if isinstance(data, list) else 0
 
 
@@ -35,10 +36,4 @@ def health() -> HealthResponse:
 @router.get("/config", response_model=ConfigResponse)
 def config() -> ConfigResponse:
     s = get_settings()
-    return ConfigResponse(
-        mode=s.mode,
-        tts=s.tts,
-        llm=s.llm_enabled,
-        lexicon_size=_lexicon_size(),
-        translate=s.translate_enabled,
-    )
+    return ConfigResponse(voice=s.voice, lexicon_size=_lexicon_size(), translate=s.voice)

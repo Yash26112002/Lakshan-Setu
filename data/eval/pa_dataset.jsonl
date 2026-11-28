@@ -1,0 +1,597 @@
+{"id": "pa-row-2", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਇੱਕ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-3", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਇੱਕ ਸਾੜ ਜਿਹਾ", "expected": ["chest_burning"]}
+{"id": "pa-row-8", "language": "pa", "sentence": "ਬਹੁਤ ਵੱਧ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-10", "language": "pa", "sentence": "ਬਹੁਤ ਵੱਧ ਕਫ਼ ਵੀ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-12", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਬਹੁਤ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-13", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਬਹੁਤ ਵੱਧ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-14", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬਹੁਤ ਅਸੁਵਿਧਾ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-15", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਬਹੁਤ ਵੱਧ ਸੋਜ਼ਸ਼", "expected": ["throat_swelling"]}
+{"id": "pa-row-19", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਇੱਕ ਅਜੀਬ ਸੀ ਜਕੜਨ", "expected": ["chest_pressure"]}
+{"id": "pa-row-21", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਇੱਕ ਬਹੁਤ ਅਸੁਵਿਧਾ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-23", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਐਸਿਡ", "expected": ["acidity"]}
+{"id": "pa-row-24", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-25", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-27", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-31", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਲੱਗਾਤਾਰ", "expected": ["acidity"]}
+{"id": "pa-row-34", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਮੁੱਖ ਰੂਪ ਤੋਂ ਖਾਣਨ ਦੇ ਬਾਅਦ", "expected": ["acidity"]}
+{"id": "pa-row-35", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਮੁੱਖ ਰੂਪ ਤੋਂ ਰਾਤ ਵਿੱਚ", "expected": ["acidity"]}
+{"id": "pa-row-37", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਆਮ ਤੌਰ ਤੇ ਖਾਣਨ ਦੇ ਬਾਅਦ", "expected": ["acidity"]}
+{"id": "pa-row-38", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਆਮ ਤੌਰ ਤੇ ਰਾਤ ਵਿੱਚ", "expected": ["acidity"]}
+{"id": "pa-row-39", "language": "pa", "sentence": "ਐਸਿਡਿਟੀ", "expected": ["acidity"]}
+{"id": "pa-row-40", "language": "pa", "sentence": "ਐਸਿਡਿਟੀ ਦੀ ਸਮੱਸਿਆ", "expected": ["acidity"]}
+{"id": "pa-row-42", "language": "pa", "sentence": "ਐਸਿਡਿਟੀ ਜਿਹਾ", "expected": ["acidity"]}
+{"id": "pa-row-43", "language": "pa", "sentence": "ਅਜੇਹਾ ਵੀ ਲੱਗਦਾ ਹੈ ਕਿ ਮੈਨੂੰ ਉਲਟੀ ਹੋ ਸਕਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-44", "language": "pa", "sentence": "ਅਜੇਹਾ ਵੀ ਲੱਗਦਾ ਹੈ ਕਿ ਮੈਂ ਉਲਟੀ ਕਰ ਸਕਦਾ", "expected": ["vomiting"]}
+{"id": "pa-row-45", "language": "pa", "sentence": "ਅਜੇਹਾ ਵੀ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਕਿ ਮੇਰੇ ਗਲ ਵਿੱਚ ਕੁਝ ਅਸੁਵਿਧਾ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-46", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਵੀ ਹੋ ਗਿਆ", "expected": ["fever"]}
+{"id": "pa-row-47", "language": "pa", "sentence": "ਅੱਜਕੱਲ੍ਹ ਮੈਨੂੰ ਹਮੇਸ਼ਾ ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-50", "language": "pa", "sentence": "ਐਨੋਰੈਕਸੀਆ (Anorexia)", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-51", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਕਿਸੀ ਤਰ੍ਹਾਂ ਦੀ ਮੁਸ਼ਕਲ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-52", "language": "pa", "sentence": "ਭੁੱਖ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-53", "language": "pa", "sentence": "ਭੁੱਖ ਘੱਟ ਹੋ ਗਿਆ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-55", "language": "pa", "sentence": "ਭੁੱਖ ਬਹੁਤ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-56", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਚੰਗੀ ਨਹੀਂ ਰਹੀ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-57", "language": "pa", "sentence": "ਭੁੱਖ ਥੋੜ੍ਹੀ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-58", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਆਮ ਤੋਂ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-59", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਆਮ ਤੋਂ ਘੱਟ ਹੋ ਗਿਆ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-60", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਆਮ ਤੋਂ ਥੋੜ੍ਹੀ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-62", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਚੰਗੀ ਨਹੀਂ ਹੈ - ਮੈਂ ਵੱਧ ਖਾਣਾ ਨਹੀਂ ਖਾ ਪਾ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-65", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਚੰਗੀ ਨਹੀਂ ਹੈ - ਮੈਂ ਵੱਧ ਕੁਝ ਨਹੀਂ ਖਾ ਪਾ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-67", "language": "pa", "sentence": "ਪਿੱਠ ਦਰਦ", "expected": ["back_pain"]}
+{"id": "pa-row-68", "language": "pa", "sentence": "ਪਿੱਠ ਵਿੱਚ ਦਰਦ", "expected": ["back_pain"]}
+{"id": "pa-row-69", "language": "pa", "sentence": "ਪਿੱਠ ਦਰਦ (ਲੰਬਾਗੋ)", "expected": ["back_pain"]}
+{"id": "pa-row-70", "language": "pa", "sentence": "ਪਿੱਠ ਵਿੱਚ ਦਰਦ (ਲੰਬਾਗੋ)", "expected": ["back_pain"]}
+{"id": "pa-row-77", "language": "pa", "sentence": "ਕਾਲਾ ਮਲ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-78", "language": "pa", "sentence": "ਕਾਲਾ ਮਲ ਆਉਂਦਾ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-80", "language": "pa", "sentence": "ਦਾਲੈ ਰੰਗ ਦਾ ਮਲ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-81", "language": "pa", "sentence": "ਦਾਲੈ ਰੰਗ ਦਾ ਮਲ ਆਉਂਦਾ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-88", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਖੂਨ ਵਹ", "expected": ["cough"]}
+{"id": "pa-row-92", "language": "pa", "sentence": "ਫੁੱਲ ਗਿਆ", "expected": ["bloating"]}
+{"id": "pa-row-93", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਦਾ", "expected": ["bloating"]}
+{"id": "pa-row-94", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲ", "expected": ["bloating"]}
+{"id": "pa-row-95", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣ", "expected": ["bloating"]}
+{"id": "pa-row-96", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣ ਦੀ ਸਮੱਸਿਆ", "expected": ["bloating"]}
+{"id": "pa-row-98", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣਾ", "expected": ["bloating"]}
+{"id": "pa-row-99", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣਾ ਸਾਰੇ ਕੁਝ ਬਹੁਤ ਭਰਿਆ ਹੋਇਆ", "expected": ["bloating"]}
+{"id": "pa-row-100", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਪੇਟ ਫੁੱਲਣ", "expected": ["bloating"]}
+{"id": "pa-row-101", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣਾ ਮੈਨੂੰ ਲੱਗਾਤਾਰ ਅਸੁਵਿਧਾ", "expected": ["bloating"]}
+{"id": "pa-row-102", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣਾ ਆਉਂਦਾ-ਜਾਂਦਾ ਰਹਿੰਦਾ", "expected": ["bloating"]}
+{"id": "pa-row-106", "language": "pa", "sentence": "ਪੇਟ ਫੁੱਲਣ ਜਿਹਾ", "expected": ["bloating"]}
+{"id": "pa-row-112", "language": "pa", "sentence": "ਨੱਕ ਬੰਦ ਹੋਣਾ", "expected": ["nasal_block"]}
+{"id": "pa-row-113", "language": "pa", "sentence": "ਬੰਦ ਨੱਕ", "expected": ["nasal_block"]}
+{"id": "pa-row-114", "language": "pa", "sentence": "ਖੂਨ ਕਫ਼ ਦੇ ਨਾਲ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-115", "language": "pa", "sentence": "ਖੰਘ ਵਿੱਚ ਖੂਨ ਆ", "expected": ["cough"]}
+{"id": "pa-row-116", "language": "pa", "sentence": "ਖੰਘ ਵਿੱਚ ਖੂਨ ਆਉਣ", "expected": ["cough"]}
+{"id": "pa-row-117", "language": "pa", "sentence": "ਖੰਘ ਵਿੱਚ ਖੂਨ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-118", "language": "pa", "sentence": "ਮਲ ਦੇ ਨਾਲ ਖੂਨ ਆਉਂਦਾ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-119", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕੋਈ ਖੂਨ ਆਉਂਦਾ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-120", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਖੂਨ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-123", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਖੂਨ", "expected": ["eye_bleeding"]}
+{"id": "pa-row-124", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਖੂਨ ਆਉਣਾ", "expected": ["eye_bleeding"]}
+{"id": "pa-row-125", "language": "pa", "sentence": "ਝਾਗ ਵਿੱਚ ਖੂਨ", "expected": ["phlegm"]}
+{"id": "pa-row-126", "language": "pa", "sentence": "ਖੂਨ ਵੀ ਖੰਘ ਦੇ ਨਾਲ ਆ", "expected": ["cough"]}
+{"id": "pa-row-129", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਖੂਨ ਦਿੱਸਦਾ ਦੇ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-130", "language": "pa", "sentence": "ਖੂਨ ਯੁਕਤ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-135", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਕਫ਼ ਹਰ ਖੰਘ ਦੇ ਨਾਲ ਨਹੀਂ", "expected": ["cough"]}
+{"id": "pa-row-136", "language": "pa", "sentence": "ਖੂਨ ਦਾ ਝਾਗ", "expected": ["phlegm"]}
+{"id": "pa-row-137", "language": "pa", "sentence": "ਖੂਨੀ ਟੱਟੀ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-138", "language": "pa", "sentence": "ਖੂਨੀ ਟੱਟੀ ਆਉਂਦੀ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-144", "language": "pa", "sentence": "ਸਰੀਰ ਵਿੱਚ ਦਰਦ", "expected": ["body_aches"]}
+{"id": "pa-row-152", "language": "pa", "sentence": "ਮਲ ਤਿਆਗ ਆਮ ਰੂਪ ਤੋਂ ਨਹੀਂ", "expected": ["altered_bowel_habit"]}
+{"id": "pa-row-161", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਕੋਮਲਤਾ", "expected": ["chest_pain"]}
+{"id": "pa-row-173", "language": "pa", "sentence": "ਵੱਧ ਮਾਤਰਾ ਵਿੱਚ ਕਫ਼ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-177", "language": "pa", "sentence": "ਆਮ ਤੋਂ ਵੱਧ ਕਫ਼ ਵੀ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-178", "language": "pa", "sentence": "ਕਫ਼ ਆ ਰਹੀ", "expected": ["phlegm"]}
+{"id": "pa-row-179", "language": "pa", "sentence": "ਕਫ਼ ਆਉਂਦੀ", "expected": ["phlegm"]}
+{"id": "pa-row-180", "language": "pa", "sentence": "ਕਫ਼ ਆਉਣਾ", "expected": ["phlegm"]}
+{"id": "pa-row-182", "language": "pa", "sentence": "ਕਫ਼ ਦਾ ਬਾਹਰ ਨਿਕਲਣਾ", "expected": ["phlegm"]}
+{"id": "pa-row-189", "language": "pa", "sentence": "ਪੀਲਾ ਕਫ਼ ਬਾਹਰ", "expected": ["phlegm"]}
+{"id": "pa-row-190", "language": "pa", "sentence": "ਪੀਲਾ ਰੰਗ ਦਾ ਕਫ਼ ਬਾਹਰ", "expected": ["phlegm"]}
+{"id": "pa-row-192", "language": "pa", "sentence": "ਛਾਤੀ ਦੀ ਹੱਡੀ ਦੇ ਪਿੱਛੇ ਕੋਈ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-193", "language": "pa", "sentence": "ਛਾਤੀ ਦੀ ਹੱਡੀ ਦੇ ਪਿੱਛੇ ਜਲਣ", "expected": ["chest_burning"]}
+{"id": "pa-row-194", "language": "pa", "sentence": "ਛਾਤੀ ਦੀ ਹੱਡੀ ਦੇ ਪਿੱਛੇ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-195", "language": "pa", "sentence": "ਛਾਤੀਬੀਜਨ ਦੇ ਪਿੱਛੇ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-196", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਦੀ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-197", "language": "pa", "sentence": "ਕੁਝ ਸਮਾਂ ਤੋਂ ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-199", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਹੇਠ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-200", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਹੇਠਾਂ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-203", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਸਾੜ", "expected": ["eye_burning"]}
+{"id": "pa-row-205", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਐਸਿਡ ਦੀ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-206", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-207", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-209", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-210", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਪੇਟ ਵਿੱਚ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-211", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਸਾੜ ਦੀ ਸਮੱਸਿਆ ਵੱਧ ਰਹੀ", "expected": ["stomach_burning"]}
+{"id": "pa-row-213", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਸਾੜ", "expected": ["throat_burning"]}
+{"id": "pa-row-214", "language": "pa", "sentence": "ਰਾਤ ਵਿੱਚ ਖਾਸ ਰੂਪ ਤੋਂ ਗਲ ਵਿੱਚ ਸਾੜ", "expected": ["throat_burning"]}
+{"id": "pa-row-218", "language": "pa", "sentence": "ਸਾੜ ਮੁੱਖ ਰੂਪ ਤੋਂ ਮੇਰੇ ਛਾਤੀ ਦੇ ਪਿੱਛੇ", "expected": ["chest_burning"]}
+{"id": "pa-row-221", "language": "pa", "sentence": "ਸਾੜ ਮੇਰੇ ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ", "expected": ["chest_burning"]}
+{"id": "pa-row-223", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-227", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-233", "language": "pa", "sentence": "ਚਮੜੀ ਵਿੱਚ ਸਾੜ", "expected": ["skin_burning"]}
+{"id": "pa-row-238", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਸਾੜ ਦੀ ਤਰ੍ਹਾਂ", "expected": ["chest_burning"]}
+{"id": "pa-row-239", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਸਾੜ ਜਿਹਾ", "expected": ["throat_burning"]}
+{"id": "pa-row-240", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਸਾੜ ਜਿਹਾ", "expected": ["chest_burning"]}
+{"id": "pa-row-242", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਸਾੜ ਜਿਹਾ", "expected": ["chest_burning"]}
+{"id": "pa-row-245", "language": "pa", "sentence": "ਮਲ ਤਿਆਗ ਵਿੱਚ ਬਦਲਾਵ", "expected": ["altered_bowel_habit"]}
+{"id": "pa-row-247", "language": "pa", "sentence": "ਨਜ਼ਰ ਵਿੱਚ ਬਦਲਾਵ", "expected": ["eye_change"]}
+{"id": "pa-row-252", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-253", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਦੇ ਨਾਲ-ਨਾਲ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-254", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਵੱਧ", "expected": ["chest_pain"]}
+{"id": "pa-row-255", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-256", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਕਸਰਤ", "expected": ["chest_pressure"]}
+{"id": "pa-row-257", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਕਸਰਤ ਦੀ ਸਮੱਸਿਆ", "expected": ["chest_pressure"]}
+{"id": "pa-row-258", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜ", "expected": ["chest_pressure"]}
+{"id": "pa-row-259", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ", "expected": ["chest_pressure"]}
+{"id": "pa-row-260", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਅਤੇ ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["breathlessness"]}
+{"id": "pa-row-261", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਅਤੇ ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ਼", "expected": ["breathlessness"]}
+{"id": "pa-row-262", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਦੀ ਸਮੱਸਿਆ ਵੱਧ ਜਾਂਦੀ", "expected": ["chest_pressure"]}
+{"id": "pa-row-264", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਦੀ ਸਮੱਸਿਆ ਵੱਧ ਲੱਗਾਤਾਰ", "expected": ["chest_pressure"]}
+{"id": "pa-row-268", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਆਮ ਤੌਰ ਤੇ ਰਾਤ ਵਿੱਚ", "expected": ["chest_pressure"]}
+{"id": "pa-row-269", "language": "pa", "sentence": "ਠੰਡ", "expected": ["fever"]}
+{"id": "pa-row-270", "language": "pa", "sentence": "ਠੰਡ ਅਤੇ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-272", "language": "pa", "sentence": "ਠੰਢ ਅਤੇ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-273", "language": "pa", "sentence": "ਠੰਢ", "expected": ["fever"]}
+{"id": "pa-row-275", "language": "pa", "sentence": "ਖੰਘ ਦੀ ਸ਼ਿਕਾਇਤ", "expected": ["cough"]}
+{"id": "pa-row-276", "language": "pa", "sentence": "ਦਸਤ ਦੀ ਸ਼ਿਕਾਇਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-277", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਦੀ ਸ਼ਿਕਾਇਤ", "expected": ["fever"]}
+{"id": "pa-row-278", "language": "pa", "sentence": "ਸਿਰ ਦਰਦ ਦੀ ਸ਼ਿਕਾਇਤ", "expected": ["headache"]}
+{"id": "pa-row-279", "language": "pa", "sentence": "ਮੰਦਿ ਦੀ ਸ਼ਿਕਾਇਤ", "expected": ["nausea"]}
+{"id": "pa-row-294", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਹੇਠ ਲੱਗਾਤਾਰ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-297", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਬਹੁਤ ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-299", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਲੱਗਾਤਾਰ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-302", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਕਫ਼ ਆਉਣਾ", "expected": ["phlegm"]}
+{"id": "pa-row-304", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਥਦਾ ਹੋਇਆ", "expected": ["weakness"]}
+{"id": "pa-row-305", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਬਹੁਤ ਥਦਾ ਹੋਇਆ", "expected": ["weakness"]}
+{"id": "pa-row-307", "language": "pa", "sentence": "ਕਬਜ਼", "expected": ["constipation"]}
+{"id": "pa-row-310", "language": "pa", "sentence": "ਦਾਨ ਤੋਂ ਲੱਗਾਤਾਰ ਤਰਲ ਪਦਾਰਥ ਦਾ ਰਿੱਸਾਵ", "expected": ["ear_discharge"]}
+{"id": "pa-row-311", "language": "pa", "sentence": "ਦਾਨ ਤੋਂ ਲੱਗਾਤਾਰ ਤਰਲ ਪਦਾਰਥ ਦਾ ਵਗਣ", "expected": ["ear_discharge"]}
+{"id": "pa-row-317", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਛੀਂਕ", "expected": ["sneezing"]}
+{"id": "pa-row-318", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਛੀਂਕ ਆ ਰਹੀ", "expected": ["sneezing"]}
+{"id": "pa-row-319", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਛੀਂਕ ਆਉਣਾ", "expected": ["sneezing"]}
+{"id": "pa-row-322", "language": "pa", "sentence": "ਕੁਝ ਸਮਾਂ ਤੋਂ ਲੱਗਾਤਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-323", "language": "pa", "sentence": "ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-325", "language": "pa", "sentence": "ਖੰਘ ਲਗਭਗ ਇੱਕ ਹਫ਼ਤੇ ਤੋਂ ਚੱਲ ਰਹੀ", "expected": ["cough"]}
+{"id": "pa-row-326", "language": "pa", "sentence": "ਖੰਘ ਮੁੱਖ ਰੂਪ ਤੋਂ ਸੁੱਕੀ", "expected": ["cough"]}
+{"id": "pa-row-334", "language": "pa", "sentence": "ਖੰਘ ਕੱਲ੍ਹ ਸ਼ੁਰੂ ਹੋਈ", "expected": ["cough"]}
+{"id": "pa-row-335", "language": "pa", "sentence": "ਬਹੁਤ ਵੱਧ ਕਫ਼ ਤੋਂ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-336", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-337", "language": "pa", "sentence": "ਕਫ਼ ਦੇ ਨਾਲ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-338", "language": "pa", "sentence": "ਖੰਘ ਕਫ਼ ਯੁਕਤ", "expected": ["cough"]}
+{"id": "pa-row-339", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਕਫ਼", "expected": ["cough"]}
+{"id": "pa-row-340", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਕਫ਼ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-341", "language": "pa", "sentence": "ਖੰਘ ਆਉਂਦੀ", "expected": ["cough"]}
+{"id": "pa-row-342", "language": "pa", "sentence": "ਆਮ ਤੋਂ ਵੱਧ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-344", "language": "pa", "sentence": "ਹਰ ਘੰਟੇ ਕਈ ਵਾਰ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-345", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-346", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਖੰਘ ਆਉਂਦੀ", "expected": ["cough"]}
+{"id": "pa-row-347", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਖੂਨ ਆ", "expected": ["cough"]}
+{"id": "pa-row-348", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਖੂਨ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-350", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਖੂਨ ਆਉਣਾ (ਹੇਮੋਪਟੋਸਿਸ)", "expected": ["cough"]}
+{"id": "pa-row-352", "language": "pa", "sentence": "ਖੂਨ ਦਾ ਕਫ਼ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-353", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਕਫ਼ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-354", "language": "pa", "sentence": "ਖੰਘ ਤੋਂ ਝਾਗ ਨਿਕਲਣ", "expected": ["cough"]}
+{"id": "pa-row-357", "language": "pa", "sentence": "ਝਾਗਦਾਰ ਕਫ਼ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-358", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਝਾਗਦਾਰ ਕਫ਼", "expected": ["cough"]}
+{"id": "pa-row-359", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਝਾਗਦਾਰ ਕਫ਼ (Hemoptysis)", "expected": ["cough"]}
+{"id": "pa-row-360", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਝਾਗਦਾਰ ਕਫ਼ (Hemoptysis) ਆਉਂਦਾ", "expected": ["cough"]}
+{"id": "pa-row-362", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਮਾਤਰਾ ਵਿੱਚ ਖੂਨ ਦੇ ਨਾਲ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-363", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਖਾਂ", "expected": ["cough"]}
+{"id": "pa-row-364", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਖੰਘ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-387", "language": "pa", "sentence": "ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-390", "language": "pa", "sentence": "ਕੁਝ ਵਾਰ ਦਸਤ ਵੀ ਹੋਏ", "expected": ["diarrhoea"]}
+{"id": "pa-row-391", "language": "pa", "sentence": "ਇਸੀ ਸਮਾਂ ਦਸਤ ਵੀ ਸ਼ੁਰੂ ਹੋ ਗਏ", "expected": ["diarrhoea"]}
+{"id": "pa-row-400", "language": "pa", "sentence": "ਦਸਤ ਕੱਲ੍ਹ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਗਏ", "expected": ["diarrhoea"]}
+{"id": "pa-row-404", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਕੋਈ ਮੁਸ਼ਕਲ", "expected": ["breathlessness"]}
+{"id": "pa-row-405", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["breathlessness"]}
+{"id": "pa-row-406", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ਼", "expected": ["breathlessness"]}
+{"id": "pa-row-410", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਮੁਸ਼ਕਲ", "expected": ["breathlessness"]}
+{"id": "pa-row-411", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ", "expected": ["breathlessness"]}
+{"id": "pa-row-412", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਵੀ ਤਕਲੀਫ", "expected": ["breathlessness"]}
+{"id": "pa-row-414", "language": "pa", "sentence": "ਕਫ਼ ਤੋਂ ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["phlegm"]}
+{"id": "pa-row-415", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ ਆਉਣਾ-ਜਾਣਾ ਰਹਿੰਦਾ", "expected": ["breathlessness"]}
+{"id": "pa-row-434", "language": "pa", "sentence": "ਨਿਗਲਣ ਵਿੱਚ ਕੋਈ ਮੁਸ਼ਕਲ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-435", "language": "pa", "sentence": "ਨਿਗਲਣ ਵਿੱਚ ਮੁਸ਼ਕਲ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-436", "language": "pa", "sentence": "ਨਿਗਲਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-447", "language": "pa", "sentence": "ਅੱਖਾਂ ਤੋਂ ਤਰਲ ਪਦਾਰਥ ਦਾ ਨਿਕਲਣਾ", "expected": ["eye_discharge"]}
+{"id": "pa-row-448", "language": "pa", "sentence": "ਅੱਖਾਂ ਤੋਂ ਤਰਲ ਪਦਾਰਥ ਦਾ ਵਗਣ", "expected": ["eye_discharge"]}
+{"id": "pa-row-449", "language": "pa", "sentence": "ਅੱਖਾਂ ਤੋਂ ਤਰਲ ਪਦਾਰਥ ਨਿਕਲਣ", "expected": ["eye_discharge"]}
+{"id": "pa-row-459", "language": "pa", "sentence": "ਚੱਕਰ", "expected": ["dizziness"]}
+{"id": "pa-row-460", "language": "pa", "sentence": "ਚੱਕਰ (Dizzy) ਆਉਂਦੇ", "expected": ["dizziness"]}
+{"id": "pa-row-461", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਂਦਾ", "expected": ["dizziness"]}
+{"id": "pa-row-462", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਂਦੇ", "expected": ["dizziness"]}
+{"id": "pa-row-463", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਣ", "expected": ["dizziness"]}
+{"id": "pa-row-464", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਣਾ", "expected": ["dizziness"]}
+{"id": "pa-row-469", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਣਾ ਆਉਂਦਾ-ਜਾਂਦਾ ਰਹਿੰਦਾ", "expected": ["dizziness"]}
+{"id": "pa-row-483", "language": "pa", "sentence": "ਦੋਹਰਾ ਦਿਸਣ", "expected": ["blurred_vision"]}
+{"id": "pa-row-484", "language": "pa", "sentence": "ਦੋਹਰਾ ਦਿਸਣਾ", "expected": ["blurred_vision"]}
+{"id": "pa-row-485", "language": "pa", "sentence": "ਦੋਪੱਖੀ ਨਜ਼ਰ (Diplopia)", "expected": ["blurred_vision"]}
+{"id": "pa-row-487", "language": "pa", "sentence": "ਖੰਘ ਸੁੱਕੀ", "expected": ["cough"]}
+{"id": "pa-row-488", "language": "pa", "sentence": "ਸੁੱਕਾ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-489", "language": "pa", "sentence": "ਸੁੱਕੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-495", "language": "pa", "sentence": "ਸਿਰ ਦਰਦ ਇੱਕ ਮੰਦ", "expected": ["headache"]}
+{"id": "pa-row-496", "language": "pa", "sentence": "ਦਾਨ ਤੋਂ ਵਗਣ", "expected": ["ear_discharge"]}
+{"id": "pa-row-497", "language": "pa", "sentence": "ਦਾਨ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["ear_discomfort"]}
+{"id": "pa-row-498", "language": "pa", "sentence": "ਦਾਨ ਵਿੱਚ ਦਰਦ", "expected": ["ear_pain"]}
+{"id": "pa-row-500", "language": "pa", "sentence": "ਦਾਨ ਵਿੱਚ ਸੋਜ਼ਸ਼", "expected": ["ear_swelling"]}
+{"id": "pa-row-507", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬਹੁਤ ਵੱਧ ਗੈਸ", "expected": ["gas"]}
+{"id": "pa-row-508", "language": "pa", "sentence": "ਐਕਸਪੈਕਟੋਰੇਸ਼ਨ", "expected": ["cough"]}
+{"id": "pa-row-511", "language": "pa", "sentence": "ਅੱਖ ਵਿੱਚ ਕੋਈ ਦਰਦ", "expected": ["eye_pain"]}
+{"id": "pa-row-512", "language": "pa", "sentence": "ਅੱਖ ਵਿੱਚ ਦਰਦ", "expected": ["eye_pain"]}
+{"id": "pa-row-514", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਦਰਦ", "expected": ["eye_pain"]}
+{"id": "pa-row-517", "language": "pa", "sentence": "ਅੱਖਾਂ ਦੀ ਸੋਜ", "expected": ["eye_swelling"]}
+{"id": "pa-row-518", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਸੋਜ਼ਸ਼", "expected": ["eye_swelling"]}
+{"id": "pa-row-522", "language": "pa", "sentence": "ਥਕਾਵਟ", "expected": ["weakness"]}
+{"id": "pa-row-524", "language": "pa", "sentence": "ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-526", "language": "pa", "sentence": "ਥੱਕਾਈ ਵੱਧ ਰਹੀ", "expected": ["weakness"]}
+{"id": "pa-row-544", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਸਾੜ ਮੁਸਤ ਹੋਣਾ", "expected": ["chest_burning"]}
+{"id": "pa-row-545", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਸਾੜ ਮੁਸਤ ਹੋਣਾ", "expected": ["chest_burning"]}
+{"id": "pa-row-546", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਕੜਨ ਮੁਸਤ ਹੋਣਾ", "expected": ["chest_pressure"]}
+{"id": "pa-row-547", "language": "pa", "sentence": "ਠੰਡ ਲੱਗ ਰਹੀ", "expected": ["fever"]}
+{"id": "pa-row-548", "language": "pa", "sentence": "ਠੰਡ ਲੱਗਦੀ", "expected": ["fever"]}
+{"id": "pa-row-552", "language": "pa", "sentence": "ਠੰਢ ਲੱਗਣ", "expected": ["fever"]}
+{"id": "pa-row-553", "language": "pa", "sentence": "ਠੰਢ ਲੱਗਣਾ", "expected": ["fever"]}
+{"id": "pa-row-554", "language": "pa", "sentence": "ਠੰਡ ਲੱਗ ਰਹੀ ਹੈ ਅਤੇ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-555", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਥਦਾ ਹੋਇਆ ਮੁਸਤ ਕਰ ਰਹੀ", "expected": ["weakness"]}
+{"id": "pa-row-556", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਅਸੁਵਿਧਾ ਮੁਸਤ ਹੋਣਾ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-557", "language": "pa", "sentence": "ਚੱਕਰ ਆ", "expected": ["dizziness"]}
+{"id": "pa-row-558", "language": "pa", "sentence": "ਚੱਕਰ ਆ ਰਹੇ", "expected": ["dizziness"]}
+{"id": "pa-row-567", "language": "pa", "sentence": "ਅਜੇਹਾ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਕਿ ਛਾਤੀ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-578", "language": "pa", "sentence": "ਬਿਮਾਰ ਮੁਸਤ ਕਰਦੇ ਹੋ ਅਤੇ ਉਲਟੀ ਆਉਂਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-579", "language": "pa", "sentence": "ਬਿਮਾਰ ਮੁਸਤ ਕਰਨ ਅਤੇ ਉਲਟੀ ਆਉਣ", "expected": ["vomiting"]}
+{"id": "pa-row-580", "language": "pa", "sentence": "ਬਿਮਾਰ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-581", "language": "pa", "sentence": "ਬਿਮਾਰ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਲਟੀ ਆਉਂਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-582", "language": "pa", "sentence": "ਬਿਮਾਰ ਹੋ ਹੈ ਅਤੇ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-583", "language": "pa", "sentence": "ਬਿਮਾਰੀ ਮੁਸਤ ਹੋ ਰਹੀ ਹੈ ਅਤੇ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-594", "language": "pa", "sentence": "ਅਜੇਹਾ ਲੱਗ ਹੈ ਜਿਹੇ ਇਹ ਫੁੱਲਿਆ", "expected": ["bloating"]}
+{"id": "pa-row-595", "language": "pa", "sentence": "ਅਜੇਹਾ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਕਿ ਮੇਰੀ ਛਾਤੀ ਵਿੱਚ ਬਹੁਤ ਵੱਧ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-597", "language": "pa", "sentence": "ਅਜਿਹਾ ਲੱਗਦਾ ਹੈ ਜਿਹੇ ਮੇਰੇ ਛਾਤੀ ਦੇ ਵਿਚ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-598", "language": "pa", "sentence": "ਅਜਿਹਾ ਲੱਗਦਾ ਹੈ ਜਿਹੇ ਛਾਤੀ ਦੇ ਵਿਚ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਹੋ ਰਿਹਾ ਹੋ", "expected": ["chest_pressure"]}
+{"id": "pa-row-599", "language": "pa", "sentence": "ਅਜਿਹਾ ਲੱਗਦਾ ਹੈ ਜਿਹੇ ਮੇਰੇ ਛਾਤੀ ਤੇ ਭਾਰੀ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-600", "language": "pa", "sentence": "ਅਜੇਹਾ ਹੋ ਹੈ ਕਿ ਮੇਰੇ ਛਾਤੀ ਤੇ ਭਾਰੀ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-602", "language": "pa", "sentence": "ਅਜੇਹਾ ਲੱਗ ਹੈ ਕਿ ਮੈਂ ਲੱਗਾਤਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-603", "language": "pa", "sentence": "ਅਜੇਹਾ ਮੁਸਤ ਹੁੰਦਾ ਹੈ ਕਿ ਮੈਂ ਸਾਹ ਨਹੀਂ ਲੈ ਪਾ ਰਿਹਾ", "expected": ["breathlessness"]}
+{"id": "pa-row-606", "language": "pa", "sentence": "ਅਜੇਹਾ ਲੱਗ ਹੈ ਕਿ ਮੇਰੇ ਛਾਤੀ ਵਿੱਚ ਕੁਝ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-607", "language": "pa", "sentence": "ਅਜੇਹਾ ਹੋ ਹੈ ਕਿ ਮੇਰੇ ਛਾਤੀ ਵਿੱਚ ਕੁਝ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-611", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-612", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਵੀ ਆ-ਜਾ", "expected": ["fever"]}
+{"id": "pa-row-615", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਆਉਂਦਾ-ਜਾਂਦਾ", "expected": ["fever"]}
+{"id": "pa-row-618", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਆਉਂਦਾ-ਜਾਂਦਾ ਰਹਿੰਦਾ", "expected": ["fever"]}
+{"id": "pa-row-623", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਕੱਲ੍ਹ ਤੋਂ ਸ਼ੁਰੂ", "expected": ["fever"]}
+{"id": "pa-row-624", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਕੱਲ੍ਹ ਦੁਪੇਹਰ ਤੋਂ ਸ਼ੁਰੂ ਹੋਇਆ", "expected": ["fever"]}
+{"id": "pa-row-629", "language": "pa", "sentence": "ਦੋਵੇਂ ਟੌਨਸਿਲਾਂ ਦੀ ਪਹਿਲੀ ਡਿਗਰੀ ਦੀ ਕੋਈ ਸੋਜ", "expected": ["throat_swelling"]}
+{"id": "pa-row-630", "language": "pa", "sentence": "ਦੋਹਾਂ ਪਾਸੇ ਟੌਨਸਿਲ ਦੀ ਪਹਿਲੀ ਡਿਗਰੀ ਦੀ ਸੋਜ", "expected": ["throat_swelling"]}
+{"id": "pa-row-632", "language": "pa", "sentence": "ਦਾਨ ਤੋਂ ਤਰਲ ਪਦਾਰਥ ਦਾ ਰਿੱਸਾਵ", "expected": ["ear_discharge"]}
+{"id": "pa-row-642", "language": "pa", "sentence": "ਅਕਸਰ ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-643", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-645", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਅਕਸਰ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-646", "language": "pa", "sentence": "ਅਕਸਰ ਪੇਟ ਵਿੱਚ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-648", "language": "pa", "sentence": "ਅਕਸਰ ਗਲ ਵਿੱਚ ਸਾੜ", "expected": ["throat_burning"]}
+{"id": "pa-row-649", "language": "pa", "sentence": "ਅਕਸਰ ਖੂਨ ਦੇ ਨਾਲ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-651", "language": "pa", "sentence": "ਅਕਸਰ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-652", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਅਕਸਰ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-654", "language": "pa", "sentence": "ਅਕਸਰ ਪੇਟ ਵਿੱਚ ਐਸਿਡ", "expected": ["stomach_change"]}
+{"id": "pa-row-655", "language": "pa", "sentence": "ਵਾਰ-ਵਾਰ ਟੱਟੀ ਆਉਣਾ", "expected": ["altered_bowel_habit"]}
+{"id": "pa-row-658", "language": "pa", "sentence": "ਵਾਰ-ਵਾਰ ਪਿਸ਼ਾਬ ਆਉਂਦਾ", "expected": ["altered_urine"]}
+{"id": "pa-row-659", "language": "pa", "sentence": "ਵਾਰ-ਵਾਰ ਪਿਸ਼ਾਬ ਆਉਣ", "expected": ["altered_urine"]}
+{"id": "pa-row-660", "language": "pa", "sentence": "ਵਾਰ-ਵਾਰ ਪਿਸ਼ਾਬ ਆਉਣਾ", "expected": ["altered_urine"]}
+{"id": "pa-row-661", "language": "pa", "sentence": "ਅਕਸਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-662", "language": "pa", "sentence": "ਉਲਟੀ ਅਕਸਰ", "expected": ["vomiting"]}
+{"id": "pa-row-663", "language": "pa", "sentence": "ਝਾਗ ਆਉਣਾ", "expected": ["phlegm"]}
+{"id": "pa-row-664", "language": "pa", "sentence": "ਝਾਗਦਾਰ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-666", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਝਾਗਦਾਰ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-667", "language": "pa", "sentence": "ਗੈਸ", "expected": ["gas"]}
+{"id": "pa-row-668", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਇੱਕ ਆਮ ਅਸੁਵਿਧਾ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-670", "language": "pa", "sentence": "ਕੱਲ੍ਹ ਬੁਖ਼ਾਰ ਆਇਆ", "expected": ["fever"]}
+{"id": "pa-row-671", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਬਹੁਤ ਮੁਸ਼ਕਲ", "expected": ["breathlessness"]}
+{"id": "pa-row-675", "language": "pa", "sentence": "ਹੱਥ ਵਿੱਚ ਦਰਦ", "expected": ["joint_pain"]}
+{"id": "pa-row-685", "language": "pa", "sentence": "ਦਸਤ ਲੱਗਦੇ", "expected": ["diarrhoea"]}
+{"id": "pa-row-686", "language": "pa", "sentence": "ਦਸਤ ਲੱਗੇ", "expected": ["diarrhoea"]}
+{"id": "pa-row-689", "language": "pa", "sentence": "ਸਿਰ ਦੀ ਸੱਟ ਦਾ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-690", "language": "pa", "sentence": "ਸਿਰ ਦੀ ਸੱਟ ਦੇ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-692", "language": "pa", "sentence": "ਸਿਰ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-693", "language": "pa", "sentence": "ਸਿਰ ਵਿੱਚ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-694", "language": "pa", "sentence": "ਸਿਰਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-695", "language": "pa", "sentence": "ਸਿਰ ਦਰਦ ਅਤੇ ਚੱਕਰ ਆ ਰਹੇ", "expected": ["dizziness"]}
+{"id": "pa-row-697", "language": "pa", "sentence": "ਸਿਰਦਰਦ ਅਤੇ ਚੱਕਰ ਆਉਂਦੇ", "expected": ["dizziness"]}
+{"id": "pa-row-698", "language": "pa", "sentence": "ਸਿਰਦਰਦ ਅਤੇ ਚੱਕਰ ਆਉਣ", "expected": ["dizziness"]}
+{"id": "pa-row-705", "language": "pa", "sentence": "ਸਿਰ ਦਰਦ ਜਾਂ ਚੱਕਰ ਆ", "expected": ["dizziness"]}
+{"id": "pa-row-720", "language": "pa", "sentence": "ਆਵਾਜ਼ ਭਾਰੀ", "expected": ["throat_pressure"]}
+{"id": "pa-row-721", "language": "pa", "sentence": "ਭਾਰੀ ਆਵਾਜ਼", "expected": ["throat_pressure"]}
+{"id": "pa-row-722", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਵਿਚ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਹੋ", "expected": ["chest_pressure"]}
+{"id": "pa-row-724", "language": "pa", "sentence": "ਖੂਨ ਬਣਤਰ (ਖੂਨ ਦੇ ਨਾਲ ਉਲਟੀ)", "expected": ["vomiting"]}
+{"id": "pa-row-728", "language": "pa", "sentence": "ਖੂਨਵਗਣ (Hemoptysis)", "expected": ["cough"]}
+{"id": "pa-row-730", "language": "pa", "sentence": "ਹੇਮੋਪਟੀਸਿਸ", "expected": ["cough"]}
+{"id": "pa-row-738", "language": "pa", "sentence": "ਤੇਜ਼ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-749", "language": "pa", "sentence": "ਗੈਸ ਦੀ ਸਮੱਸਿਆ ਵੱਧ", "expected": ["gas"]}
+{"id": "pa-row-750", "language": "pa", "sentence": "ਵੱਧ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-755", "language": "pa", "sentence": "ਨੀਂਦ ਨਾ ਆਉਣਾ", "expected": ["insomnia"]}
+{"id": "pa-row-765", "language": "pa", "sentence": "ਖਾਰਸ਼", "expected": ["itching"]}
+{"id": "pa-row-766", "language": "pa", "sentence": "ਖੁਜਲੀ", "expected": ["itching"]}
+{"id": "pa-row-768", "language": "pa", "sentence": "ਖੁਜਲੀ ਅਤੇ ਅਸੁਵਿਧਾ", "expected": ["itching"]}
+{"id": "pa-row-769", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਕੋਈ ਖਾਰਸ਼ ਅਤੇ ਬੇਅਰਾਮੀ", "expected": ["eye_discomfort"]}
+{"id": "pa-row-770", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਖਾਰਸ਼ ਅਤੇ ਬੇਅਰਾਮੀ", "expected": ["eye_discomfort"]}
+{"id": "pa-row-774", "language": "pa", "sentence": "ਕੰਨ ਵਿੱਚ ਖਾਰਸ਼", "expected": ["ear_itching"]}
+{"id": "pa-row-775", "language": "pa", "sentence": "ਦਾਨ ਵਿੱਚ ਖੁਜਲੀ", "expected": ["ear_itching"]}
+{"id": "pa-row-777", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਕੋਈ ਖਾਰਸ਼", "expected": ["eye_itching"]}
+{"id": "pa-row-778", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਖਾਰਸ਼", "expected": ["eye_itching"]}
+{"id": "pa-row-779", "language": "pa", "sentence": "ਅੱਖਾਂ ਵਿੱਚ ਖੁਜਲੀ", "expected": ["eye_itching"]}
+{"id": "pa-row-785", "language": "pa", "sentence": "ਚਮੜੀ ਵਿੱਚ ਖੁਜਲੀ", "expected": ["skin_itching"]}
+{"id": "pa-row-787", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਖਰਜ", "expected": ["throat_itching"]}
+{"id": "pa-row-788", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਗਲ ਵਿੱਚ ਖਰਜ", "expected": ["throat_itching"]}
+{"id": "pa-row-790", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਖਰਜ ਲਗਭਗ ਇੱਕ ਹਫ਼ਤੇ ਤੋਂ ਚੱਲ ਰਹੀ", "expected": ["throat_itching"]}
+{"id": "pa-row-791", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਖਰਜ ਦੇ ਨਾਲ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-801", "language": "pa", "sentence": "ਟੱਟੀ ਆਉਂਦੀ", "expected": ["diarrhoea"]}
+{"id": "pa-row-802", "language": "pa", "sentence": "ਟੱਟੀ ਆਉਣ", "expected": ["diarrhoea"]}
+{"id": "pa-row-803", "language": "pa", "sentence": "ਟੱਟੀ ਆਉਣਾ", "expected": ["diarrhoea"]}
+{"id": "pa-row-804", "language": "pa", "sentence": "ਮਲ ਪਤਲਾ", "expected": ["diarrhoea"]}
+{"id": "pa-row-809", "language": "pa", "sentence": "ਭੁੱਖ ਨਾ ਲੱਗਣ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-810", "language": "pa", "sentence": "ਭੁੱਖ ਨਾ ਲੱਗਣਾ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-813", "language": "pa", "sentence": "ਲੁੰਬਾਗੋ (Lumbago)", "expected": ["back_pain"]}
+{"id": "pa-row-815", "language": "pa", "sentence": "ਮੁੱਖ ਰੂਪ ਤੋਂ ਸੁੱਕੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-817", "language": "pa", "sentence": "ਮੁੱਖ ਰੂਪ ਤੋਂ ਮੇਰੇ ਗਲ ਵਿੱਚ ਸਾੜ", "expected": ["throat_burning"]}
+{"id": "pa-row-819", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-823", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-840", "language": "pa", "sentence": "ਆਮ ਤੋਂ ਵੱਧ ਐਸਿਡਿਟੀ", "expected": ["acidity"]}
+{"id": "pa-row-842", "language": "pa", "sentence": "ਮੈਨੂੰ ਵੱਧ ਵਾਰ ਮਲ ਤਿਆਗ", "expected": ["altered_bowel_habit"]}
+{"id": "pa-row-844", "language": "pa", "sentence": "ਆਮ ਤੋਂ ਵੱਧ ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-849", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-850", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕੋਈ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-851", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕਫ਼, ਪਸ ਅਤੇ ਖੂਨ ਆਉਂਦਾ", "expected": ["stool_discharge"]}
+{"id": "pa-row-852", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕਫ਼, ਪੱਸ ਅਤੇ ਖੂਨ", "expected": ["stool_discharge"]}
+{"id": "pa-row-853", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕਫ਼, ਪੱਸ ਅਤੇ ਖੂਨ ਆਉਂਦਾ", "expected": ["stool_discharge"]}
+{"id": "pa-row-854", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਕੋਈ ਕਫ਼, ਪੱਸ ਅਤੇ ਖੂਨ ਆਉਂਦਾ", "expected": ["stool_discharge"]}
+{"id": "pa-row-856", "language": "pa", "sentence": "ਮਾਸਪੇਸ਼ੀਆਂ ਫੜਕਣ", "expected": ["itching"]}
+{"id": "pa-row-857", "language": "pa", "sentence": "ਮਾਸਪੇਸ਼ੀਆਂ ਫੜਕਣਾ", "expected": ["itching"]}
+{"id": "pa-row-860", "language": "pa", "sentence": "ਮੇਰੀ ਭੁੱਖ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-861", "language": "pa", "sentence": "ਮੇਰੀ ਭੁੱਖ ਆਮ ਤੋਂ ਘੱਟ ਹੋ ਗਈ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-874", "language": "pa", "sentence": "ਜੀ ਕੱਚਾ ਹੋਣ", "expected": ["nausea"]}
+{"id": "pa-row-875", "language": "pa", "sentence": "ਜੀ ਕੱਚਾ ਹੋਣਾ", "expected": ["nausea"]}
+{"id": "pa-row-876", "language": "pa", "sentence": "ਮਤਲੀ", "expected": ["nausea"]}
+{"id": "pa-row-877", "language": "pa", "sentence": "ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-878", "language": "pa", "sentence": "ਮੰਦਿ ਦੀ ਸਮੱਸਿਆ", "expected": ["nausea"]}
+{"id": "pa-row-879", "language": "pa", "sentence": "ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-880", "language": "pa", "sentence": "ਕੁਝ ਵਾਰ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-882", "language": "pa", "sentence": "ਹਰ ਸਮਾਂ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-884", "language": "pa", "sentence": "ਮੰਦਿ ਆਉਂਦੀ-ਜਾਂਦੀ ਰਹਿੰਦੀ", "expected": ["nausea"]}
+{"id": "pa-row-888", "language": "pa", "sentence": "ਸਵੇਰ-ਸਵੇਰ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-889", "language": "pa", "sentence": "ਕੁਝ ਸਮਾਂ ਤੱਕ ਉਲਟੀ ਹੋ ਰਿਹਾ ਹੋਈ", "expected": ["nausea"]}
+{"id": "pa-row-892", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਮੰਦਿ ਸਾਰੇਤੋਂ ਵੱਧ", "expected": ["nausea"]}
+{"id": "pa-row-893", "language": "pa", "sentence": "ਸਵੇਰ ਦੇ ਸਮਾਂ ਮੰਦਿ ਸਾਰੇਤੋਂ ਵੱਧ", "expected": ["nausea"]}
+{"id": "pa-row-894", "language": "pa", "sentence": "ਮੰਦਿ ਮੁੱਖ ਰੂਪ ਤੋਂ ਸਵੇਰ", "expected": ["nausea"]}
+{"id": "pa-row-901", "language": "pa", "sentence": "ਮੰਦਿ ਕੱਲ੍ਹ ਰਾਤ ਸ਼ੁਰੂ ਹੋਈ", "expected": ["nausea"]}
+{"id": "pa-row-902", "language": "pa", "sentence": "ਮੰਦਿ ਕੱਲ੍ਹ ਤੋਂ ਸ਼ੁਰੂ ਹੋਈ", "expected": ["nausea"]}
+{"id": "pa-row-904", "language": "pa", "sentence": "ਮੰਦਿ ਆਮ ਤੌਰ ਤੇ ਸਵੇਰ ਦੇ ਸਮਾਂ ਸਾਰੇਤੋਂ ਵੱਧ", "expected": ["nausea"]}
+{"id": "pa-row-905", "language": "pa", "sentence": "ਮੰਦਿ ਸਵੇਰ ਦੇ ਸਮਾਂ ਸਾਰੇਤੋਂ ਵੱਧ", "expected": ["nausea"]}
+{"id": "pa-row-911", "language": "pa", "sentence": "ਰਾਤ ਨੂੰ ਕੋਈ ਪਸੀਨਾ ਆਉਂਦਾ", "expected": ["sweating"]}
+{"id": "pa-row-912", "language": "pa", "sentence": "ਰਾਤ ਨੂੰ ਪਸੀਨਾ (Night sweats) ਆਉਂਦਾ", "expected": ["sweating"]}
+{"id": "pa-row-913", "language": "pa", "sentence": "ਰਾਤ ਨੂੰ ਪਸੀਨਾ ਆਉਂਦਾ", "expected": ["sweating"]}
+{"id": "pa-row-914", "language": "pa", "sentence": "ਰਾਤ ਨੂੰ ਪਸੀਨਾ ਆਉਣਾ", "expected": ["sweating"]}
+{"id": "pa-row-926", "language": "pa", "sentence": "ਨੱਕ ਵਿੱਚੋਂ ਕੋਈ ਖੂਨ ਆਉਂਦਾ", "expected": ["nosebleed"]}
+{"id": "pa-row-927", "language": "pa", "sentence": "ਨੱਕ ਵਿੱਚੋਂ ਖੂਨ ਆ", "expected": ["nosebleed"]}
+{"id": "pa-row-928", "language": "pa", "sentence": "ਨੱਕ ਵਿੱਚੋਂ ਖੂਨ ਆਉਣ", "expected": ["nosebleed"]}
+{"id": "pa-row-929", "language": "pa", "sentence": "ਭੁੱਖ ਨਹੀਂ ਲੱਗ ਰਹੀ", "denied": ["loss_of_appetite"]}
+{"id": "pa-row-932", "language": "pa", "sentence": "ਮਲ ਵਿੱਚ ਖੂਨ ਦਿੱਸਦਾ ਦਿੱਤਾ", "expected": ["blood_in_stool"]}
+{"id": "pa-row-935", "language": "pa", "sentence": "ਅੰਗਾਂ ਦੇ ਸੁੰਨ ਹੋਣ", "expected": ["limb_numb"]}
+{"id": "pa-row-946", "language": "pa", "sentence": "ਕਦੇ-ਕਦੇ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-956", "language": "pa", "sentence": "ਗਲ ਦੇ ਪਿੱਛੇ ਦਰਦ", "expected": ["sore_throat"]}
+{"id": "pa-row-957", "language": "pa", "sentence": "ਛਾਤੀ ਦੀ ਹੱਡੀ ਦੇ ਪਿੱਛੇ ਕੋਈ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-958", "language": "pa", "sentence": "ਛਾਤੀ ਦੀ ਹੱਡੀ ਦੇ ਪਿੱਛੇ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-959", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-960", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਦਾ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-962", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਦਰਦ ਵੱਧ", "expected": ["chest_pain"]}
+{"id": "pa-row-963", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਦਾ ਦਰਦ ਇੱਕ ਸਾੜ ਜਿਹਾ", "expected": ["chest_pain"]}
+{"id": "pa-row-967", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਹੇਠ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-968", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਹੇਠਾਂ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-979", "language": "pa", "sentence": "ਦਰਦ ਮੇਰੇ ਪੇਟ ਦੇ ਵਿਚ ਵਿੱਚ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-988", "language": "pa", "sentence": "ਦਰਦ ਮੇਰੇ ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ", "expected": ["chest_pain"]}
+{"id": "pa-row-989", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-991", "language": "pa", "sentence": "ਦਰਦ ਮੇਰੇ ਛਾਤੀ ਦੇ ਬਿਲਕੁਲ ਵਿਚ ਵਿੱਚ", "expected": ["chest_pain"]}
+{"id": "pa-row-992", "language": "pa", "sentence": "ਦਰਦ ਹੱਥ ਤੱਕ ਫੈਲ", "expected": ["joint_pain"]}
+{"id": "pa-row-1005", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਕਰਨ ਵਿੱਚ ਦਰਦ", "expected": ["burning_urination"]}
+{"id": "pa-row-1012", "language": "pa", "sentence": "ਧੜਕਨ", "expected": ["palpitations"]}
+{"id": "pa-row-1013", "language": "pa", "sentence": "ਧੜਕਨ ਦੀ ਸਮੱਸਿਆ", "expected": ["palpitations"]}
+{"id": "pa-row-1017", "language": "pa", "sentence": "ਗੈਸ ਨਿਕਲਣ", "expected": ["gas"]}
+{"id": "pa-row-1018", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਘੱਟ ਆ", "expected": ["altered_urine"]}
+{"id": "pa-row-1019", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਘੱਟ ਆਉਂਦਾ", "expected": ["altered_urine"]}
+{"id": "pa-row-1020", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਘੱਟ ਆਉਣ", "expected": ["altered_urine"]}
+{"id": "pa-row-1021", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਘੱਟ ਆਉਣਾ", "expected": ["altered_urine"]}
+{"id": "pa-row-1022", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਘੱਟ ਨਿਕਲਣ", "expected": ["altered_urine"]}
+{"id": "pa-row-1023", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-1024", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਲੱਗਾਤਾਰ ਐਸਿਡ ਰਿਫਲੱਕਸ", "expected": ["acidity"]}
+{"id": "pa-row-1025", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਪੇਟ ਵਿੱਚ ਐਸਿਡ ਦੀ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-1026", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-1027", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਪੇਟ ਵਿੱਚ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-1028", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਛਾਤੀ ਵਿੱਚ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-1029", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1030", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਖੰਘ ਆ ਰਹੀ", "expected": ["cough"]}
+{"id": "pa-row-1033", "language": "pa", "sentence": "ਅੱਜਕੱਲ੍ਹ ਮੈਨੂੰ ਲੱਗਾਤਾਰ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1034", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਖੰਘ ਆਉਣਾ", "expected": ["cough"]}
+{"id": "pa-row-1035", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1036", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਸੁੱਕੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1038", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-1040", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਸਿਰ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-1042", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1043", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-1045", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-1049", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਤੇਜ਼ ਸਿਰ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-1051", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ ਲੱਗਾਤਾਰ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1052", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਪੇਟ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1057", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1058", "language": "pa", "sentence": "ਲੱਗਾਤਾਰ ਖੂਨ ਦੀ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1059", "language": "pa", "sentence": "ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-1060", "language": "pa", "sentence": "ਕਫ਼ (ਖੰਘ ਦੇ ਦੌਰਾਨ ਨਿਕਲਣ ਵਾਲਾ)", "expected": ["cough"]}
+{"id": "pa-row-1062", "language": "pa", "sentence": "ਕਫ਼ ਵੀ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-1063", "language": "pa", "sentence": "ਕਫ਼ ਮੁੱਖ ਰੂਪ ਤੋਂ ਸਪੱਸ਼ਟ", "expected": ["phlegm"]}
+{"id": "pa-row-1064", "language": "pa", "sentence": "ਕਫ਼ ਆਮ ਤੌਰ ਤੇ ਸਪੱਸ਼ਟ", "expected": ["phlegm"]}
+{"id": "pa-row-1069", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਕਫ਼ ਆਉਣਾ", "expected": ["phlegm"]}
+{"id": "pa-row-1070", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਕਫ਼ ਦਾ ਵਗਣ", "expected": ["phlegm"]}
+{"id": "pa-row-1075", "language": "pa", "sentence": "ਭੁੱਖ ਵੀ ਚੰਗੀ ਨਹੀਂ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-1077", "language": "pa", "sentence": "ਮਾੜੀ ਨੀਂਦ", "expected": ["insomnia"]}
+{"id": "pa-row-1080", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਵਿਚ ਵਿੱਚ ਦਬਾਅ", "expected": ["chest_pressure"]}
+{"id": "pa-row-1081", "language": "pa", "sentence": "ਦਬਾਅ ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ", "expected": ["chest_pressure"]}
+{"id": "pa-row-1082", "language": "pa", "sentence": "ਦਬਾਅ ਮੇਰੇ ਛਾਤੀ ਦੇ ਬਿਲਕੁਲ ਵਿਚ ਵਿੱਚ", "expected": ["chest_pressure"]}
+{"id": "pa-row-1085", "language": "pa", "sentence": "ਉਤਪਾਦਕ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1108", "language": "pa", "sentence": "ਦਿਲ ਦੀ ਧੜਕਣ ਤੇਜ਼", "expected": ["palpitations"]}
+{"id": "pa-row-1109", "language": "pa", "sentence": "ਦਿਲ ਦੀ ਧੜਕਣ ਤੇਜ਼ ਹੋਣ", "expected": ["palpitations"]}
+{"id": "pa-row-1110", "language": "pa", "sentence": "ਦਿਲ ਦੀ ਧੜਕਣ ਤੇਜ਼ ਹੋਣਾ", "expected": ["palpitations"]}
+{"id": "pa-row-1111", "language": "pa", "sentence": "ਦਿਲ ਦੀ ਧੜਕਨ ਤੇਜ਼", "expected": ["palpitations"]}
+{"id": "pa-row-1112", "language": "pa", "sentence": "ਦਿਲ ਦੀ ਧੜਕਨ ਤੇਜ਼ ਹੋਣਾ", "expected": ["palpitations"]}
+{"id": "pa-row-1113", "language": "pa", "sentence": "ਧੜਕਨ ਤੇਜ਼", "expected": ["palpitations"]}
+{"id": "pa-row-1114", "language": "pa", "sentence": "ਧੜਕਨ ਤੇਜ਼ ਹੋਣਾ", "expected": ["palpitations"]}
+{"id": "pa-row-1116", "language": "pa", "sentence": "ਧੜਕਨ ਦੀ ਤੇਜ਼", "expected": ["palpitations"]}
+{"id": "pa-row-1123", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਬੁਖ਼ਾਰ", "expected": ["fever"]}
+{"id": "pa-row-1134", "language": "pa", "sentence": "ਭੁੱਖ ਘੱਟ ਲੱਗ ਰਹੀ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-1135", "language": "pa", "sentence": "ਭੁੱਖ ਘੱਟ ਲੱਗਦੀ", "expected": ["loss_of_appetite"]}
+{"id": "pa-row-1150", "language": "pa", "sentence": "ਐਸਿਡ ਰਿਫਲੱਕਸ ਬਾਰ-ਬਾਰ", "expected": ["acidity"]}
+{"id": "pa-row-1151", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-1152", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1154", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1156", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਛੀਂਕ ਆ ਰਹੀ", "expected": ["sneezing"]}
+{"id": "pa-row-1157", "language": "pa", "sentence": "ਬਾਰ-ਬਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1162", "language": "pa", "sentence": "ਸੱਜੇ ਕੰਨ ਵਿੱਚ ਦਰਦ", "expected": ["ear_pain"]}
+{"id": "pa-row-1175", "language": "pa", "sentence": "ਨੱਕ ਵਗਦਾ", "expected": ["cold"]}
+{"id": "pa-row-1176", "language": "pa", "sentence": "ਵਗਦਾ ਨੱਕ", "expected": ["cold"]}
+{"id": "pa-row-1177", "language": "pa", "sentence": "ਵਗਦੇ ਨੱਕ", "expected": ["cold"]}
+{"id": "pa-row-1193", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬਹੁਤ ਸੋਜ਼ਸ਼", "expected": ["stomach_swelling"]}
+{"id": "pa-row-1195", "language": "pa", "sentence": "ਬਹੁਤ ਪੇਟ ਫੁੱਲਣ", "expected": ["bloating"]}
+{"id": "pa-row-1196", "language": "pa", "sentence": "ਖਾਸ ਰੂਪ ਤੋਂ ਰਾਤ ਵਿੱਚ ਬਹੁਤ ਵੱਧ ਪੇਟ ਵਿੱਚ ਐਸਿਡ ਦੀ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-1198", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਬਹੁਤ ਤਕਲੀਫ", "expected": ["breathlessness"]}
+{"id": "pa-row-1199", "language": "pa", "sentence": "ਬਹੁਤ ਚੱਕਰ", "expected": ["dizziness"]}
+{"id": "pa-row-1200", "language": "pa", "sentence": "ਬਹੁਤ ਥੱਕਾਈ", "expected": ["weakness"]}
+{"id": "pa-row-1201", "language": "pa", "sentence": "ਬਹੁਤ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1202", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਵੀ ਬਹੁਤ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1203", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਵੀ ਬਹੁਤ ਦਰਦ", "expected": ["sore_throat"]}
+{"id": "pa-row-1204", "language": "pa", "sentence": "ਬਹੁਤ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1205", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਤੇਜ਼ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-1206", "language": "pa", "sentence": "ਕੰਪਕੰਪੀ", "expected": ["fever"]}
+{"id": "pa-row-1208", "language": "pa", "sentence": "ਸਾਹ ਚੜ੍ਹਨ", "expected": ["breathlessness"]}
+{"id": "pa-row-1209", "language": "pa", "sentence": "ਸਾਹ ਚੜ੍ਹਨਾ", "expected": ["breathlessness"]}
+{"id": "pa-row-1214", "language": "pa", "sentence": "ਨੀਂਦ ਦੀ ਬਿਮਾਰੀ", "expected": ["insomnia"]}
+{"id": "pa-row-1217", "language": "pa", "sentence": "ਨੀਂਦ ਦੀ ਸਮੱਸਿਆ", "expected": ["insomnia"]}
+{"id": "pa-row-1221", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਪੇਟ ਫੁੱਲਣ", "expected": ["bloating"]}
+{"id": "pa-row-1222", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-1223", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਸੀ ਛਾਤੀ ਵਿੱਚ ਸਾੜ", "expected": ["chest_burning"]}
+{"id": "pa-row-1224", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਥੋੜ੍ਹੀ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-1225", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1226", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਥੋੜ੍ਹੀ ਤਕਲੀਫ", "expected": ["breathlessness"]}
+{"id": "pa-row-1227", "language": "pa", "sentence": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਥੋੜ੍ਹੀ ਮੁਸ਼ਕਲ", "expected": ["breathlessness"]}
+{"id": "pa-row-1232", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਥੋੜ੍ਹੀ ਬੇਚੈਨੀ", "expected": ["chest_discomfort"]}
+{"id": "pa-row-1235", "language": "pa", "sentence": "ਸਿਰ ਵਿੱਚ ਵੀ ਥੋੜ੍ਹੀ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-1237", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਉਲਟੀ", "expected": ["nausea"]}
+{"id": "pa-row-1238", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1239", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਮੰਦਿ", "expected": ["nausea"]}
+{"id": "pa-row-1240", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1241", "language": "pa", "sentence": "ਸਵੇਰ-ਸਵੇਰ ਥੋੜ੍ਹਾ ਉਲਟੀ ਜਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1242", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਉਲਟੀ ਜਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1245", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਥੋੜ੍ਹੀ ਤਕਲੀਫ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-1247", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਪੇਟ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1248", "language": "pa", "sentence": "ਪੇਟ ਥੋੜ੍ਹਾ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1249", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਥੋੜ੍ਹੀ ਸੋਜ਼ਸ਼", "expected": ["stomach_swelling"]}
+{"id": "pa-row-1250", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਥੋੜ੍ਹੀ ਮੁਸ਼ਕਲ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1252", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1254", "language": "pa", "sentence": "ਥੋੜ੍ਹਾ ਥਦਾ ਹੋਇਆ", "expected": ["weakness"]}
+{"id": "pa-row-1256", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਮਾਤਰਾ ਵਿੱਚ ਖੂਨ ਵੀ ਖੰਘ ਦੇ ਨਾਲ ਬਾਹਰ ਆ", "expected": ["cough"]}
+{"id": "pa-row-1263", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਮਾਤਰਾ ਵਿੱਚ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-1266", "language": "pa", "sentence": "ਛਿੱਕ", "expected": ["sneezing"]}
+{"id": "pa-row-1267", "language": "pa", "sentence": "ਛੀਂਕ", "expected": ["sneezing"]}
+{"id": "pa-row-1268", "language": "pa", "sentence": "ਛਿੱਕ ਆ ਰਹੀ", "expected": ["sneezing"]}
+{"id": "pa-row-1269", "language": "pa", "sentence": "ਛਿੱਕਾਂ", "expected": ["sneezing"]}
+{"id": "pa-row-1270", "language": "pa", "sentence": "ਛਿੱਕਾਂ ਆ ਰਹੀਆਂ", "expected": ["sneezing"]}
+{"id": "pa-row-1271", "language": "pa", "sentence": "ਛੀਂਕ ਆ ਰਹੀ", "expected": ["sneezing"]}
+{"id": "pa-row-1272", "language": "pa", "sentence": "ਛੀਂਕ ਆਉਂਦੀ", "expected": ["sneezing"]}
+{"id": "pa-row-1273", "language": "pa", "sentence": "ਛੀਂਕ ਆਉਣਾ", "expected": ["sneezing"]}
+{"id": "pa-row-1277", "language": "pa", "sentence": "ਖੂਨ ਦੇ ਨਾਲ ਛੀਂਕ ਆਉਣਾ", "expected": ["sneezing"]}
+{"id": "pa-row-1285", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਦੌਰਾਨ ਝਾਗ ਵਿੱਚ ਕੁਝ ਖੂਨ", "expected": ["cough"]}
+{"id": "pa-row-1286", "language": "pa", "sentence": "ਕੁਝ ਖੂਨ ਵੀ ਖੰਘ ਵਿੱਚ ਆ", "expected": ["cough"]}
+{"id": "pa-row-1288", "language": "pa", "sentence": "ਝਾਗ ਵਿੱਚ ਕੁਝ ਖੂਨ ਵੀ ਦਿੱਸਦਾ ਦੇ", "expected": ["phlegm"]}
+{"id": "pa-row-1295", "language": "pa", "sentence": "ਕੁਝ ਉਲਟੀ ਹੋ ਰਿਹਾ", "expected": ["nausea"]}
+{"id": "pa-row-1297", "language": "pa", "sentence": "ਖੰਘ ਦੇ ਨਾਲ ਕੁਝ ਕਫ਼ ਵੀ ਬਾਹਰ ਆ", "expected": ["cough"]}
+{"id": "pa-row-1298", "language": "pa", "sentence": "ਕੁਝ ਕਫ਼ ਵੀ ਬਾਹਰ ਆ", "expected": ["phlegm"]}
+{"id": "pa-row-1299", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਕੁਝ ਦਬਾਅ", "expected": ["throat_pressure"]}
+{"id": "pa-row-1301", "language": "pa", "sentence": "ਮੇਰੇ ਕਫ਼ ਵਿੱਚ ਕੁਝ ਧੱਬੇ ਸਨ", "expected": ["phlegm"]}
+{"id": "pa-row-1302", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਕੁਝ ਅਸੁਵਿਧਾ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-1303", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਕੁਝ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1304", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਕੁਝ ਪੇਟ ਦਰਦ ਦੀ ਸ਼ਿਕਾਇਤ ਰਹੀ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1305", "language": "pa", "sentence": "ਖਾਸ ਰੂਪ ਤੋਂ ਖਾਣਨ ਦੇ ਬਾਅਦ ਕੁਝ ਪੇਟ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1312", "language": "pa", "sentence": "ਗਲਾ ਖਰਾਬ", "expected": ["sore_throat"]}
+{"id": "pa-row-1313", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਦਰਦ", "expected": ["sore_throat"]}
+{"id": "pa-row-1319", "language": "pa", "sentence": "ਸਿਰ ਘੁੰਮਣ", "expected": ["dizziness"]}
+{"id": "pa-row-1330", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1331", "language": "pa", "sentence": "ਪੇਟ ਦਾ ਐਸਿਡ ਮੇਰੇ ਗਲ ਵਿੱਚ ਵਾਪਸ ਆ", "expected": ["acidity"]}
+{"id": "pa-row-1332", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਐਸਿਡ ਦਾ ਰਿੱਸਾਵ", "expected": ["stomach_discharge"]}
+{"id": "pa-row-1334", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-1335", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬੇਚੈਨੀ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-1337", "language": "pa", "sentence": "ਪੇਟ ਬਹੁਤ ਵੱਧ ਫੁੱਲ ਗਿਆ", "expected": ["bloating"]}
+{"id": "pa-row-1338", "language": "pa", "sentence": "ਪੇਟ ਬਹੁਤ ਫੁੱਲ ਗਿਆ", "expected": ["bloating"]}
+{"id": "pa-row-1339", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1340", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ ਅਤੇ ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1341", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਦਰਦ ਅਤੇ ਦਸਤ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1342", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ ਆਉਂਦਾ-ਜਾਂਦਾ ਰਹਿੰਦਾ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1343", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ ਲਗਭਗ ਇੱਕ ਹਫ਼ਤੇ ਤੋਂ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1351", "language": "pa", "sentence": "ਦਸਤ ਦੇ ਨਾਲ ਪੇਟ ਵਿੱਚ ਦਰਦ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1352", "language": "pa", "sentence": "ਪੇਟ ਦਰਦ ਦੇ ਨਾਲ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1354", "language": "pa", "sentence": "ਪੇਟ ਥੋੜ੍ਹਾ ਬੇਚੈਨ", "expected": ["stomach_discomfort"]}
+{"id": "pa-row-1360", "language": "pa", "sentence": "ਖੰਘ ਤੋਂ ਪੀੜਤ", "expected": ["cough"]}
+{"id": "pa-row-1379", "language": "pa", "sentence": "ਪਸੀਨਾ ਆ", "expected": ["sweating"]}
+{"id": "pa-row-1380", "language": "pa", "sentence": "ਪਸੀਨਾ ਆਉਂਦਾ", "expected": ["sweating"]}
+{"id": "pa-row-1381", "language": "pa", "sentence": "ਪਸੀਨਾ ਆਉਣ", "expected": ["sweating"]}
+{"id": "pa-row-1382", "language": "pa", "sentence": "ਪਸੀਨਾ ਆਉਣਾ", "expected": ["sweating"]}
+{"id": "pa-row-1387", "language": "pa", "sentence": "ਅੱਖਾਂ ਦੇ ਆਸਨੇੜੇ ਸੋਜ਼ਸ਼", "expected": ["eye_swelling"]}
+{"id": "pa-row-1388", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਪਿੱਛੇ ਸੋਜ਼ਸ਼", "expected": ["chest_swelling"]}
+{"id": "pa-row-1390", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਸੋਜ਼ਸ਼", "expected": ["stomach_swelling"]}
+{"id": "pa-row-1417", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਅਸੁਵਿਧਾ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1418", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਤਕਲੀਫ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1420", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਬੇਚੈਨੀ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1421", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਮੁਸ਼ਕਲ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1422", "language": "pa", "sentence": "ਗਲੇ ਵਿੱਚ ਕੋਈ ਬੇਅਰਾਮੀ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1423", "language": "pa", "sentence": "ਗਲੇ ਵਿੱਚ ਬੇਅਰਾਮੀ", "expected": ["throat_discomfort"]}
+{"id": "pa-row-1424", "language": "pa", "sentence": "ਗਲ ਵਿੱਚ ਤਕਲੀਫ ਦੇ ਨਾਲ ਪੇਟ ਵਿੱਚ ਸਾੜ", "expected": ["stomach_burning"]}
+{"id": "pa-row-1426", "language": "pa", "sentence": "ਗਲ ਦੀ ਖਰਜ ਵੀ ਵੱਧ ਗਈ", "expected": ["throat_itching"]}
+{"id": "pa-row-1436", "language": "pa", "sentence": "ਕਫ਼ ਦੇ ਨਾਲ ਮੁਸ਼ਕਲ", "expected": ["phlegm"]}
+{"id": "pa-row-1441", "language": "pa", "sentence": "ਟਿਵਚ", "expected": ["itching"]}
+{"id": "pa-row-1442", "language": "pa", "sentence": "ਟਿਵਚ ਖਾਂਦਾ", "expected": ["itching"]}
+{"id": "pa-row-1444", "language": "pa", "sentence": "ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਾਹ ਨਹੀਂ ਲੈ ਪਾ", "expected": ["breathlessness"]}
+{"id": "pa-row-1465", "language": "pa", "sentence": "ਚੱਕਰ (Vertigo) ਆਉਂਦੇ", "expected": ["dizziness"]}
+{"id": "pa-row-1466", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਸਾੜ ਬਹੁਤ ਤੇਜ਼ ਹੋ", "expected": ["chest_burning"]}
+{"id": "pa-row-1467", "language": "pa", "sentence": "ਮਲ ਬਹੁਤ ਪਤਲਾ", "expected": ["diarrhoea"]}
+{"id": "pa-row-1468", "language": "pa", "sentence": "ਬਹੁਤ ਤੇਜ਼ ਸਿਰ ਦਰਦ", "expected": ["headache"]}
+{"id": "pa-row-1469", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬਹੁਤ ਤੇਜ਼ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1470", "language": "pa", "sentence": "ਬਹੁਤ ਤੇਜ਼ ਪੇਟ ਦਰਦ", "expected": ["abdominal_pain"]}
+{"id": "pa-row-1472", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਬਹੁਤ ਤੇਜ਼ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-1473", "language": "pa", "sentence": "ਛਾਤੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਬਹੁਤ ਤੇਜ਼ ਦਰਦ", "expected": ["chest_pain"]}
+{"id": "pa-row-1474", "language": "pa", "sentence": "ਬਹੁਤ ਥਦਾ ਹੋਇਆ", "expected": ["weakness"]}
+{"id": "pa-row-1475", "language": "pa", "sentence": "ਅੱਜਕੱਲ੍ਹ ਮੈਂ ਬਹੁਤ ਥਦਾ ਹੋਇਆ", "expected": ["weakness"]}
+{"id": "pa-row-1479", "language": "pa", "sentence": "ਉਲਟੀ ਮੁੱਖ ਰੂਪ ਤੋਂ ਸਪੱਸ਼ਟ ਤਰਲ ਪਦਾਰਥ", "expected": ["vomiting"]}
+{"id": "pa-row-1480", "language": "pa", "sentence": "ਉਲਟੀ ਮੁੱਖ ਰੂਪ ਤੋਂ ਤਰਲ", "expected": ["vomiting"]}
+{"id": "pa-row-1481", "language": "pa", "sentence": "ਉਲਟੀ ਮੁੱਖ ਰੂਪ ਤੋਂ ਤਰਲ ਪਦਾਰਥ ਜਿਹਾ", "expected": ["vomiting"]}
+{"id": "pa-row-1482", "language": "pa", "sentence": "ਉਲਟੀ ਬਹੁਤ ਵਾਰ ਸਾਫ ਤਰਲ", "expected": ["vomiting"]}
+{"id": "pa-row-1486", "language": "pa", "sentence": "ਥੋੜ੍ਹੀ ਉਲਟੀ ਹੋਈ", "expected": ["vomiting"]}
+{"id": "pa-row-1487", "language": "pa", "sentence": "ਕੱਲ੍ਹ ਮੈਨੂੰ ਦੋ ਵਾਰ ਉਲਟੀ ਹੋਈ", "expected": ["vomiting"]}
+{"id": "pa-row-1488", "language": "pa", "sentence": "ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1489", "language": "pa", "sentence": "ਉਲਟੀ ਆ ਰਹੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1490", "language": "pa", "sentence": "ਉਲਟੀ ਆਉਂਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1491", "language": "pa", "sentence": "ਉਲਟੀ ਆਉਣ", "expected": ["vomiting"]}
+{"id": "pa-row-1493", "language": "pa", "sentence": "ਉਲਟੀਆਂ", "expected": ["vomiting"]}
+{"id": "pa-row-1494", "language": "pa", "sentence": "ਉਲਟੀਆਂ ਆ ਰਹੀਆਂ", "expected": ["vomiting"]}
+{"id": "pa-row-1495", "language": "pa", "sentence": "ਉਲਟੀਆਂ ਮੁਸਤ ਹੋ ਰਹੀਆਂ", "expected": ["vomiting"]}
+{"id": "pa-row-1498", "language": "pa", "sentence": "ਕੁਝ ਵਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1503", "language": "pa", "sentence": "ਖਾਣਨ ਦੇ ਬਾਅਦ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1505", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਦੇ ਨਾਲ-ਨਾਲ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1506", "language": "pa", "sentence": "ਉਲਟੀ-ਦਸਤ ਆਉਂਦੇ-ਜਾਂਦੇ ਰਹਿੰਦੇ", "expected": ["vomiting"]}
+{"id": "pa-row-1507", "language": "pa", "sentence": "ਉਲਟੀ ਵੱਖ-ਵੱਖ ਸਮਾਂ ਤੇ", "expected": ["vomiting"]}
+{"id": "pa-row-1508", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1509", "language": "pa", "sentence": "ਖੂਨ ਦੀ ਉਲਟੀ ਆਉਂਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1510", "language": "pa", "sentence": "ਉਲਟੀ ਵੀ ਆਉਂਦੀ-ਜਾਂਦੀ ਰਹਿੰਦੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1511", "language": "pa", "sentence": "ਕੁਝ ਸਮਾਂ ਤੋਂ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1514", "language": "pa", "sentence": "ਉਲਟੀ ਵੀ ਲੱਗਾਤਾਰ", "expected": ["vomiting"]}
+{"id": "pa-row-1516", "language": "pa", "sentence": "ਮੈਨੂੰ ਆਮ ਤੋਂ ਵੱਧ ਵਾਰ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1517", "language": "pa", "sentence": "ਆਮ ਤੋਂ ਵੱਧ ਉਲਟੀ", "expected": ["vomiting"]}
+{"id": "pa-row-1528", "language": "pa", "sentence": "ਉਲਟੀ ਆਮ ਤੌਰ ਤੇ ਸਵੇਰ", "expected": ["vomiting"]}
+{"id": "pa-row-1530", "language": "pa", "sentence": "ਘੱਟਰ ਦਰਦ", "expected": ["back_pain"]}
+{"id": "pa-row-1531", "language": "pa", "sentence": "ਘੱਟਰ ਦਰਦ (Waist pain)", "expected": ["back_pain"]}
+{"id": "pa-row-1537", "language": "pa", "sentence": "ਕਮਜ਼ੋਰੀ", "expected": ["weakness"]}
+{"id": "pa-row-1542", "language": "pa", "sentence": "ਗਿੱਲੀ ਖੰਘ", "expected": ["cough"]}
+{"id": "pa-row-1551", "language": "pa", "sentence": "ਕਫ਼ ਪੀਲਾ", "expected": ["phlegm"]}
+{"id": "pa-row-1552", "language": "pa", "sentence": "ਪੀਲਾ ਕਫ਼", "expected": ["phlegm"]}
+{"id": "pa-row-1553", "language": "pa", "sentence": "ਕਫ਼ ਪੀਲਾ ਰੰਗ ਦਾ", "expected": ["phlegm"]}

@@ -1,8 +1,8 @@
 # Lakshan Setu — लक्षण सेतु
 
-> **Voice-first symptom bridge for Hindi & Haryanvi patients**
+> **Voice-first symptom bridge for Hindi, Haryanvi & Punjabi patients**
 
-A patient speaks their symptoms in Haryanvi or Hindi. The app maps dialect phrases to English symptoms, asks one follow-up question, and flags danger signs. The doctor gets a one-screen English history with the patient's own words beside each symptom — ready before the consult begins.
+A patient picks Hindi, Haryanvi or Punjabi and speaks (or types) their symptoms. The app maps their phrases to English symptoms and keeps their exact words beside each one. The doctor gets a one-screen English history — ready before the consult begins — and asks any questions herself; the patient hears them in their own language.
 
 **The doctor decides. The app listens and explains.**
 
@@ -15,7 +15,7 @@ A patient speaks their symptoms in Haryanvi or Hindi. The app maps dialect phras
 
 | Patient kiosk | Doctor history |
 |---|---|
-| ![Patient kiosk — mic button, live Devanagari transcript, phrase chips](docs/screenshots/kiosk.png) | ![Doctor history — red-flag banner, symptom table, patient's words](docs/screenshots/doctor.png) |
+| ![Patient kiosk — mic button, live transcript, phrase chips](docs/screenshots/kiosk.png) | ![Doctor history — symptom table, patient's words](docs/screenshots/doctor.png) |
 
 <!-- Add screenshots: take them from /demo with seed_demo.py running -->
 
@@ -23,7 +23,7 @@ A patient speaks their symptoms in Haryanvi or Hindi. The app maps dialect phras
 
 ## Quick start
 
-Requires **Docker** and **Docker Compose**. No API keys needed.
+Requires **Docker** and **Docker Compose**. No API keys needed to start.
 
 ```bash
 git clone https://github.com/your-org/lakshan-setu
@@ -31,44 +31,41 @@ cd lakshan-setu
 docker compose up --build
 ```
 
-Open **[http://localhost:8000](http://localhost:8000)** in **Chrome or Edge** (required for the browser's Web Speech API).
+Open **[http://localhost:8000](http://localhost:8000)** in any modern browser.
 
-> **Firefox:** voice input is not supported — a typed fallback appears automatically.
+> **A Sarvam key is needed for voice, the English gist and translation.** Speech-to-text, the spoken replies and questions, the English gist under each transcript line, and the translation of the doctor's typed English into Hindi or Punjabi all come from Sarvam. **Without `SARVAM_API_KEY` the app is typing-only**: the mic buttons are disabled with the line "Voice needs a Sarvam key. You can type instead.", every voice screen has a text box, nothing is spoken, and there is no English gist or machine translation. Symptom matching, the ready-made questions and advice, prescriptions and the PDF all still work. Add the key to `.env` to switch voice on.
 
 ---
 
 ## Architecture
 
 ```
-Patient speaks (Hindi / Haryanvi)
+Patient picks a language (Hindi / Haryanvi / Punjabi), then speaks or types
         │
         ▼
-  [Browser STT]  ──── Free mode (hi-IN, Web Speech API)
-  [Sarvam STT]   ──── Sarvam mode (saaras:v4, requires API key)
-        │
+  [Sarvam STT]  POST /api/stt   transcript + English gist (run in parallel)
+        │        (no key: the patient types instead)
         ▼
   POST /api/sessions/{id}/utterances
         │
         ▼ server/app/pipeline/
   ┌─────────────────────────────────────────────────────┐
-  │  1. normalise.py   Unicode NFC, Haryanvi → Hindi     │
-  │  2. lexicon.py     rapidfuzz match (threshold 85)    │
+  │  1. normalise.py   Unicode NFC, Haryanvi → Hindi (hr)│
+  │  2. lexicon.py     slot match per word (rapidfuzz)   │
   │  3. extract.py     duration, pattern, severity       │
   │  4. intents.py     "बस" / "दवा बता" / "फिर से"       │
-  │  5. red_flags.py   chest pain + sweating → red alert │
-  │  6. followup.py    one question per ambiguous phrase  │
-  │  7. run.py         TurnResult → patient kiosk        │
-  │  8. summary.py     History → doctor screen           │
+  │  5. run.py         record it, short spoken reply     │
+  │  6. summary.py     History → doctor screen           │
   └─────────────────────────────────────────────────────┘
         │                           │
         ▼                           ▼
   Patient kiosk              Doctor dashboard
-  (spoken + shown)           (queue + history)
+  (spoken + shown)           (queue, first come first served)
         │
-   Doctor asks a follow-up (ready-made bilingual, or typed/spoken in Hindi)
+   Doctor asks a question (ready-made, or typed/spoken in English and translated)
         │            ▲
-        ▼            │ answer by tap or voice (re-checked for red flags)
-   Patient screen shows + speaks the question
+        ▼            │ answer by voice (or typing), translated to English for the doctor
+   Patient screen shows + speaks the question in their language (Sarvam TTS)
         │
    Doctor writes medicines (1-0-1 pattern, food timing, days)
         │
@@ -87,50 +84,77 @@ One container: FastAPI serves `/api` and the built React app at `/`. SQLite data
 | URL | Who uses it |
 |-----|-------------|
 | `/` | Homepage: the idea, how it works, stories, demo video, team |
-| `/patient` | Patient kiosk: name + age, then speak; waits for the doctor, answers questions, gets medicines + PDF |
+| `/patient` | Patient kiosk: pick a language, name + age, then speak; waits for the doctor, answers questions, gets medicines + PDF |
 | `/doctor/login` | Doctor sign in / create account, or one-click demo doctor |
-| `/doctor` | Doctor dashboard: urgent first, live counts, finished visits |
+| `/doctor` | Doctor dashboard: first come, first served, live counts, finished visits |
 | `/doctor/:id` | Consult: history with the patient's words, ask the patient, prescribe |
 | `/demo` | Both screens side by side, signed in as the demo doctor. Record the video here |
-| `/eval` | Lexicon accuracy vs plain translation |
+| `/eval` | Lexicon scores for Hindi, Haryanvi and Punjabi |
 
 **Demo doctor account:** `demo@lakshansetu.in` / `demo1234` (the sign-in page has a one-click button). Turn it off with `DEMO_DOCTOR=0`.
 
 ### The visit, step by step
 
-1. **Patient signs in** with name and age (gender optional) at `/patient`. Big buttons, prompts read aloud.
-2. **Patient speaks.** Live Devanagari transcript; lexicon matches are highlighted; the app asks at most two of its own questions when a phrase is ambiguous. Red flags show on both screens at once.
-3. **Send to doctor** (button, or say "बस" / "हो गया"). The patient sees their queue position, then "the doctor is reading" when a doctor opens the visit.
-4. **Doctor asks.** One tap on a ready-made question (English + Hindi), or a custom one typed or spoken in Hindi. It appears on the patient's screen and is read aloud. Yes/no and choices are one tap; spoken answers are run through the pipeline again, so a new danger sign still raises an alert.
+1. **Patient picks a language** (हिन्दी, हरियाणवी or ਪੰਜਾਬੀ), then signs in with name and age (gender optional) at `/patient`. Big buttons, prompts read aloud.
+2. **Patient speaks.** The transcript appears in Devanagari or Gurmukhi and lexicon matches are highlighted. The app only listens: it never asks the patient a question of its own.
+3. **Send to doctor** (button, or say "बस" / "ਬੱਸ"). The patient sees their queue position, then "the doctor is reading" when a doctor opens the visit.
+4. **Doctor asks.** One tap on a ready-made question, or a custom one typed or spoken in English. It appears on the patient's screen in their language and is read aloud. The patient answers by voice; the answer reaches the doctor in the patient's words plus an English translation.
 5. **Doctor prescribes.** Dose pattern (1-0-1), food timing, days, advice, follow-up date, with a live preview of the Hindi the patient will hear.
 6. **Patient hears "धन्यवाद"**, sees each medicine with morning / afternoon / night marked, and is told to press the green button to **download the PDF slip**.
 
 ---
 
-## Accuracy
+## How symptoms are found (lexicon v2)
 
-Run the evaluation script to score the lexicon against 30 test sentences:
-
-```bash
-python server/scripts/run_eval.py
+```
+data/lexicon/
+  concepts.json         one entry per symptom, language-neutral: id, English label, system, may_mean
+  packs/hi.json         Hindi words        packs/hr.json  Haryanvi additions on top of Hindi
+  packs/pa.json         Punjabi words
+  modifiers/{hi,hr,pa}.json   negation, severity, pattern, number and duration words
+  dialect_hr.json       Haryanvi -> Hindi word swaps (Haryanvi patients only)
+  stopwords/{hi,hr,pa}.json   everyday words that may never start a symptom (the loader refuses to start otherwise)
 ```
 
-Then open **[http://localhost:8000/eval](http://localhost:8000/eval)**.
+A pack item is a list of **slots** of synonyms:
 
-| System | Correct / 30 | Accuracy |
-|--------|-------------|---------|
-| **Lakshan Setu** | 30 / 30 | **100%** |
-| Plain translation | 11 / 30 | 37% |
+```json
+{"concept": "chest_burning",
+ "slots": [["छाती", "सीने", "chhati"], ["जलन", "सड़न", "साड़"]],
+ "window": 4, "ordered": false, "negatable": true, "verified": false}
+```
 
-Haryanvi phrases like _"ताप आवे"_, _"माथा भन्ना"_, _"जी उचटता"_, _"गश आना"_ are misidentified or missed entirely by plain translation. Lakshan Setu catches all of them via the dialect lexicon.
+The concept is found when one word from every slot sits within `window` words. Words are compared one at a time (similarity 85 or more; words under 5 characters must match exactly). A negation word next to the match ("बुखार **नहीं** है", "ਬੁਖ਼ਾਰ **ਨਹੀਂ** ਹੈ") turns it into "Denies: fever" on the doctor's screen. `may_mean` is a note for the doctor only; the app never asks the patient about it.
 
-> Replace `data/eval/test_sentences.jsonl` with your own recorded sentences to get real numbers.
+Haryanvi patients are transcribed as Hindi by Sarvam, so the `hr` pack loads on top of `hi` and both spellings match.
+
+### Adding words from a spreadsheet (developer machine)
+
+Spreadsheets live in `data/source/` (not copied into the Docker image). One tool reads both:
+
+```bash
+python server/scripts/import_dataset.py --lang pa                  # review files only
+python server/scripts/import_dataset.py --lang hr --manual-rows 96 --write
+python server/scripts/import_pa_dataset.py --translate             # Punjabi; needs SARVAM_API_KEY
+```
+
+It writes `data/source/<lang>_review.csv` (a reader fixes `final_<lang>` and ticks `ok`; only `clean` or `ok=1` rows are used), `concept_clusters.csv` (English label to concept, edit and set `reviewed=1`), and with `--write` `packs/<lang>_candidates.json`, `concept_candidates.json` and `data/eval/<lang>_dataset.jsonl`. **The running app never loads the `*_candidates.json` files**: mined words are only suggestions, and a reviewer moves the good ones into `packs/<lang>.json` by hand. Everything imported is `"verified": false`.
+
+## Accuracy
+
+```bash
+python server/scripts/run_eval.py     # writes var/eval.json; also runs in pytest
+```
+
+Then open **[http://localhost:8000/eval](http://localhost:8000/eval)** for the three languages side by side. The first number is **false symptoms per 100 everyday sentences** (`everyday_*.jsonl`, must be 0). Then: complaints wrapped in filler words (`filler_*.jsonl`), recall on hand-written first-person sentences (`data/eval/{hi,hr,pa}_speech.jsonl`), recall on the spreadsheet rows, sentences with no symptom that must match nothing (`negatives.jsonl`), and the first 30 Haryanvi sentences against plain machine translation. `pytest` fails if recall drops below the thresholds in `server/tests/test_eval.py`.
+
+> The sentences were written by an AI, not recorded from patients. A native speaker should replace them before the numbers mean anything.
 
 ---
 
 ## Environment variables
 
-All optional. The app runs in **Free mode** with no `.env` file at all.
+All optional. The app starts with no `.env` file at all (typing-only without a Sarvam key).
 
 ```bash
 cp .env.example .env
@@ -139,25 +163,24 @@ cp .env.example .env
 
 | Variable | Default | Description |
 |---|---|---|
-| `SARVAM_API_KEY` | — | Enables Sarvam STT/TTS mode. Get one at [sarvam.ai](https://www.sarvam.ai/) |
+| `SARVAM_API_KEY` | — | Turns on voice (speech-to-text and text-to-speech in Hindi, Haryanvi and Punjabi) and translation. Sarvam is the only external service the app calls. Get a key at [sarvam.ai](https://www.sarvam.ai/) |
 | `SARVAM_STT_MODEL` | `saaras:v4` | Sarvam speech-to-text model |
 | `SARVAM_TTS_MODEL` | `bulbul:v3` | Sarvam text-to-speech model |
 | `SARVAM_TTS_SPEAKER` | `shubh` | Sarvam TTS voice — `shubh` (male) or `ishita` (female) |
-| `LLM_BASE_URL` | — | Optional OpenAI-compatible endpoint, used only to translate the doctor's free-text English questions when there is no Sarvam key. Never used for symptoms or red flags |
-| `LLM_API_KEY` | — | LLM API key (leave blank to keep the LLM off) |
-| `LLM_MODEL` | — | e.g. `sarvam-105b` with `LLM_BASE_URL=https://api.sarvam.ai/v1` |
 | `DEMO_DOCTOR` | `1` | Creates the demo doctor account. Set `0` for a real deployment |
 | `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | SQLite path (created automatically; older databases are upgraded on start) |
 
-### Free mode vs Sarvam mode
+### With and without a key
 
-| | Free (default) | Sarvam (`SARVAM_API_KEY` set) |
+| | No key (typing only) | `SARVAM_API_KEY` set |
 |---|---|---|
-| Speech-to-text | Browser Web Speech API, live words | Sarvam `saaras:v4`, transcript after you stop |
-| Text-to-speech | Browser `speechSynthesis`, Hindi voice | Sarvam `bulbul:v3`, natural Hindi voice |
-| English gist | — | Added beside phrases the lexicon missed |
-| Doctor's questions | Ready-made bilingual list, or typed/spoken in Hindi | Also free text in English, translated by Sarvam Translate |
-| Lexicon & red flags | ✅ same | ✅ same |
+| Patient input | Typed | Spoken (Sarvam `saaras:v4`, press to talk) or typed |
+| Prompts | Shown on screen | Shown and read aloud (Sarvam `bulbul:v3`) in the patient's language |
+| English gist of what the patient said | — | Added beside every line |
+| Doctor's questions | Ready-made list, or typed in Hindi | Also typed or spoken in English, translated for the patient |
+| Lexicon matching | ✅ same | ✅ same |
+
+Haryanvi has no Sarvam language code, so Haryanvi patients are transcribed, spoken to and translated as Hindi.
 
 ---
 
@@ -188,7 +211,7 @@ pytest
 python server/scripts/seed_demo.py
 ```
 
-Creates three patients waiting for the doctor (one green, one amber, one red) so the dashboard is not empty when you record the demo video on `/demo`.
+Creates three patients waiting for the doctor (one Hindi, one Haryanvi, one Punjabi) so the dashboard is not empty when you record the demo video on `/demo`.
 
 ---
 
@@ -207,11 +230,11 @@ Everything editable lives in **`web/src/content/site.ts`**:
 
 **This app never diagnoses or prescribes.**
 
-- Symptom matching, follow-up questions, and red-flag rules come entirely from `data/lexicon/*.json`. No AI, no network calls inside `server/app/pipeline/`.
+- Symptom matching comes entirely from `data/lexicon/*.json`. No AI, no network calls inside `server/app/pipeline/`. The app never asks the patient questions of its own.
 - Lexicon entries not yet confirmed by a clinician are tagged **"unverified"** on the doctor's screen.
-- Red-flag alerts use words and an icon — never colour alone.
-- The explain-back only repeats what the doctor wrote, in simple Hindi from `data/rx/hindi_templates.json`. The doctor sees the preview before sending.
-- The doctor's ready-made questions and advice live in `data/consult/*.json`, each with English and Hindi.
+- The app does not rank patients by how serious they sound: the doctor's queue is first come, first served. Punjabi text is marked `TODO verify` until a Punjabi reader checks it.
+- The explain-back only repeats what the doctor wrote, in simple Hindi or Punjabi from `data/rx/rx_templates.json`. The doctor sees the preview before sending.
+- The doctor's ready-made questions and advice live in `data/consult/*.json`, with English, Hindi and Punjabi text.
 - Nothing in this app constitutes medical advice. It is a communication aid for a consult already in progress.
 
 ---
@@ -221,23 +244,26 @@ Everything editable lives in **`web/src/content/site.ts`**:
 ```
 lakshan-setu/
 ├── data/
-│   ├── lexicon/          # phrases.json, red_flags.json, symptoms.json, dialect_normalise.json
-│   ├── rx/               # hindi_templates.json (prescription → Hindi)
+│   ├── lexicon/          # concepts.json, packs/, modifiers/, dialect_hr.json
+│   ├── source/           # spreadsheets and review files (not in the image)
+│   ├── rx/               # rx_templates.json (prescription → Hindi and Punjabi)
 │   ├── consult/          # questions.json, advice.json (doctor → patient, bilingual)
-│   └── eval/             # test_sentences.jsonl
+│   └── eval/             # {hi,hr,pa}_speech, *_dataset, negatives, test_sentences (.jsonl)
 ├── server/
 │   ├── app/
-│   │   ├── pipeline/     # normalise → lexicon → extract → followup → red_flags → summary, consult, rx_*
-│   │   ├── providers/    # sarvam.py (STT/TTS), translate.py (optional, Sarvam or LLM)
+│   │   ├── pipeline/     # normalise → lexicon → extract → run → summary, consult, rx_*
+│   │   ├── providers/    # sarvam.py (STT/TTS), translate.py (Sarvam Translate)
+│   │   ├── languages.py  # hi / hr / pa → Sarvam language codes
 │   │   ├── routers/      # auth, sessions, doctor, speech, rx, eval
 │   │   ├── pdf.py        # bilingual prescription slip (fpdf2 + HarfBuzz)
-│   │   └── assets/fonts/ # Mukta + Tiro Devanagari Hindi (SIL OFL)
-│   └── scripts/          # run_eval.py, seed_demo.py
+│   │   └── assets/fonts/ # Mukta, Tiro Devanagari Hindi, Noto Sans Gurmukhi (SIL OFL)
+│   └── scripts/          # translate_templates.py, run_eval.py, import_dataset.py, import_pa_dataset.py, seed_demo.py
 ├── web/src/
 │   ├── content/site.ts   # homepage text, founders, demo video id
+│   ├── i18n/             # patient strings: hi.ts, pa.ts, useT()
 │   ├── pages/            # Home, patient/*, doctor/*, Demo, Eval
-│   ├── components/       # patient/*, doctor/* (AskPanel, PrescribePanel), FollowUpCard, …
-│   └── lib/voice/        # browserStt, wavRecorder, speak, useVoice, useDictation, useSpeaker
+│   ├── components/       # patient/*, doctor/* (AskPanel, PrescribePanel), …
+│   └── lib/voice/        # wavRecorder, stt, speak, useVoice, useDictation, useSpeaker (all Sarvam via /api)
 ├── var/                  # SQLite DB and eval results (git-ignored)
 ├── Dockerfile
 ├── docker-compose.yml
@@ -248,7 +274,7 @@ lakshan-setu/
 
 ## Out of scope
 
-Diagnosis or prescribing by the app, patient accounts (patients sign in with name and age only), ABHA / hospital-record integration, a native mobile app, and languages beyond Hindi and Haryanvi. All listed in the pitch deck.
+Diagnosis or prescribing by the app, patient accounts (patients sign in with name and age only), ABHA / hospital-record integration, a native mobile app, and languages beyond Hindi, Haryanvi and Punjabi. All listed in the pitch deck.
 
 ---
 

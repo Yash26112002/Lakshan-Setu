@@ -2,8 +2,7 @@
 SQLModel database models.
 
 Session status lifecycle (patient visit):
-  intake      patient is speaking at the kiosk
-  follow_up   the app asked its own clarifying question (lexicon follow-up)
+  intake      patient is speaking or typing at the kiosk
   waiting     patient pressed "send to doctor"; in the doctor's queue
   in_consult  a doctor opened the visit
   done        doctor sent the prescription to the patient
@@ -21,7 +20,7 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-ACTIVE_STATUSES = ("intake", "follow_up", "waiting", "in_consult")
+ACTIVE_STATUSES = ("intake", "waiting", "in_consult")
 CLOSED_STATUSES = ("done", "seen")
 
 
@@ -56,7 +55,8 @@ class Session(SQLModel, table=True):
     sex: Optional[str] = None  # M / F / O
     created_at: datetime = Field(default_factory=_utcnow)
     status: str = "intake"
-    triage: str = "green"   # green | amber | red
+    triage: str = "green"   # legacy column, unused: kept so old SQLite files still insert
+    language: str = "hi"    # hi | hr | pa
     asked_for_medicine: bool = False
     doctor_id: Optional[int] = Field(default=None, foreign_key="doctors.id")
     submitted_at: Optional[datetime] = None
@@ -70,7 +70,7 @@ class Utterance(SQLModel, table=True):
     session_id: int = Field(foreign_key="sessions.id")
     text_original: str
     text_normalised: str = ""
-    source: str = "browser"  # browser | sarvam | typed
+    source: str = "typed"  # sarvam | typed
     english_gist: Optional[str] = None
     created_at: datetime = Field(default_factory=_utcnow)
 
@@ -88,22 +88,9 @@ class Finding(SQLModel, table=True):
     span_end: int = 0
     duration: Optional[str] = None
     pattern: Optional[str] = None
-    status: str = "confirmed"  # confirmed | needs_follow_up | resolved
+    severity: Optional[str] = None
+    status: str = "confirmed"  # confirmed | ambiguous | denied (the patient said they do not have it)
     verified: bool = False
-
-
-class FollowUp(SQLModel, table=True):
-    __tablename__ = "follow_ups"
-
-    id: Optional[int] = Field(default=None, primary_key=True)
-    session_id: int = Field(foreign_key="sessions.id")
-    finding_id: int = Field(foreign_key="findings.id")
-    question_hi: str
-    options_json: str  # JSON string
-    answer_text: Optional[str] = None
-    answer_code: Optional[str] = None
-    asked_at: datetime = Field(default_factory=_utcnow)
-    answered_at: Optional[datetime] = None
 
 
 class DoctorQuestion(SQLModel, table=True):
@@ -117,25 +104,14 @@ class DoctorQuestion(SQLModel, table=True):
     template_id: Optional[str] = None
     text_en: str = ""
     text_hi: str
+    text_pa: str = ""           # filled for Punjabi patients
     kind: str = "free"          # yes_no | choice | free
     options_json: str = "[]"    # [{code, label_hi, label_en, icon}]
-    answer_text: Optional[str] = None   # what the patient said / tapped (Hindi)
+    answer_text: Optional[str] = None   # what the patient said (Hindi, Haryanvi or Punjabi)
     answer_code: Optional[str] = None   # option code when tapped or recognised
     answer_en: Optional[str] = None     # English for the doctor
     asked_at: datetime = Field(default_factory=_utcnow)
     answered_at: Optional[datetime] = None
-
-
-class Alert(SQLModel, table=True):
-    __tablename__ = "alerts"
-
-    id: Optional[int] = Field(default=None, primary_key=True)
-    session_id: int = Field(foreign_key="sessions.id")
-    rule_id: str
-    level: str  # red | amber
-    alert_en: str
-    trigger_words: str = ""
-    created_at: datetime = Field(default_factory=_utcnow)
 
 
 class Prescription(SQLModel, table=True):
@@ -146,7 +122,8 @@ class Prescription(SQLModel, table=True):
     dictation_en: str = ""
     items_json: str = "[]"
     explanation_hi: str = ""
-    advice_json: str = "[]"      # [{code, en, hi}]
+    explanation_pa: str = ""
+    advice_json: str = "[]"      # [{code, en, hi, pa}]
     follow_up_days: Optional[int] = None
     notes_en: str = ""
     doctor_id: Optional[int] = Field(default=None, foreign_key="doctors.id")

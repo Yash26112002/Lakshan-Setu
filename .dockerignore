@@ -14,3 +14,5 @@ server/var
 .claude
 .agents
 **/.DS_Store
+# Spreadsheets and review files are developer inputs, not read at runtime.
+data/source

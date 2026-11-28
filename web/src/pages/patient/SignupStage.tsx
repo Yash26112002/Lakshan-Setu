@@ -1,32 +1,76 @@
 import { useState } from "react";
-import { Loader2, Mic, Minus, Plus, Square, Volume2 } from "lucide-react";
+import { ArrowLeft, Loader2, Mic, Minus, Plus, Square, Volume2 } from "lucide-react";
+import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
+import { useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { StoredVisit } from "@/lib/auth";
-import type { CreateSessionResponse } from "@/lib/types";
+import type { CreateSessionResponse, PatientLang } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useDictation } from "@/lib/voice/useDictation";
 import type { Speaker } from "./PatientApp";
 
-const INTRO_HI = "नमस्ते! अपना नाम और उम्र बताइए। फिर अपनी तकलीफ़ बोलकर बताइए।";
-
-const SEXES: Array<{ code: "M" | "F" | "O"; label: string }> = [
-  { code: "F", label: "महिला" },
-  { code: "M", label: "पुरुष" },
-  { code: "O", label: "अन्य" },
+/** Each language is written in its own script so a patient can find theirs without reading another. */
+const LANGUAGES: Array<{ code: PatientLang; label: string; htmlLang: string }> = [
+  { code: "hi", label: "हिन्दी", htmlLang: "hi" },
+  { code: "hr", label: "हरियाणवी", htmlLang: "hi" },
+  { code: "pa", label: "ਪੰਜਾਬੀ", htmlLang: "pa" },
 ];
 
+function LanguageStep({ onPick }: { onPick: (lang: PatientLang) => void }) {
+  const { lang } = useLanguage();
+  return (
+    <section className="rounded-[28px] border border-line bg-paper p-7 shadow-slip sm:p-10">
+      <h1 className="font-display text-[40px] leading-tight text-ink sm:text-[48px]">
+        <span lang="hi">भाषा चुनिए</span>
+        <span className="mx-3 text-ink-faint" aria-hidden="true">·</span>
+        <span lang="pa">ਭਾਸ਼ਾ ਚੁਣੋ</span>
+      </h1>
+      <div className="mt-9 grid gap-4 sm:grid-cols-3">
+        {LANGUAGES.map((l) => (
+          <button
+            key={l.code}
+            type="button"
+            lang={l.htmlLang}
+            aria-pressed={lang === l.code}
+            onClick={() => onPick(l.code)}
+            className={cn(
+              "flex h-[140px] items-center justify-center rounded-[22px] border-2 px-4 text-[38px] font-bold transition-colors",
+              lang === l.code
+                ? "border-stamp bg-stamp-soft text-stamp"
+                : "border-line bg-paper text-ink hover:border-stamp/40 hover:bg-stamp-soft/50"
+            )}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreated: (v: StoredVisit) => void }) {
+  const t = useT();
+  const { lang, setLang, htmlLang } = useLanguage();
+  const [step, setStep] = useState<"language" | "details">("language");
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [sex, setSex] = useState<"M" | "F" | "O" | null>(null);
   const [errors, setErrors] = useState<{ name?: string; age?: string; server?: string }>({});
   const [busy, setBusy] = useState(false);
 
-  const dictation = useDictation("hi-IN", (text) => {
-    setName(text.replace(/[।.,]/g, "").replace(/^(मेरा नाम|नाम)\s*/, "").replace(/\s*(है|हैं)$/, "").trim());
-    dictation.stop();
-  });
+  const dictation = useDictation(lang, (text) => setName(t.signup.cleanName(text)));
+
+  if (step === "language") {
+    return (
+      <LanguageStep
+        onPick={(l) => {
+          setLang(l);
+          setStep("details");
+        }}
+      />
+    );
+  }
 
   const ageNum = Number(age);
   const bumpAge = (d: number) => {
@@ -37,8 +81,8 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
-    if (!name.trim()) next.name = "अपना नाम लिखिए या बोलिए।";
-    if (age === "" || !Number.isInteger(ageNum) || ageNum < 0 || ageNum > 120) next.age = "उम्र लिखिए (0 से 120 साल)।";
+    if (!name.trim()) next.name = t.signup.nameError;
+    if (age === "" || !Number.isInteger(ageNum) || ageNum < 0 || ageNum > 120) next.age = t.signup.ageError;
     setErrors(next);
     if (next.name || next.age) return;
 
@@ -48,75 +92,95 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
         name: name.trim(),
         age: ageNum,
         sex: sex ?? undefined,
+        language: lang,
       });
-      dictation.stop();
-      onCreated({ id: res.id, token_no: res.token_no, name: name.trim() });
+      onCreated({ id: res.id, token_no: res.token_no, name: name.trim(), language: res.language });
     } catch {
-      setErrors({ server: "सर्वर से जुड़ नहीं पाए। इंटरनेट देखकर फिर से दबाइए।" });
+      setErrors({ server: t.signup.serverError });
     } finally {
       setBusy(false);
     }
   };
 
+  const sexes: Array<{ code: "M" | "F" | "O"; label: string }> = [
+    { code: "F", label: t.signup.sexes.F },
+    { code: "M", label: t.signup.sexes.M },
+    { code: "O", label: t.signup.sexes.O },
+  ];
+
   return (
     <section className="rounded-[28px] border border-line bg-paper p-7 shadow-slip sm:p-10">
+      <button
+        type="button"
+        onClick={() => setStep("language")}
+        className="mb-5 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-[17px] font-semibold text-stamp hover:bg-stamp-soft/60"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span lang={LANGUAGES.find((l) => l.code === lang)?.htmlLang}>{LANGUAGES.find((l) => l.code === lang)?.label}</span>
+      </button>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 lang="hi" className="font-display text-[44px] leading-tight text-ink sm:text-[52px]">
-            नमस्ते
+          <h1 lang={htmlLang} className="font-display text-[44px] leading-tight text-ink sm:text-[52px]">
+            {t.signup.title}
           </h1>
-          <p lang="hi" className="mt-2 max-w-[30rem] text-[22px] leading-snug text-ink-muted">
-            अपना नाम और उम्र बताइए। फिर अपनी तकलीफ़ बोलकर बताइए।
+          <p lang={htmlLang} className="mt-2 max-w-[30rem] text-[22px] leading-snug text-ink-muted">
+            {t.signup.subtitle}
           </p>
         </div>
-        <Button type="button" variant="outline" size="lg" onClick={() => void speaker.say(INTRO_HI)} className="shrink-0">
+        <Button type="button" variant="outline" size="lg" onClick={() => void speaker.say(t.signup.intro)} className="shrink-0">
           <Volume2 className="h-6 w-6" aria-hidden="true" />
-          <span lang="hi">सुनें</span>
+          <span lang={htmlLang}>{t.signup.listen}</span>
         </Button>
       </div>
 
-      <form onSubmit={submit} noValidate className="mt-9 flex flex-col gap-7" lang="hi">
+      <form onSubmit={submit} noValidate className="mt-9 flex flex-col gap-7" lang={htmlLang}>
         <div>
           <label htmlFor="p-name" className="label text-[19px]">
-            आपका नाम
+            {t.signup.nameLabel}
           </label>
           <div className="flex gap-3">
             <input
               id="p-name"
-              value={dictation.listening && dictation.interim ? dictation.interim : name}
+              value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="जैसे: कमला देवी"
+              placeholder={t.signup.namePlaceholder}
               autoComplete="off"
               aria-invalid={!!errors.name}
               className="field h-[72px] flex-1 text-[26px]"
             />
-            {dictation.supported && (
-              <button
-                type="button"
-                onClick={dictation.toggle}
-                aria-label={dictation.listening ? "रुकें" : "नाम बोलकर लिखें"}
-                className={cn(
-                  "flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl text-white transition-colors",
-                  dictation.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
-                )}
-              >
-                {dictation.listening ? <Square className="h-7 w-7" /> : <Mic className="h-8 w-8" />}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={dictation.toggle}
+              disabled={!dictation.supported || dictation.transcribing}
+              aria-label={dictation.listening ? t.signup.dictationStop : t.signup.dictationStart}
+              className={cn(
+                "flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl text-white transition-colors disabled:opacity-40",
+                dictation.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
+              )}
+            >
+              {dictation.transcribing ? (
+                <Loader2 className="h-7 w-7 animate-spin" />
+              ) : dictation.listening ? (
+                <Square className="h-7 w-7" />
+              ) : (
+                <Mic className="h-8 w-8" />
+              )}
+            </button>
           </div>
+          <VoiceOffNote className="mt-2" />
           {errors.name && <p className="mt-2 text-[17px] font-semibold text-alert">{errors.name}</p>}
         </div>
 
         <div className="grid gap-7 sm:grid-cols-[auto_1fr]">
           <div>
             <label htmlFor="p-age" className="label text-[19px]">
-              उम्र (साल)
+              {t.signup.ageLabel}
             </label>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => bumpAge(-1)}
-                aria-label="उम्र एक कम"
+                aria-label={t.signup.ageDown}
                 className="flex h-[72px] w-16 items-center justify-center rounded-2xl border border-line bg-canvas text-ink hover:border-stamp/40"
               >
                 <Minus className="h-6 w-6" />
@@ -133,7 +197,7 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
               <button
                 type="button"
                 onClick={() => bumpAge(1)}
-                aria-label="उम्र एक ज़्यादा"
+                aria-label={t.signup.ageUp}
                 className="flex h-[72px] w-16 items-center justify-center rounded-2xl border border-line bg-canvas text-ink hover:border-stamp/40"
               >
                 <Plus className="h-6 w-6" />
@@ -144,10 +208,10 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
 
           <fieldset>
             <legend className="label text-[19px]">
-              आप हैं <span className="font-normal text-ink-muted">(चाहें तो)</span>
+              {t.signup.sexLegend} <span className="font-normal text-ink-muted">{t.signup.optional}</span>
             </legend>
             <div className="grid grid-cols-3 gap-2">
-              {SEXES.map((s) => (
+              {sexes.map((s) => (
                 <button
                   key={s.code}
                   type="button"
@@ -175,9 +239,9 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
 
         <Button type="submit" size="xl" disabled={busy} className="w-full">
           {busy && <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />}
-          आगे बढ़ें
+          {t.signup.next}
         </Button>
-        <p className="-mt-2 text-center text-[16px] text-ink-muted">आपकी बात सिर्फ़ डॉक्टर के लिए है।</p>
+        <p className="-mt-2 text-center text-[16px] text-ink-muted">{t.signup.privacy}</p>
       </form>
     </section>
   );

@@ -6,6 +6,10 @@ import "@fontsource/mukta/600.css";
 import "@fontsource/mukta/700.css";
 import "@fontsource/tiro-devanagari-hindi/400.css";
 import "@fontsource/tiro-devanagari-hindi/400-italic.css";
+import "@fontsource/noto-sans-gurmukhi/400.css";
+import "@fontsource/noto-sans-gurmukhi/500.css";
+import "@fontsource/noto-sans-gurmukhi/600.css";
+import "@fontsource/noto-sans-gurmukhi/700.css";
 import App from "./App.tsx";
 import "./index.css";
 

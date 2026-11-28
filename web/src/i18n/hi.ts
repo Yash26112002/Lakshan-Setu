@@ -1,0 +1,120 @@
+// Patient-facing strings in Hindi. Haryanvi patients (hr) read these too.
+// pa.ts must have exactly the same shape (it is typed as `Strings`).
+
+export const hi = {
+  app: {
+    tapToHear: "आवाज़ सुनने के लिए यहाँ दबाइए",
+    number: "नंबर",
+    newPatient: "नया मरीज़",
+    newPatientConfirm: "हाँ, नया मरीज़",
+    doctorReading: "डॉक्टर साहब आपकी बात पढ़ रहे हैं। थोड़ा इंतज़ार कीजिए।",
+    stepsLabel: "आपकी विज़िट के चरण",
+    steps: ["नाम", "तकलीफ़", "डॉक्टर", "दवाई"],
+    // Written for the people running the kiosk, so it stays in English on every language.
+    voiceOff: "Voice needs a Sarvam key. You can type instead.",
+  },
+  signup: {
+    intro: "नमस्ते! अपना नाम और उम्र बताइए। फिर अपनी तकलीफ़ बोलकर बताइए।",
+    title: "नमस्ते",
+    subtitle: "अपना नाम और उम्र बताइए। फिर अपनी तकलीफ़ बोलकर बताइए।",
+    listen: "सुनें",
+    nameLabel: "आपका नाम",
+    namePlaceholder: "जैसे: कमला देवी",
+    nameError: "अपना नाम लिखिए या बोलिए।",
+    ageError: "उम्र लिखिए (0 से 120 साल)।",
+    dictationStop: "रुकें",
+    dictationStart: "नाम बोलकर लिखें",
+    ageLabel: "उम्र (साल)",
+    ageDown: "उम्र एक कम",
+    ageUp: "उम्र एक ज़्यादा",
+    sexLegend: "आप हैं",
+    optional: "(चाहें तो)",
+    sexes: { F: "महिला", M: "पुरुष", O: "अन्य" },
+    serverError: "सर्वर से जुड़ नहीं पाए। इंटरनेट देखकर फिर से दबाइए।",
+    next: "आगे बढ़ें",
+    privacy: "आपकी बात सिर्फ़ डॉक्टर के लिए है।",
+    cleanName: (spoken: string): string =>
+      spoken
+        .replace(/[।.,]/g, "")
+        .replace(/^(मेरा नाम|नाम)\s*/, "")
+        .replace(/\s*(है|हैं)$/, "")
+        .trim(),
+  },
+  record: {
+    greeting: (name: string, token: number): string =>
+      `नमस्ते ${name} जी। आपका नंबर ${token} है। माइक दबाइए और अपनी तकलीफ़ बताइए।`,
+    title: (name: string): string => `${name} जी, अपनी तकलीफ़ बताइए`,
+    subtitle: "जैसे घर पर बोलते हैं, वैसे ही बोलिए। हरियाणवी भी चलेगी।",
+    sent: "आपकी बात डॉक्टर साहब तक पहुँच गई है। स्क्रीन के पास रहिए, डॉक्टर साहब कुछ पूछ सकते हैं।",
+    sendError: "भेज नहीं पाए। इंटरनेट देखकर फिर से दबाइए।",
+    serverError: "सर्वर से संपर्क नहीं हो पा रहा है। फिर से बोलिए।",
+    micError: (code: string): string =>
+      `माइक नहीं चल पाया (${code})। नीचे लिखकर बताइए, या ब्राउज़र में माइक की अनुमति दीजिए।`,
+    transcriptPlaceholder: "माइक दबाइए और बोलिए। आप जो बोलेंगे, यहाँ लिखा दिखेगा।",
+    understanding: "समझ रहे हैं…",
+    chipsHeading: "डॉक्टर के लिए लिखा गया",
+    micStopAria: "माइक बंद करें",
+    micStartAria: "माइक चालू करें",
+    listeningLine: "सुन रहे हैं… बोलते रहिए",
+    tapToSpeak: "बोलने के लिए माइक दबाइए",
+    typedPlaceholder: "अपनी तकलीफ़ यहाँ लिखिए…",
+    typedAria: "तकलीफ़ लिखिए",
+    sendAria: "भेजें",
+    replay: "फिर से सुनें",
+    typeToggleAria: "लिखकर बताएँ",
+    sendToDoctor: "डॉक्टर को भेजें",
+    sendHint: "कुछ बोलने के बाद यह बटन चालू होगा। बोलकर “बस” कहने से भी भेज दिया जाएगा।",
+  },
+  waiting: {
+    reading: "डॉक्टर साहब आपकी बात पढ़ रहे हैं",
+    ahead: (n: number): string => `आपसे पहले ${n} मरीज़ हैं`,
+    next: "अगला नंबर आपका है",
+    body: "डॉक्टर साहब कुछ पूछेंगे तो यहीं दिखेगा और बोलकर सुनाया जाएगा। स्क्रीन के पास रहिए।",
+    yourNumber: "आपका नंबर",
+    toldDoctor: "आपने डॉक्टर को बताया",
+    addMorePrompt: "जो और बताना है, बोलिए",
+    addMore: "कुछ और बताना है?",
+  },
+  question: {
+    asking: "डॉक्टर साहब पूछ रहे हैं।",
+    header: (doctor: string): string => `${doctor} पूछ रहे हैं`,
+    defaultDoctor: "डॉक्टर साहब",
+    hearAgain: "फिर से सुनें",
+    sentThanks: "धन्यवाद। आपका जवाब डॉक्टर साहब को भेज दिया।",
+    sendError: "जवाब नहीं भेज पाए। फिर से कोशिश कीजिए।",
+    sending: "भेज रहे हैं…",
+    answerLabel: "माइक दबाकर जवाब बोलिए",
+  },
+  done: {
+    thanks: (name: string): string =>
+      `धन्यवाद ${name} जी! डॉक्टर साहब ने आपकी दवाई लिख दी है। दवाइयाँ स्क्रीन पर लिखी हैं।`,
+    pointDownload: "दवाई की पर्ची डाउनलोड करने के लिए यह हरा बटन दबाइए।",
+    heading: (name: string): string => `धन्यवाद, ${name} जी`,
+    wrote: "डॉक्टर साहब ने आपकी दवाई लिख दी है।",
+    yourMedicines: "आपकी दवाइयाँ",
+    hearAll: "सारी दवाई सुनें",
+    listenTo: (medicine: string): string => `${medicine} सुनें`,
+    slots: { morning: "सुबह", afternoon: "दोपहर", night: "रात" },
+    yes: "हाँ",
+    no: "नहीं",
+    adviceTitle: "डॉक्टर साहब की सलाह",
+    download: "दवाई की पर्ची डाउनलोड करें (PDF)",
+    showChemist: "यह पर्ची केमिस्ट और घरवालों को दिखा सकते हैं।",
+    goHome: "होम पेज पर जाएँ",
+    newPatient: "नया मरीज़ शुरू करें",
+    closedThanks: (name: string): string => `धन्यवाद ${name} जी। डॉक्टर साहब ने आपकी बात देख ली है।`,
+    closedBody: "डॉक्टर साहब ने आपकी बात देख ली है।",
+  },
+  voiceAnswer: {
+    defaultLabel: "बोलकर जवाब दीजिए",
+    stop: "रुकें",
+    listening: "सुन रहे हैं… बोलिए",
+    typedPlaceholder: "यहाँ लिखिए…",
+    typedAria: "लिखकर जवाब",
+    send: "भेजें",
+    typeInstead: "लिखकर बताना है?",
+  },
+  medicineNotice: "दवाई डॉक्टर साहब ही बताएंगे। आप अपनी तकलीफ़ बताते रहिए।",
+};
+
+export type Strings = typeof hi;

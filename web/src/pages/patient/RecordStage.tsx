@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Keyboard, Mic, Send, Square, Volume2 } from "lucide-react";
-import { FollowUpCard } from "@/components/FollowUpCard";
 import { LiveTranscript, type TranscriptLine } from "@/components/LiveTranscript";
 import { MedicineNotice } from "@/components/MedicineNotice";
-import { RedFlagBanner } from "@/components/RedFlagBanner";
+import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
+import { useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { StoredVisit } from "@/lib/auth";
-import type { FinishResponse, FollowUpQuestion, MatchResult, TurnResult } from "@/lib/types";
+import type { FinishResponse, MatchResult, TurnResult } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useVoice } from "@/lib/voice/useVoice";
 import type { Speaker } from "./PatientApp";
 
-type Source = "browser" | "sarvam" | "typed";
+type Source = "sarvam" | "typed";
 
 export function RecordStage({
   visit,
@@ -23,10 +23,10 @@ export function RecordStage({
   speaker: Speaker;
   onSubmitted: () => void;
 }) {
+  const t = useT();
+  const { lang, htmlLang } = useLanguage();
   const [lines, setLines] = useState<TranscriptLine[]>([]);
   const [chips, setChips] = useState<MatchResult[]>([]);
-  const [followUp, setFollowUp] = useState<FollowUpQuestion | null>(null);
-  const [redAlertHi, setRedAlertHi] = useState<string | null>(null);
   const [medicineNotice, setMedicineNotice] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [sending, setSending] = useState(false);
@@ -34,13 +34,12 @@ export function RecordStage({
   const [showTyped, setShowTyped] = useState(false);
   const [typed, setTyped] = useState("");
 
-  const followUpRef = useRef<FollowUpQuestion | null>(null);
-  followUpRef.current = followUp;
   const submittedRef = useRef(false);
   const handleFinalRef = useRef<(t: string, s: Source, gist?: string) => Promise<void>>(async () => {});
 
   const voice = useVoice({
-    onFinalTranscript: (t, s, gist) => void handleFinalRef.current(t, s, gist),
+    language: lang,
+    onFinalTranscript: (text, source, gist) => void handleFinalRef.current(text, source, gist),
   });
   const listeningRef = useRef(false);
   listeningRef.current = voice.listening;
@@ -62,14 +61,15 @@ export function RecordStage({
     if (greeted.current) return;
     greeted.current = true;
     void (async () => {
-      await speaker.say(`नमस्ते ${visit.name} जी। आपका नंबर ${visit.token_no} है। माइक दबाइए और अपनी तकलीफ़ बताइए।`);
+      await speaker.say(t.record.greeting(visit.name, visit.token_no));
       if (voice.supported && !submittedRef.current) void voice.startListening();
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Without voice, or when the microphone is refused, typing is the way in.
   useEffect(() => {
-    if (!voice.supported || voice.error === "not-allowed" || voice.error === "service-not-allowed") setShowTyped(true);
+    if (!voice.supported || voice.error === "not-allowed") setShowTyped(true);
   }, [voice.supported, voice.error]);
 
   const sendToDoctor = useCallback(
@@ -79,77 +79,49 @@ export function RecordStage({
       setSending(true);
       try {
         if (!alreadySubmitted) await api.post<FinishResponse>(`/sessions/${visit.id}/finish`);
-        await speaker.say("आपकी बात डॉक्टर साहब तक पहुँच गई है। स्क्रीन के पास रहिए, डॉक्टर साहब कुछ पूछ सकते हैं।");
+        await speaker.say(t.record.sent);
         onSubmitted();
       } catch {
         submittedRef.current = false;
-        setServerError("भेज नहीं पाए। इंटरनेट देखकर फिर से दबाइए।");
+        setServerError(t.record.sendError);
       } finally {
         setSending(false);
       }
     },
-    [onSubmitted, speaker, visit.id, voice]
-  );
-
-  const applyTurn = useCallback(
-    async (res: TurnResult, spoken?: string, source: Source = "browser") => {
-      if (spoken) setLines((prev) => [...prev, { text: spoken, matches: res.matches }]);
-      if (res.matches.length) setChips((prev) => [...prev, ...res.matches]);
-      setFollowUp(res.follow_up);
-      if (res.alert) setRedAlertHi(res.alert.alert_hi);
-      if (res.medicine_request) setMedicineNotice(true);
-      // "बस" / "हो गया" by voice: the server already queued the visit.
-      if (source !== "typed" && res.say_hi.includes("पहुँच गई")) {
-        await sendToDoctor(true);
-        return;
-      }
-      if (res.say_hi) await say(res.say_hi);
-    },
-    [say, sendToDoctor]
+    [onSubmitted, speaker, t, visit.id, voice]
   );
 
   const handleText = useCallback(
-    async (text: string, source: Source = "browser", englishGist?: string) => {
+    async (text: string, source: Source = "sarvam", englishGist?: string) => {
       const clean = text.trim();
       if (!clean || submittedRef.current) return;
       setProcessing(true);
       setServerError(null);
       try {
-        const fu = followUpRef.current;
-        const res = fu
-          ? await api.post<TurnResult>(`/sessions/${visit.id}/follow-ups/${fu.id}`, { text: clean })
-          : await api.post<TurnResult>(`/sessions/${visit.id}/utterances`, {
-              text: clean,
-              source,
-              english_gist: englishGist,
-            });
-        await applyTurn(res, clean, source);
+        const res = await api.post<TurnResult>(`/sessions/${visit.id}/utterances`, {
+          text: clean,
+          source,
+          english_gist: englishGist,
+        });
+        setLines((prev) => [...prev, { text: clean, matches: res.matches }]);
+        const spoken = res.matches.filter((m) => !m.negated);
+        if (spoken.length) setChips((prev) => [...prev, ...spoken]);
+        if (res.medicine_request) setMedicineNotice(true);
+        // "बस" / "ਬੱਸ": the server already queued the visit.
+        if (res.finished) {
+          await sendToDoctor(true);
+          return;
+        }
+        if (res.say) await say(res.say);
       } catch {
-        setServerError("सर्वर से संपर्क नहीं हो पा रहा है। फिर से बोलिए।");
+        setServerError(t.record.serverError);
       } finally {
         setProcessing(false);
       }
     },
-    [applyTurn, visit.id]
+    [say, sendToDoctor, t, visit.id]
   );
   handleFinalRef.current = handleText;
-
-  const pickOption = useCallback(
-    async (code: string) => {
-      const fu = followUpRef.current;
-      if (!fu) return;
-      setProcessing(true);
-      try {
-        const res = await api.post<TurnResult>(`/sessions/${visit.id}/follow-ups/${fu.id}`, { code });
-        await applyTurn(res);
-      } catch {
-        setServerError("सर्वर से संपर्क नहीं हो पा रहा है।");
-      } finally {
-        setProcessing(false);
-      }
-    },
-    [applyTurn, visit.id]
-  );
 
   // Space toggles the mic (kiosk keyboard shortcut).
   useEffect(() => {
@@ -158,7 +130,7 @@ export function RecordStage({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
       e.preventDefault();
-      voice.toggleListening();
+      if (voice.supported) voice.toggleListening();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -169,33 +141,35 @@ export function RecordStage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 lang="hi" className="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
-          {visit.name} जी, अपनी तकलीफ़ बताइए
+        <h1 lang={htmlLang} className="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+          {t.record.title(visit.name)}
         </h1>
-        <p lang="hi" className="mt-2 text-[20px] text-ink-muted">
-          जैसे घर पर बोलते हैं, वैसे ही बोलिए। हरियाणवी भी चलेगी।
+        <p lang={htmlLang} className="mt-2 text-[20px] text-ink-muted">
+          {t.record.subtitle}
         </p>
       </div>
 
-      {redAlertHi && <RedFlagBanner alertHi={redAlertHi} />}
-
       {serverError && (
-        <p role="alert" lang="hi" className="rounded-2xl bg-alert-soft px-5 py-3 text-[19px] font-semibold text-alert">
+        <p role="alert" lang={htmlLang} className="rounded-2xl bg-alert-soft px-5 py-3 text-[19px] font-semibold text-alert">
           {serverError}
         </p>
       )}
-      {voice.error && !["no-speech", "aborted"].includes(voice.error) && (
-        <p lang="hi" className="rounded-2xl border border-marigold/50 bg-marigold-soft px-5 py-3 text-[18px] text-ink">
-          माइक नहीं चल पाया ({voice.error})। नीचे लिखकर बताइए, या ब्राउज़र में माइक की अनुमति दीजिए।
+      {voice.error && !["unsupported"].includes(voice.error) && (
+        <p lang={htmlLang} className="rounded-2xl border border-marigold/50 bg-marigold-soft px-5 py-3 text-[18px] text-ink">
+          {t.record.micError(voice.error)}
         </p>
       )}
 
-      <LiveTranscript lines={lines} interimText={voice.interimText} processing={processing} />
+      <LiveTranscript
+        lines={lines}
+        interimText={voice.transcribing ? t.record.understanding : ""}
+        processing={processing}
+      />
 
       {chips.length > 0 && (
         <div className="rounded-[22px] border border-line bg-paper px-6 py-5">
-          <p lang="hi" className="text-[16px] font-semibold text-ink-muted">
-            डॉक्टर के लिए लिखा गया
+          <p lang={htmlLang} className="text-[16px] font-semibold text-ink-muted">
+            {t.record.chipsHeading}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {chips.map((m, i) => (
@@ -203,8 +177,8 @@ export function RecordStage({
                 key={`${m.phrase_id}-${i}`}
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[17px]"
               >
-                <span lang="hi" className="hl">{m.patient_words}</span>
-                <span className={cn("font-semibold", m.needs_follow_up ? "text-ink-muted" : "text-stamp")}>{m.label_en}</span>
+                <span className="hl">{m.patient_words}</span>
+                <span className={cn("font-semibold", m.ambiguous ? "text-ink-muted" : "text-stamp")}>{m.label_en}</span>
               </li>
             ))}
           </ul>
@@ -212,8 +186,6 @@ export function RecordStage({
       )}
 
       {medicineNotice && <MedicineNotice />}
-
-      {followUp && <FollowUpCard followUp={followUp} disabled={processing} onSelect={(c) => void pickOption(c)} />}
 
       {/* Microphone */}
       <div className="flex flex-col items-center gap-3 py-2">
@@ -230,8 +202,8 @@ export function RecordStage({
           <button
             type="button"
             onClick={voice.toggleListening}
-            disabled={!voice.supported || sending}
-            aria-label={voice.listening ? "माइक बंद करें" : "माइक चालू करें"}
+            disabled={!voice.supported || sending || voice.transcribing}
+            aria-label={voice.listening ? t.record.micStopAria : t.record.micStartAria}
             className={cn(
               "relative z-10 flex h-32 w-32 items-center justify-center rounded-full text-white shadow-lift transition-colors disabled:opacity-40",
               voice.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
@@ -240,9 +212,13 @@ export function RecordStage({
             {voice.listening ? <Square className="h-11 w-11" /> : <Mic className="h-14 w-14" />}
           </button>
         </div>
-        <p lang="hi" className="text-[19px] text-ink-muted">
-          {voice.listening ? "सुन रहे हैं… बोलते रहिए" : "बोलने के लिए माइक दबाइए"}
-        </p>
+        {voice.voiceOn ? (
+          <p lang={htmlLang} className="text-[19px] text-ink-muted">
+            {voice.listening ? t.record.listeningLine : t.record.tapToSpeak}
+          </p>
+        ) : (
+          <VoiceOffNote />
+        )}
       </div>
 
       {showTyped && (
@@ -256,14 +232,14 @@ export function RecordStage({
           }}
         >
           <input
-            lang="hi"
+            lang={htmlLang}
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
-            placeholder="अपनी तकलीफ़ यहाँ लिखिए…"
-            aria-label="तकलीफ़ लिखिए"
+            placeholder={t.record.typedPlaceholder}
+            aria-label={t.record.typedAria}
             className="field h-16 flex-1 text-[22px]"
           />
-          <Button type="submit" size="lg" disabled={processing || !typed.trim()} aria-label="भेजें">
+          <Button type="submit" size="lg" disabled={processing || !typed.trim()} aria-label={t.record.sendAria}>
             <Send className="h-5 w-5" />
           </Button>
         </form>
@@ -273,14 +249,14 @@ export function RecordStage({
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="lg" onClick={() => void speaker.replay()}>
             <Volume2 className="h-6 w-6" aria-hidden="true" />
-            <span lang="hi">फिर से सुनें</span>
+            <span lang={htmlLang}>{t.record.replay}</span>
           </Button>
           <Button
             type="button"
             variant="outline"
             size="lg"
             aria-pressed={showTyped}
-            aria-label="लिखकर बताएँ"
+            aria-label={t.record.typeToggleAria}
             onClick={() => setShowTyped((v) => !v)}
           >
             <Keyboard className="h-6 w-6" aria-hidden="true" />
@@ -288,12 +264,12 @@ export function RecordStage({
         </div>
         <Button type="button" variant="done" size="xl" disabled={!canSend} onClick={() => void sendToDoctor()}>
           <Check className="h-7 w-7" aria-hidden="true" />
-          <span lang="hi">डॉक्टर को भेजें</span>
+          <span lang={htmlLang}>{t.record.sendToDoctor}</span>
         </Button>
       </div>
       {lines.length === 0 && (
-        <p lang="hi" className="-mt-3 text-right text-[16px] text-ink-faint">
-          कुछ बोलने के बाद यह बटन चालू होगा। बोलकर “बस” कहने से भी भेज दिया जाएगा।
+        <p lang={htmlLang} className="-mt-3 text-right text-[16px] text-ink-faint">
+          {t.record.sendHint}
         </p>
       )}
     </div>

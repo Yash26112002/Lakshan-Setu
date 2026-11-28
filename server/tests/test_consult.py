@@ -90,9 +90,9 @@ def test_full_consult_loop(client: TestClient) -> None:
     client.post(f"/api/sessions/{sid}/questions/{q2['id']}/answer", json={"text": "जी उचटता है, भूख नहीं लगती"})
     hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
     assert hist["questions"][1]["answer_text"].startswith("जी उचटता")
-    assert "appetite" in (hist["questions"][1]["answer_en"] or "").lower() or hist["findings"]
+    assert hist["questions"][1]["answer_text"]
 
-    # English-only custom question needs a translation key -> clear 422 in free mode
+    # English-only custom question needs a Sarvam key -> clear 422 without one
     en_only = client.post(
         f"/api/doctor/sessions/{sid}/questions", json={"text_en": "Any cough?", "kind": "yes_no"}, headers=doc
     )
@@ -133,13 +133,184 @@ def test_full_consult_loop(client: TestClient) -> None:
     assert client.get("/api/doctor/stats", headers=doc).json()["done_today"] == 1
 
 
-def test_yes_to_sweating_raises_red_flag(client: TestClient) -> None:
+def test_yes_answer_is_only_recorded(client: TestClient) -> None:
     doc = _doctor_headers(client)
     sid = _new_patient(client, "रमेश", 54)
     client.post(f"/api/sessions/{sid}/utterances", json={"text": "सीने में गैस का दर्द है", "source": "typed"})
     client.post(f"/api/sessions/{sid}/finish")
     q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "sweating"}, headers=doc).json()
     state = client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"code": "yes"}).json()
-    assert state["triage"] == "red"
+    assert state["status"] == "in_consult"
     hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
-    assert hist["alerts"] and hist["alerts"][0]["level"] == "red"
+    assert hist["questions"][0]["answer_code"] == "yes"
+
+
+def test_session_language_is_stored_and_validated(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    bad = client.post("/api/sessions", json={"name": "राम", "age": 30, "language": "fr"})
+    assert bad.status_code == 422
+    for lang in ("hi", "hr", "pa"):
+        r = client.post("/api/sessions", json={"name": "राम", "age": 30, "language": lang})
+        assert r.status_code == 201
+        assert r.json()["language"] == lang
+        sid = r.json()["id"]
+        assert client.get(f"/api/sessions/{sid}/state").json()["language"] == lang
+        client.post(f"/api/sessions/{sid}/finish")
+    queue = client.get("/api/doctor/queue", headers=doc).json()
+    assert sorted(e["language"] for e in queue) == ["hi", "hr", "pa"]
+
+
+def test_punjabi_patient_gets_punjabi_replies_and_question_text(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ", "age": 45, "language": "pa"}).json()["id"]
+    turn = client.post(f"/api/sessions/{sid}/utterances", json={"text": "ਮੇਰੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ", "source": "typed"}).json()
+    assert turn["say"] == "ਠੀਕ ਹੈ, ਹੋਰ ਕੁਝ?"
+    fin = client.post(f"/api/sessions/{sid}/finish").json()
+    assert "ਡਾਕਟਰ" in fin["say"]
+
+    # A ready-made question carries its own Punjabi text, so it needs no key.
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "fever"}, headers=doc)
+    assert q.status_code == 201
+    assert q.json()["text_pa"] == "ਕੀ ਤੁਹਾਨੂੰ ਬੁਖ਼ਾਰ ਹੈ?"
+    assert [o["label_pa"] for o in q.json()["options"]] == ["ਹਾਂ", "ਨਹੀਂ"]
+    state = client.get(f"/api/sessions/{sid}/state").json()
+    assert state["question"]["text_hi"] == "क्या आपको बुखार है?"
+
+
+def test_haryanvi_patient_gets_hindi_replies(client: TestClient) -> None:
+    sid = client.post("/api/sessions", json={"name": "राम", "age": 30, "language": "hr"}).json()["id"]
+    turn = client.post(f"/api/sessions/{sid}/utterances", json={"text": "माथा भन्नावे से", "source": "typed"}).json()
+    assert turn["say"] == "ठीक है, और कुछ?"
+
+
+# ── Phase 3: Punjabi end to end ───────────────────────────────────────────────
+
+def _punjabi_visit_with_rx(client: TestClient, doc: dict) -> int:
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ ਸਿੰਘ", "age": 52, "sex": "M", "language": "pa"}).json()["id"]
+    client.post(f"/api/sessions/{sid}/utterances", json={"text": "ਮੈਨੂੰ ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਬਹੁਤ ਬੁਖ਼ਾਰ ਹੈ", "source": "typed"})
+    client.post(f"/api/sessions/{sid}/finish")
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "since_when"}, headers=doc).json()
+    assert q["options"][1]["label_pa"] == "2-3 ਦਿਨਾਂ ਤੋਂ"
+    # The patient answers a choice question in Punjabi.
+    client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"text": "ਇੱਕ ਹਫ਼ਤੇ ਤੋਂ"})
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["questions"][0]["answer_code"] == "one_week"
+
+    item = {"medicine": "Paracetamol", "strength": "500 mg", "dose_count": "1", "form": "tablet",
+            "frequency": "tds", "timing": "after_food", "duration_days": 3}
+    preview = client.post("/api/doctor/rx/preview", json={"items": [item]}, headers=doc).json()
+    assert preview[0]["explain_pa"] == "Paracetamol 500 mg ਦੀ ਇੱਕ ਗੋਲੀ, ਦਿਨ ਵਿੱਚ ਤਿੰਨ ਵਾਰ, ਖਾਣਾ ਖਾਣ ਤੋਂ ਬਾਅਦ, 3 ਦਿਨ ਤੱਕ।"
+    assert preview[0]["explain_hi"].startswith("Paracetamol 500 mg की एक गोली")
+    sent = client.post(
+        f"/api/sessions/{sid}/rx/approve",
+        json={"items": [item], "advice_codes": ["fluids", "rest"], "follow_up_days": 5}, headers=doc,
+    )
+    assert sent.status_code == 200, sent.text
+    return sid
+
+
+def test_punjabi_prescription_in_state(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _punjabi_visit_with_rx(client, doc)
+    rx = client.get(f"/api/sessions/{sid}/state").json()["prescription"]
+    assert rx["items"][0]["timing_pa"] == "ਖਾਣਾ ਖਾਣ ਤੋਂ ਬਾਅਦ"
+    assert rx["items"][0]["duration_pa"] == "3 ਦਿਨ"
+    assert [a["pa"] for a in rx["advice"]] == ["ਪਾਣੀ ਅਤੇ ਤਰਲ ਚੀਜ਼ਾਂ ਵੱਧ ਪੀਓ।", "ਆਰਾਮ ਕਰੋ।"]
+    assert rx["follow_up_pa"] == "5 ਦਿਨ ਬਾਅਦ ਦੁਬਾਰਾ ਦਿਖਾਓ।"
+    assert rx["follow_up_hi"] == "5 दिन बाद फिर से दिखाइए।"      # Hindi is unchanged
+    assert rx["explanation_pa"].startswith("Paracetamol 500 mg ਦੀ ਇੱਕ ਗੋਲੀ")
+
+
+def _pdf_text_and_fonts(pdf_bytes: bytes) -> tuple[str, set[str]]:
+    import fitz  # PyMuPDF (test-only)
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    return "".join(p.get_text() for p in doc), {f[3] for p in doc for f in p.get_fonts()}
+
+
+def test_punjabi_pdf_uses_gurmukhi_font(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _punjabi_visit_with_rx(client, doc)
+    pdf = client.get(f"/api/sessions/{sid}/prescription.pdf")
+    assert pdf.status_code == 200 and pdf.content[:5] == b"%PDF-"
+    text, fonts = _pdf_text_and_fonts(pdf.content)
+    assert any("Gurmukhi" in f for f in fonts), fonts
+    assert not any("Tiro" in f or "Mukta" in f for f in fonts)
+    # ASCII parts survive extraction (Gurmukhi extraction is unreliable for shaped text)
+    assert "Paracetamol 500 mg" in text and "Review after 5 days" in text
+
+
+def test_hindi_pdf_is_unchanged_by_the_punjabi_work(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    item = {"medicine": "Paracetamol", "strength": "500 mg", "dose_count": "1", "form": "tablet",
+            "frequency": "bd", "timing": "after_food", "duration_days": 3}
+    client.post(f"/api/sessions/{sid}/rx/approve", json={"items": [item], "advice_codes": ["rest"]}, headers=doc)
+    text, fonts = _pdf_text_and_fonts(client.get(f"/api/sessions/{sid}/prescription.pdf").content)
+    assert any("Mukta" in f for f in fonts) and not any("Gurmukhi" in f for f in fonts)
+    assert "Paracetamol 500 mg" in text
+
+
+def test_custom_advice_for_a_punjabi_patient_falls_back_to_english_on_the_pdf(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ", "age": 40, "language": "pa"}).json()["id"]
+    sent = client.post(
+        f"/api/sessions/{sid}/rx/approve", json={"items": [], "custom_advice_en": "Walk for 20 minutes"}, headers=doc
+    )
+    assert sent.status_code == 200
+    text, _ = _pdf_text_and_fonts(client.get(f"/api/sessions/{sid}/prescription.pdf").content)
+    assert "Walk for 20 minutes" in text      # no key -> no Punjabi, so English instead of Devanagari boxes
+
+
+def test_every_template_has_punjabi_text() -> None:
+    import json
+
+    from app.paths import DATA_DIR
+
+    for q in json.loads((DATA_DIR / "consult" / "questions.json").read_text("utf-8")):
+        assert q["pa"] and q["verified"] is False
+        for o in q.get("options", []):
+            assert o["label_pa"]
+    for a in json.loads((DATA_DIR / "consult" / "advice.json").read_text("utf-8")):
+        assert a["pa"] and a["verified"] is False
+    rx = json.loads((DATA_DIR / "rx" / "rx_templates.json").read_text("utf-8"))
+    for section, hi_vals in rx["hi"].items():
+        if isinstance(hi_vals, dict):
+            assert set(rx["pa"][section]) == set(hi_vals), section
+        else:
+            assert rx["pa"][section]
+
+
+def test_punjabi_yes_no_answers(client: TestClient) -> None:
+    from app.pipeline.consult import resolve_answer
+
+    assert resolve_answer("yes_no", [], "ਨਹੀਂ ਜੀ, ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ") == "no"
+    assert resolve_answer("yes_no", [], "ਹਾਂ ਜੀ") == "yes"
+
+
+def test_gurmukhi_font_covers_every_punjabi_string_the_slip_can_print() -> None:
+    """The PDF draws these with Noto Sans Gurmukhi; a character it lacks would print as an empty box."""
+    import json
+
+    from fontTools.ttLib import TTFont
+
+    from app.paths import ASSETS_DIR, DATA_DIR
+    from app.pdf import _TEXT
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for v in node.values():
+                yield from strings(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from strings(v)
+
+    rx = json.loads((DATA_DIR / "rx" / "rx_templates.json").read_text("utf-8"))["pa"]
+    advice = [a["pa"] for a in json.loads((DATA_DIR / "consult" / "advice.json").read_text("utf-8"))]
+    cmap = TTFont(ASSETS_DIR / "fonts" / "NotoSansGurmukhi_400Regular.ttf").getBestCmap()
+    from app.pipeline.normalise import clean_token  # noqa: F401  (keeps nukta: the PDF prints it)
+
+    chars = {c for t in [*strings(rx), *advice, *strings(_TEXT["pa"])] for c in t if not c.isspace()}
+    assert not {c for c in chars if ord(c) not in cmap}

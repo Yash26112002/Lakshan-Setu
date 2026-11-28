@@ -1,0 +1,137 @@
+# Decisions and assumptions
+
+Smallest sensible assumptions made while building Phase 1 (red flags and follow-ups removed, Sarvam-only voice, three languages). Change any of these if they are wrong.
+
+## Sarvam request fields
+
+- Both Sarvam REST endpoints take **`language_code`**: speech-to-text and text-to-speech (checked against docs.sarvam.ai on 2026-11-28). The brief's table calls the TTS field `target_language_code`; that name is only used by the Translate API (`source_language_code` / `target_language_code`). `server/app/providers/sarvam.py` and `translate.py` use the right name for each.
+- Speech-to-text returns the transcript in the spoken language (`mode=transcribe`); the English gist is a second call with `mode=translate` and the same `language_code`. Both run in parallel.
+- Translation uses `mayura:v1` in `formal` mode so Hindi and Punjabi come back without English words mixed in.
+
+## Language
+
+- `hr` (Haryanvi) uses `hi-IN` for STT, TTS and translation and the Hindi strings. The Haryanvi pack and dialect swap (Phase 2) apply on top of the Hindi ones for matching.
+- Translation is only available between English and Hindi or Punjabi (`en-IN <-> hi-IN`, `en-IN <-> pa-IN`). Hindi to Punjabi is not offered; doctor questions are translated from their English text.
+- A doctor question for a Punjabi patient is stored as `text_pa`. A ready-made template uses its `pa` field when it has one (Phase 3); otherwise `text_pa` is translated from the English text. With no key, or if translation fails, the Punjabi patient sees the Hindi text and hears it in the Hindi voice.
+- The language picker is the first step of `/patient`. The language is stored on the visit (`Session.language`) and cannot change after the visit starts.
+- The Gurmukhi web font is **Noto Sans Gurmukhi** (`@fontsource/noto-sans-gurmukhi`). The brief names `@fontsource/mukta-mahi`, which does not exist on npm.
+- `normalise()` now keeps Gurmukhi letters (it used to drop everything outside Devanagari and Latin, which turned Punjabi text into an empty string). Punjabi finish, medicine and repeat phrases were added to `intents.py`, marked `TODO verify`.
+
+## Removed
+
+- Red flags: `red_flags.py`, `red_flags.json`, the `Alert` model, alerts and triage in every API response, the "See first" stamp, the red banner and the amber/green queue colours. `Session.triage` stays in the model as an unused legacy column so old SQLite files still insert; it is never exposed.
+- Follow-ups: `followup.py`, the `FollowUp` model, the follow-up route and the `follow_up` status. Old databases keep their `follow_ups` and `alerts` tables, which nothing reads. Any visit with a status the app no longer knows is moved back to `intake` on start-up. `follow_up_days` on the prescription is the doctor's "come back in N days" and stays.
+- `phrases.json` lost its `follow_up` and `answer_keywords` fields. A phrase with more than one meaning now shows a "?" on its English label and is stored as `ambiguous`; Phase 2 replaces this with a "May mean: ..." line.
+- Browser speech: `browserStt.ts` and the `speechSynthesis` branch of `speak.ts`. The runtime LLM translation path (`_llm` and the `LLM_*` settings).
+- The "Not matched in the lexicon" section and its `not_understood` data (already removed from the doctor's screen).
+- Patient screens no longer show Yes/No or choice buttons; the patient answers the doctor's questions by voice or by typing. The answer endpoint still accepts a tapped option code.
+
+## Queue order
+
+The doctor's queue shows visits being read first, then waiting visits oldest `submitted_at` first, then patients still speaking (oldest first by when they started). Position in the patient's "N patients before you" uses the same order.
+
+## Voice behaviour
+
+- With no key the mic buttons are disabled and "Voice needs a Sarvam key. You can type instead." is shown beside them. This line is written for the people running the kiosk, so it stays in English on every language.
+- When Sarvam text-to-speech is unavailable, nothing is spoken and the text stays on screen.
+- The doctor dictates in English. In the "ask the patient" panel the dictated text goes into the English box, which is translated for the patient.
+- `/api/config` now returns `{ voice, translate, lexicon_size }`. `translate` equals `voice` (both need a Sarvam key).
+
+## Not changed
+
+`docs/plan.md` is the original planning document and still describes red flags, follow-ups and the browser voice. It is kept as history; this file and the README describe the current app.
+
+---
+
+# Phase 2: lexicon v2
+
+## Matching
+
+- A pack item matches when one word from **every** slot sits within `window` tokens (span length, gap words included). Several matches of one entry: the tightest wins. Overlaps between entries: longer span, then higher score. One finding per concept per utterance.
+- A word matches at rapidfuzz `ratio` >= 85. If either word is under 5 code points the match must be exact. Synonyms may be several words (e.g. "लूज़ मोशन"); they must appear in a row.
+- Negation words are looked for within 2 tokens before or after the span, ignoring words that belong to another match ("भूख नहीं लगती और बुखार है" does not deny the fever). Entries whose phrase already contains the negation ("भूख नहीं लगती") use `negatable: false`.
+- A negated match is stored with status `denied` and shown as "Denies: fever". It is left out of the chief complaint, the queue's symptom list and the patient's own screen.
+- `may_mean` replaces the old "?" suffix on a label. The doctor sees "May mean: ..." as a muted line. There is no button and no automatic question.
+- Normalisation now splits tokens on every punctuation mark, including the danda and hyphens ("कभी-कभी" is two tokens), and drops the Gurmukhi nukta as well as the Devanagari one so "ਬੁਖ਼ਾਰ" and "ਬੁਖਾਰ" are equal.
+- The dialect swap (`dialect_hr.json`, renamed from `dialect_normalise.json`) runs only for `hr`, on the patient's text and on the words of every pack loaded for `hr`. No swap entries were added.
+- `hr` loads the `hi` pack, then the `hr` pack; modifier files merge the same way.
+
+## Intents
+
+Whole tokens only. "बस" / "bas" / "ਬੱਸ" / "ਬਸ" finish the visit when the word comes last, or when the whole utterance is 4 tokens or fewer. Beyond the brief: in a short utterance the word must not be followed by a postposition ("बस में", "ਬੱਸ ਵਿੱਚ"), and longer finishers ("हो गया", "इतना ही", "खत्म") only count in a short utterance, so "मुझे बुखार हो गया है" is a symptom, not "that's all". Medicine phrases gained the common forms ("दवा बताइए", "दवा दीजिए").
+
+## Data
+
+- The 12 old phrases became concepts and packs. Phrases tagged `haryanvi` went to `packs/hr.json`, `hindi_haryanvi` to `packs/hi.json`. Ones with several meanings became a concept with `may_mean` (`jee_uchatna`, `matha_bhannana`, `jee_ghabrana`); `chakkar_aana` became `dizziness` (may mean vertigo, near-fainting). Every old variant still matches (`server/tests/test_lexicon.py`, using `data/source/legacy_hr_variants.json`). Two now land on a more precise concept ("पेट में दर्द" is `abdominal_pain`, "हाथ पैर सुन्न" is `numbness`); the test allows that.
+- `symptoms.json` was merged into `concepts.json` (its `body_system` is `system`). Codes that only existed for red flags and nothing else were dropped.
+- New Hindi complaints (all `verified: false`): headache, loss of appetite, cough, cold, vomiting, nausea, loose motions, abdominal pain, weakness, eye / ear / throat pain, burning urination, sleeplessness, back and joint pain, itching, sweating, palpitations, numbness, chest burning.
+- Hindi, Punjabi and Haryanvi words and the Punjabi modifier words were written by an AI. None has been read by a native speaker.
+- Source spreadsheets moved from `data/sources/` to `data/source/` (the name in the brief) and are excluded from the image by `.dockerignore`.
+
+## Importer
+
+- One tool, `server/scripts/import_dataset.py --lang pa|hr`; `import_pa_dataset.py` is the Punjabi entry point. The brief asks for both names, so the second just calls the first.
+- Clustering is **rule-based** (English keywords: body part + sensation, plus stand-alone symptoms). The optional LLM clustering was not built, because it needs a key I do not have and the rule-based result is reviewable in `concept_clusters.csv`. It finds 72 concepts for Punjabi, not 100 to 150; 297 of 1,097 English labels have no concept yet (they stay in the CSV for a reviewer). Hand-edit `concept` and set `reviewed=1`; the next run keeps it.
+- Slot words are mined from the patient-language side: each word is given to the English keyword it points to most (at least 2 rows, at least 80% of the time). A stop list removes position and filler words that sat beside one body part ("ਵਿਚ", "ਠੀਕ", "ਪਿੱਛੇ"). These are candidates for a reader to check, not facts.
+- Punjabi: 789 of 1,553 rows are clean, 764 broken (any Devanagari letter). Broken rows are **not** used. `--translate` would ask Sarvam Translate for a candidate Punjabi sentence; it was not run, because that sends the dataset to Sarvam with the developer's key.
+- Haryanvi: rows 2 to 97 are `source=manual`, the rest `ai_draft`. Rows that came from the old phrases take their concept from the old phrase list. All rows are imported unverified.
+- The spreadsheet rows that are only modifiers ("Very severe pain", "Mild pain") have no concept and are skipped.
+
+## Evaluation
+
+- `data/eval/{hi,hr,pa}_speech.jsonl` (27, 28 and 28 sentences) and `negatives.jsonl` (24) were written by an AI. `pa_dataset.jsonl` and `hr_dataset.jsonl` are the spreadsheet rows, so their recall is a regression guard, not a fair test (the words were mined from them).
+- The old 30 sentences stay as Haryanvi cases. One expected code list gained `abdominal_pain` next to `abdominal_cramps`, because that concept did not exist when the sentence was written.
+- A row passes when every expected concept is found and every `denied` one is found as denied. A false positive is a symptom (not denied) the row does not list; on `negatives.jsonl` any match counts.
+- `/eval` shows the three languages side by side above the old table. `server/tests/test_eval.py` fails if recall drops under the thresholds.
+
+## Doctor screen
+
+- Findings show label, the patient's words highlighted, duration, pattern and severity, an "unverified" tag and the "May mean" line. Denied findings are listed under the table as "Denies: ...".
+- The English gist under each transcript line is labelled "Machine translation, may be wrong".
+- **Not done as written:** the brief says unmatched stretches "stay in the existing 'not understood' block". That block was removed earlier at the product owner's explicit request ("Not matched in the lexicon"), so it is not brought back.
+
+---
+
+# Phase 3: Punjabi end to end
+
+- **Templates:** `data/consult/questions.json` (question `pa`, option `label_pa`), `advice.json` (`pa`) and `data/rx/rx_templates.json` (renamed from `hindi_templates.json`, now `hi` and `pa` sections) carry Punjabi. All of it is marked `"verified": false`. I wrote the Punjabi myself, because generating candidates needs a Sarvam key; `server/scripts/translate_templates.py` (Sarvam Translate, hi-IN to pa-IN, `--write`) regenerates them on a developer machine and keeps them unverified.
+- **Prescription text:** the server always builds both languages (`explain_hi` / `explain_pa`, `timing_*`, `duration_*`, `follow_up_*`, `explanation_*`, advice `pa`). The screens pick by the visit's language. A Haryanvi patient gets Hindi. `rx_explain.py` takes `lang`.
+- **Custom advice:** translated en to hi always, and en to pa for Punjabi patients. With no key a Punjabi patient sees (and the PDF prints) the doctor's English line, never Hindi in a Gurmukhi font.
+- **PDF:** font and shaping follow the visit language (`guru` / `pan` for Punjabi, `deva` / `hin` for Hindi). One Noto Sans Gurmukhi family (it also has Latin letters and digits) draws the whole Punjabi slip. I rendered it and checked the vowel signs and conjuncts by eye. A test checks that the Gurmukhi font has every character of every Punjabi string the slip can print. Text extraction from a shaped PDF is garbled (that is the PDF's text layer, not what is drawn), so the tests do not compare Gurmukhi text.
+- **Font source:** `@expo-google-fonts/mukta-mahi` does not exist on npm, and Mukta Mahi is a Gujarati font, not Gurmukhi. The files come from `@expo-google-fonts/noto-sans-gurmukhi` 0.4.1 (SIL OFL, licence text beside them).
+- **Voice prompts:** every spoken prompt already existed in `web/src/i18n/hi.ts` and `pa.ts` from Phase 1 (greeting by name, "the doctor is reading", the question header, thanks plus "press the green button"). Doctor questions use `text_pa` and the medicine card, "hear all" and the advice are read with the Punjabi voice.
+- **Punjabi answers:** yes/no answers recognise Punjabi words; choice answers compare with the Hindi and the Punjabi label.
+- **Demo seed:** three patients, each with three first-person lines, one of them a denial. The Haryanvi and Punjabi lines are AI-written.
+- **Known limit:** a body word and its pain word must sit within 6 words, so "ਸਿਰ ਵਿੱਚ ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਬਹੁਤ ਦਰਦ ਹੈ" (7 words) is not read as a headache. A wider window made "no stomach burning, but head pain" a stomach pain, so I kept 6.
+
+---
+
+# Fixes after review, Phase A: stop the false symptoms
+
+- **Loaded packs are curated only.** The 62 Punjabi and 28 Haryanvi machine-mined entries moved to `packs/pa_candidates.json` and `packs/hr_candidates.json`; 46 auto-generated concepts moved to `concept_candidates.json`. The runtime never opens `*_candidates.json` (a test checks it, and that every loaded entry is `"source": "manual"`). The importer now writes only to the candidates files.
+- **`pa.json` is the Punjabi twin of `hi.json`:** the same 39 entries in the same order, with the same windows. A word is in it if it is standard vocabulary I am certain of, or if it appears in at least 3 clean spreadsheet rows whose English text has the matching keyword. The words kept by the rule were: ਜਕੜਨ (chest pain, 8 rows), ਗੈਸ (4), ਜਕੜਨ (cramps, 8), ਗਲ (26), ਖਰਜ (5). Dropped to candidates: ਸੜਨ and ਐਂਠਣ (0 rows). Most standard words (ਪੀੜ, ਦੁਖਦਾ, ਕਮਰ, ਗੋਡੇ, ਨੀਂਦ ...) are not in the spreadsheet at all, because it is written as clinical fragments. They stay on my say-so, `verified: false`, for a Punjabi reader to check.
+- **`hr.json`** holds only the team's own six Haryanvi entries. The dataset-mined ones (including the ones that made "मन्नै" a fever) are in the candidates file. In the old `jee_uchatna` entry I removed "खाना" (a stopword) from the first slot; "खान" and "खाने" still match every old variant.
+- **Stopwords** (`data/lexicon/stopwords/{hi,hr,pa}.json`, `hr` loads `hi` first): the brief's lists plus pronouns, auxiliaries, kinship, farm and place words. I left "जी", "ਜੀ", "हाँ", "नहीं", "ना" out, because the team's own phrases use them ("जी उचटना", "ना खान में जी करता"). The loader raises `LexiconError` when a stopword is a lone word in a single-slot entry, or in the first slot of a longer entry (a stopword is fine in a later slot, e.g. साँस × चढ़). It also raises when a lone single-slot word occurs in an `everyday_*.jsonl` sentence. Multi-word synonyms ("दिल घबराना") are phrases and are not checked word by word. This needed one engine fix: a slot's window now counts its longest synonym, so a three-word synonym can match.
+- **Concepts:** `limb_pain` and `bone_pain` added; हाथ / पैर / हड्डी left the `body_aches`, `joint_pain` and chest words. "हाथ पैर" (hand and foot together) is still body aches, as the old phrases say. A bare "खुजली" / "ਖੁਜਲੀ" is `itching` only. Concepts kept: those a loaded pack uses, plus the ones `may_mean` points to (`vertigo`, `anxiety`, `low_mood`).
+- **Everyday tests:** 67 Hindi, 65 Haryanvi and 65 Punjabi sentences with no symptom (all of the brief's examples included), and 10 filler complaints per language that must give only the listed symptom (and, for "मन्नै सुबह तै ताप सै", the highlight "ताप"). All written by me, not by native speakers. `/eval`, `run_eval.py` and pytest show false symptoms per 100 first; pytest fails above 0. They are 0 today in all three languages.
+- **Chief complaint:** the lowest finding id that is not denied, which is the first thing spoken (findings are stored utterance by utterance, left to right). Tests: the Punjabi sentence gives "Headache, since this morning", and a denied first finding is skipped.
+- **Cost:** Punjabi lost its mined coverage for phlegm, sneezing, blood in stool, blurred vision, bloating, gas, acidity and the rest until Phase B writes curated entries for them. Dataset recall fell (Punjabi 84% to 44%, Haryanvi 80% to 71%) because it now measures only the curated words. That is expected; the speech sets and filler sets are the honest measures.
+
+---
+
+# Fixes after review, Phase B: matching quality
+
+- **Spelling variants** are folded in `normalise()`, so patient text and pack words (and stopwords, modifiers, intents) meet in the same form: ै = े, ौ = ो (Devanagari matras only, not the independent vowels औ / ऐ), ਣ = ਨ, ਲ਼ = ਲ. The nukta and chandrabindu handling is unchanged. Tests cover each pair.
+- **Window:** duration words and numbers, units, severity words and the "since" postpositions (से, तै, ਤੋਂ) are read from `modifiers/<lang>.json` and do not count toward a window. Pattern words ("कभी कभी") still count.
+- **Clause breakers** (`clause_breakers` in the modifier files: लेकिन मगर पर और ..., अर ..., ਪਰ ਅਤੇ ਤੇ ਜਾਂ ...) block a match that would have to span one, and a negation word is not looked for across one. Known side effect: Punjabi "ਤੇ" also means "on", so "ਸਿਰ ਤੇ ਦਰਦ" (pain on the head) is not read as a headache. I kept it because the brief lists it; say if you want it dropped.
+- **Coverage:** curated entries (all `verified: false`, hand-written) for phlegm, sneezing, blood in stool, blurred vision, ear discharge, gas, bloating, acidity and stomach burning in Hindi and Punjabi; Haryanvi gets them by loading Hindi first, plus its own गोड्डे (knee) and कमर टूट entries. Gas is "stomach + gas" rather than the bare word, because "गैस" alone is also the kitchen stove. A bare "बलगम" / "ਕਫ" is phlegm. Punjabi evidence from the clean spreadsheet rows (at least 3 matching rows): ਕਫ 46, ਖੂਨ 56, ਮਲ 22, ਟੱਟੀ 6, ਗੈਸ 4, ਫੁੱਲਣਾ 4, ਐਸਿਡਿਟੀ 4, ਪਸ 4. Fewer than 3 rows (kept as standard vocabulary I am sure of): ਬਲਗਮ, ਛਿੱਕ, ਧੁੰਦਲਾ, ਵਗਣਾ, ਅਫਾਰਾ.
+- **Parity test:** the Hindi and Punjabi packs must have exactly the same concepts, and Haryanvi (Hindi first) the same plus three Haryanvi-only ones (`jee_uchatna`, `matha_bhannana`, `near_fainting`, from the team's own phrases). All entries must be unverified.
+- **"That's all":** "बस इतना ही", "बस इतना", "ਬੱਸ ਇੰਨਾ ਹੀ", "ਬੱਸ ਇੰਨਾ" finish the visit up to 6 words when the utterance has no non-denied symptom (`detect_intents(text, has_symptom=...)`; the pipeline now matches symptoms first). A bus ("बस में चक्कर आता है") and "बस इतना ही चक्कर आता है" do not finish.
+- **Eval:** unchanged numbers for the honest sets (0 false symptoms on everyday sentences, 100% speech recall); dataset recall rose again because of the new curated words (Punjabi 57%, Haryanvi 77%).
+
+---
+
+# Phase C: verification and tidy-up
+
+- **Text-to-speech field name:** the request sends `language_code` (see `server/app/providers/sarvam.py`). A unit test with a mocked HTTP client asserts the exact JSON. `server/scripts/smoke_sarvam.py` makes the real calls. Run on 2026-11-28 with a real key: text-to-speech `hi-IN` OK, `pa-IN` OK, translation `en-IN` to `pa-IN` OK. The API accepts `language_code`, so no change was needed (`target_language_code` is the Translate API's field, not text-to-speech's).
+- The old line saying Punjabi patients get a Hindi prescription was removed; since Phase 3 they get Punjabi text, voice and PDF.

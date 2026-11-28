@@ -61,6 +61,10 @@ def _add_missing_columns(engine) -> None:
         # Older builds used status "ready" for "waiting for the doctor".
         if "sessions" in existing_tables:
             conn.execute(text("UPDATE sessions SET status='waiting' WHERE status='ready'"))
+            # Statuses that no longer exist (e.g. from older builds) fall back to intake.
+            conn.execute(
+                text("UPDATE sessions SET status='intake' WHERE status NOT IN ('intake','waiting','in_consult','done','seen')")
+            )
 
 
 def create_db_and_tables(engine=None) -> None:

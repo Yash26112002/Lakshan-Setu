@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill, XCircle } from "lucide-react";
 import { AskPanel } from "@/components/doctor/AskPanel";
 import { DoctorShell } from "@/components/doctor/DoctorShell";
+import { LanguageBadge } from "@/components/doctor/LanguageBadge";
 import { PrescribePanel } from "@/components/doctor/PrescribePanel";
-import { StatusPill, UrgentStamp, demographics } from "@/components/doctor/StatusPill";
+import { StatusPill, demographics } from "@/components/doctor/StatusPill";
 import { PatientQuote } from "@/components/PatientQuote";
+import { explainText, rxLang } from "@/lib/rxText";
 import { SymptomTable } from "@/components/SymptomTable";
 import { TranscriptPanel } from "@/components/TranscriptPanel";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import type { ConsultQuestion, FindingOut, History, Prescription, QueueEntry } from "@/lib/types";
+import type { ConsultQuestion, FindingOut, History, PatientLang, Prescription, QueueEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 function time(iso: string): string {
@@ -27,7 +29,7 @@ function Card({ title, children, className }: { title?: string; children: React.
   );
 }
 
-function Conversation({ questions }: { questions: ConsultQuestion[] }) {
+function Conversation({ questions, language }: { questions: ConsultQuestion[]; language: PatientLang }) {
   return (
     <ol className="flex flex-col gap-4">
       {questions.map((q) => (
@@ -35,16 +37,18 @@ function Conversation({ questions }: { questions: ConsultQuestion[] }) {
           <MessageCircleQuestion className="mt-0.5 h-5 w-5 text-stamp" aria-hidden="true" />
           <div>
             <p className="text-[16px] font-semibold text-ink">
-              {q.text_en || <span lang="hi">{q.text_hi}</span>}
+              {q.text_en || <span lang={language === "pa" && q.text_pa ? "pa" : "hi"}>{language === "pa" && q.text_pa ? q.text_pa : q.text_hi}</span>}
               <span className="ml-2 text-[13px] font-normal text-ink-faint">{time(q.asked_at)}</span>
             </p>
             {q.text_en && (
-              <p lang="hi" className="text-[14px] text-ink-muted">{q.text_hi}</p>
+              <p lang={language === "pa" && q.text_pa ? "pa" : "hi"} className="text-[14px] text-ink-muted">
+                {language === "pa" && q.text_pa ? q.text_pa : q.text_hi}
+              </p>
             )}
             {q.answered_at ? (
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl bg-canvas px-3.5 py-2.5">
                 {q.answer_en && <span className="text-[16px] font-bold text-stamp">{q.answer_en}</span>}
-                {q.answer_text && <PatientQuote className="text-[16px]">“{q.answer_text}”</PatientQuote>}
+                {q.answer_text && <PatientQuote language={language} className="text-[16px]">“{q.answer_text}”</PatientQuote>}
               </div>
             ) : (
               <p className="mt-2 inline-flex items-center gap-2 text-[14px] text-marigold-deep">
@@ -58,7 +62,8 @@ function Conversation({ questions }: { questions: ConsultQuestion[] }) {
   );
 }
 
-function SentSummary({ rx, sessionId, onNext }: { rx: Prescription; sessionId: number; onNext: () => void }) {
+function SentSummary({ rx, sessionId, language, onNext }: { rx: Prescription; sessionId: number; language: PatientLang; onNext: () => void }) {
+  const rl = rxLang(language);
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-2xl bg-done-soft p-5">
@@ -66,7 +71,7 @@ function SentSummary({ rx, sessionId, onNext }: { rx: Prescription; sessionId: n
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Prescription sent
         </p>
         <p className="mt-1 text-[15px] text-ink-muted">
-          The patient is hearing it in Hindi now and can download the slip.
+          The patient is hearing it in {rl === "pa" ? "Punjabi" : "Hindi"} now and can download the slip.
           {rx.approved_at && ` Sent at ${time(rx.approved_at)}.`}
         </p>
       </div>
@@ -76,7 +81,7 @@ function SentSummary({ rx, sessionId, onNext }: { rx: Prescription; sessionId: n
             <p className="font-semibold text-ink">
               {i.medicine} {i.strength}
             </p>
-            <p lang="hi" className="text-[14px] text-ink-muted">{i.explain_hi}</p>
+            <p lang={rl} className="text-[14px] text-ink-muted">{explainText(i, rl)}</p>
           </li>
         ))}
       </ul>
@@ -136,7 +141,7 @@ export default function DoctorConsult() {
   });
 
   const nextPatient = useCallback(() => {
-    const next = queue.find((e) => String(e.id) !== sessionId && e.status !== "intake" && e.status !== "follow_up");
+    const next = queue.find((e) => String(e.id) !== sessionId && e.status !== "intake");
     navigate(next ? `/doctor/${next.id}` : "/doctor");
   }, [navigate, queue, sessionId]);
 
@@ -178,17 +183,15 @@ export default function DoctorConsult() {
                       String(e.id) === sessionId ? "border-stamp bg-stamp-soft/60" : "border-transparent hover:bg-canvas"
                     )}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={cn("h-8 w-1 rounded-full", e.triage === "red" ? "bg-alert" : e.triage === "amber" ? "bg-marigold" : "bg-line")}
-                    />
+                    <span aria-hidden="true" className="h-8 w-1 rounded-full bg-line" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span lang="hi" className="truncate text-[15px] font-semibold text-ink">{e.name}</span>
                         <span className="tabular text-[13px] text-ink-faint">#{e.token_no}</span>
                       </span>
-                      <span className={cn("block truncate text-[13px]", e.triage === "red" ? "text-alert" : "text-ink-muted")}>
-                        {e.chief_complaint_en}
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="block truncate text-[13px] text-ink-muted">{e.chief_complaint_en}</span>
+                        <LanguageBadge language={e.language} className="shrink-0 text-[11px]" />
                       </span>
                     </span>
                   </Link>
@@ -214,7 +217,7 @@ export default function DoctorConsult() {
                   <div className="flex flex-wrap items-center gap-3">
                     <h1 lang="hi" className="text-[30px] font-bold leading-tight text-ink">{s.name ?? "Unnamed"}</h1>
                     <span className="text-[18px] text-ink-muted">{demographics(s)}</span>
-                    {s.triage === "red" && <UrgentStamp className="text-[13px]" />}
+                    <LanguageBadge language={s.language} />
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-3 text-[15px] text-ink-muted">
                     <span className="tabular font-semibold">Token #{s.token_no}</span>
@@ -233,19 +236,6 @@ export default function DoctorConsult() {
                 )}
               </div>
 
-              {history.alerts.map((a, i) => (
-                <div key={i} role="alert" className="rounded-[20px] bg-alert p-5 text-white">
-                  <p className="flex items-center gap-3 text-[18px] font-bold">
-                    <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden="true" /> {a.alert_en}
-                  </p>
-                  {a.trigger_words && (
-                    <p className="mt-2 pl-9 text-[15px] text-white/85">
-                      Patient said: <span lang="hi" className="rounded bg-white/15 px-1.5 py-0.5 text-white">{a.trigger_words}</span>
-                    </p>
-                  )}
-                </div>
-              ))}
-
               <Card title="Chief complaint">
                 <p className="text-[24px] font-semibold leading-snug text-ink">{history.chief_complaint_en}</p>
                 {history.asked_for_medicine && (
@@ -256,17 +246,17 @@ export default function DoctorConsult() {
               </Card>
 
               <Card title="Symptoms, with the patient's words">
-                <SymptomTable findings={history.findings} onEdit={(id, patch) => patchFinding.mutate({ id, patch })} />
+                <SymptomTable findings={history.findings} language={history.session.language} onEdit={(id, patch) => patchFinding.mutate({ id, patch })} />
               </Card>
 
               {history.questions.length > 0 && (
                 <Card title="Your questions and the answers">
-                  <Conversation questions={history.questions} />
+                  <Conversation questions={history.questions} language={s.language} />
                 </Card>
               )}
 
               <Card>
-                <TranscriptPanel transcript={history.transcript} />
+                <TranscriptPanel transcript={history.transcript} language={history.session.language} />
               </Card>
 
               <p className="py-2 text-center text-[13px] text-ink-faint">
@@ -281,7 +271,7 @@ export default function DoctorConsult() {
           <div className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
             {history?.prescription && closed ? (
               <div className="p-5">
-                <SentSummary rx={history.prescription} sessionId={Number(sessionId)} onNext={nextPatient} />
+                <SentSummary rx={history.prescription} sessionId={Number(sessionId)} language={s.language} onNext={nextPatient} />
               </div>
             ) : closed ? (
               <div className="p-6 text-[15px] text-ink-muted">This visit was closed without a prescription.</div>
@@ -317,6 +307,7 @@ export default function DoctorConsult() {
                       key={sessionId}
                       sessionId={Number(sessionId)}
                       patientName={firstName}
+                      patientLanguage={s?.language ?? "hi"}
                       openQuestion={openQuestion}
                       askedTemplateTexts={askedTexts}
                     />
@@ -326,6 +317,7 @@ export default function DoctorConsult() {
                       key={sessionId}
                       sessionId={Number(sessionId)}
                       patientName={firstName}
+                      patientLanguage={s?.language ?? "hi"}
                       onSent={() => undefined}
                     />
                   </div>

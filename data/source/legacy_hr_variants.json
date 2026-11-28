@@ -1,0 +1,224 @@
+[
+ {
+  "old_id": "jee_uchatna",
+  "concept": "jee_uchatna",
+  "dialect": "haryanvi",
+  "variants": [
+   "जी उचटना",
+   "जी उचटता",
+   "जी उचट रया",
+   "खान में जी ना करता",
+   "ना खान में जी करता",
+   "खाने का मन नहीं करता",
+   "jee uchatna",
+   "ji uchat"
+  ],
+  "meanings": [
+   "loss_of_appetite",
+   "nausea",
+   "low_mood"
+  ]
+ },
+ {
+  "old_id": "matha_bhannana",
+  "concept": "matha_bhannana",
+  "dialect": "haryanvi",
+  "variants": [
+   "माथा भन्नाना",
+   "माथा भन्ना",
+   "माथा भन्ना आवे",
+   "माथा भन्नावे",
+   "माथा भन्ना रहा",
+   "सिर भन्नाना",
+   "matha bhannana",
+   "matha bhanna"
+  ],
+  "meanings": [
+   "headache",
+   "dizziness"
+  ]
+ },
+ {
+  "old_id": "chakkar_aana",
+  "concept": "dizziness",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "चक्कर आना",
+   "चक्कर आवे",
+   "चक्कर आते",
+   "सिर घूमना",
+   "सिर घूमे",
+   "सिर घूम रया",
+   "chakkar aana",
+   "sir ghoomna"
+  ],
+  "meanings": [
+   "vertigo",
+   "near_fainting"
+  ]
+ },
+ {
+  "old_id": "andhera_chha_jave",
+  "concept": "near_fainting",
+  "dialect": "haryanvi",
+  "variants": [
+   "आखा के आगे अंधेरा छा जावे",
+   "आँखों के आगे अंधेरा छा जावे",
+   "आँखों के आगे अंधेरा",
+   "आखा आगे अंधेरा",
+   "अंधेरा छा जाना",
+   "अंधेरा आ जावे",
+   "andhera chha jave"
+  ],
+  "meanings": [
+   "near_fainting"
+  ]
+ },
+ {
+  "old_id": "jee_ghabrana",
+  "concept": "jee_ghabrana",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "जी घबराना",
+   "जी घबरावे",
+   "जी घबरा रया",
+   "दिल घबराना",
+   "घबराहट होना",
+   "jee ghabrana",
+   "ji ghabrana"
+  ],
+  "meanings": [
+   "palpitations",
+   "anxiety",
+   "nausea"
+  ]
+ },
+ {
+  "old_id": "seene_mein_dard",
+  "concept": "chest_pain",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "सीने में गैस का दर्द",
+   "सीने में दर्द",
+   "छाती में दर्द",
+   "छाती में गैस",
+   "सीने में जकड़न",
+   "छाती दुखती",
+   "seene mein dard",
+   "chhati mein dard"
+  ],
+  "meanings": [
+   "chest_pain"
+  ]
+ },
+ {
+  "old_id": "pet_mein_marod",
+  "concept": "abdominal_cramps",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "पेट में जकड़न",
+   "पेट में ऐंठन",
+   "पेट में मरोड़",
+   "पेट मरोड़",
+   "पेट में दर्द",
+   "पेट दुखे",
+   "pet mein marod",
+   "pet mein aithan"
+  ],
+  "meanings": [
+   "abdominal_cramps"
+  ]
+ },
+ {
+  "old_id": "badan_tootna",
+  "concept": "body_aches",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "बदन टूटना",
+   "बदन टूट रया",
+   "बदन टूटे",
+   "हाथ पैर टूटना",
+   "हाथ-पैर टूटना",
+   "हाथ पैर टूटे",
+   "सारा शरीर दुखे",
+   "badan tootna"
+  ],
+  "meanings": [
+   "body_aches"
+  ]
+ },
+ {
+  "old_id": "taap_bukhar",
+  "concept": "fever",
+  "dialect": "haryanvi",
+  "variants": [
+   "ताप",
+   "ताप आवे",
+   "ताप चढ़ रया",
+   "बुखार",
+   "बुखार आवे",
+   "बुखार चढ़ रया",
+   "बदन गरम",
+   "taap",
+   "bukhar"
+  ],
+  "meanings": [
+   "fever"
+  ]
+ },
+ {
+  "old_id": "saans_phoolna",
+  "concept": "breathlessness",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "साँस फूलना",
+   "साँस फूले",
+   "साँस फूलती",
+   "साँस चढ़ना",
+   "साँस चढ़े",
+   "दम फूलना",
+   "सांस फूलना",
+   "saans phoolna"
+  ],
+  "meanings": [
+   "breathlessness"
+  ]
+ },
+ {
+  "old_id": "behosh_ho_gaya",
+  "concept": "fainting",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "बेहोश हो गया",
+   "बेहोश हो गई",
+   "बेहोश हो जावे",
+   "गश आना",
+   "गश खा गया",
+   "बेहोशी",
+   "behosh ho gaya",
+   "gash aana"
+  ],
+  "meanings": [
+   "fainting"
+  ]
+ },
+ {
+  "old_id": "munh_tedha_sunn",
+  "concept": "one_sided_weakness",
+  "dialect": "hindi_haryanvi",
+  "variants": [
+   "मुँह टेढ़ा",
+   "मुंह टेढ़ा",
+   "एक तरफ़ का हाथ सुन्न",
+   "एक तरफ का हाथ सुन्न",
+   "एक तरफ़ सुन्न",
+   "हाथ पैर सुन्न",
+   "एक साइड कमज़ोरी",
+   "munh tedha",
+   "ek taraf sunn"
+  ],
+  "meanings": [
+   "one_sided_weakness"
+  ]
+ }
+]

@@ -1,0 +1,10 @@
+{"id": "pa-filler-01", "language": "pa", "sentence": "ਮੈਨੂੰ ਸਵੇਰ ਤੋਂ ਬੁਖ਼ਾਰ ਹੈ", "expected": ["fever"], "highlight": "ਬੁਖ਼ਾਰ"}
+{"id": "pa-filler-02", "language": "pa", "sentence": "ਮੈਂ ਸਵੇਰ ਤੋਂ ਬਿਮਾਰ ਹਾਂ ਅਤੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["headache"]}
+{"id": "pa-filler-03", "language": "pa", "sentence": "ਮੈਂ ਬਾਹਰ ਗਿਆ ਸੀ, ਹੁਣ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["abdominal_pain"]}
+{"id": "pa-filler-04", "language": "pa", "sentence": "ਮੈਂ ਦਵਾਈ ਲੈ ਲਈ ਹੈ ਪਰ ਖੰਘ ਹੈ", "expected": ["cough"], "highlight": "ਖੰਘ"}
+{"id": "pa-filler-05", "language": "pa", "sentence": "ਮੇਰੀ ਮਾਂ ਹਸਪਤਾਲ ਗਈ ਸੀ, ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ", "expected": ["dizziness"], "highlight": "ਚੱਕਰ"}
+{"id": "pa-filler-06", "language": "pa", "sentence": "ਹੱਥ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["limb_pain"]}
+{"id": "pa-filler-07", "language": "pa", "sentence": "ਹੱਡੀ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["bone_pain"]}
+{"id": "pa-filler-08", "language": "pa", "sentence": "ਮੈਂ ਰਾਤ ਤੋਂ ਬਿਮਾਰ ਹਾਂ, ਉਲਟੀ ਆ ਰਹੀ ਹੈ", "expected": ["vomiting"], "highlight": "ਉਲਟੀ"}
+{"id": "pa-filler-09", "language": "pa", "sentence": "ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ ਪਰ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["headache"], "denied": ["fever"]}
+{"id": "pa-filler-10", "language": "pa", "sentence": "ਮੈਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਖਾਧਾ ਪਰ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["abdominal_pain"]}

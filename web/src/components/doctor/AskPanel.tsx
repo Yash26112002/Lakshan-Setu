@@ -1,20 +1,24 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Mic, Send, Square, Undo2 } from "lucide-react";
+import { LanguageBadge } from "@/components/doctor/LanguageBadge";
+import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import type { ConfigResponse, ConsultQuestion, QuestionTemplate } from "@/lib/types";
+import type { ConfigResponse, ConsultQuestion, PatientLang, QuestionTemplate } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useDictation } from "@/lib/voice/useDictation";
 
 export function AskPanel({
   sessionId,
   patientName,
+  patientLanguage,
   openQuestion,
   askedTemplateTexts,
 }: {
   sessionId: number;
   patientName: string;
+  patientLanguage: PatientLang;
   openQuestion: ConsultQuestion | null;
   askedTemplateTexts: Set<string>;
 }) {
@@ -62,7 +66,11 @@ export function AskPanel({
     onSuccess: refresh,
   });
 
-  const dictation = useDictation("hi-IN", (t) => setTextHi((prev) => (prev ? `${prev} ${t}` : t)));
+  // The doctor dictates in English; the server translates it for the patient.
+  const dictation = useDictation("en", (t) => setTextEn((prev) => (prev ? `${prev} ${t}` : t)));
+  const openText =
+    patientLanguage === "pa" && openQuestion?.text_pa ? openQuestion.text_pa : openQuestion?.text_hi ?? "";
+  const openLang = patientLanguage === "pa" && openQuestion?.text_pa ? "pa" : "hi";
   const busy = ask.isPending || !!openQuestion;
 
   return (
@@ -73,9 +81,9 @@ export function AskPanel({
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             On {patientName}'s screen, waiting for the answer
           </p>
-          <p className="mt-2 text-[17px] font-semibold text-ink">{openQuestion.text_en || openQuestion.text_hi}</p>
+          <p className="mt-2 text-[17px] font-semibold text-ink">{openQuestion.text_en || openText}</p>
           {openQuestion.text_en && (
-            <p lang="hi" className="text-[16px] text-ink-muted">{openQuestion.text_hi}</p>
+            <p lang={openLang} className="text-[16px] text-ink-muted">{openText}</p>
           )}
           <Button
             variant="ghost"
@@ -88,8 +96,9 @@ export function AskPanel({
           </Button>
         </div>
       ) : (
-        <p className="text-[15px] text-ink-muted">
-          Pick a question. It appears on the patient's screen and is read aloud in Hindi; one at a time.
+        <p className="flex flex-wrap items-center gap-2 text-[15px] text-ink-muted">
+          Pick a question. It appears on the patient's screen and is read aloud in {patientLanguage === "pa" ? "Punjabi" : "Hindi"}; one at a time.
+          <LanguageBadge language={patientLanguage} />
         </p>
       )}
 
@@ -131,43 +140,47 @@ export function AskPanel({
             ask.mutate({ text_hi: textHi.trim() || undefined, text_en: textEn.trim() || undefined, kind });
           }}
         >
+          <textarea
+            lang="hi"
+            rows={2}
+            value={textHi}
+            onChange={(e) => setTextHi(e.target.value)}
+            placeholder="हिंदी में लिखिए, जैसे: खाने के बाद दर्द बढ़ता है?"
+            aria-label="Question in Hindi"
+            className="field min-h-[72px] resize-none text-[16px]"
+          />
           <div className="flex gap-2">
-            <textarea
-              lang="hi"
-              rows={2}
-              value={dictation.listening && dictation.interim ? `${textHi} ${dictation.interim}` : textHi}
-              onChange={(e) => setTextHi(e.target.value)}
-              placeholder="हिंदी में लिखिए या बोलिए, जैसे: खाने के बाद दर्द बढ़ता है?"
-              aria-label="Question in Hindi"
-              className="field min-h-[72px] flex-1 resize-none text-[16px]"
-            />
-            {dictation.supported && (
-              <button
-                type="button"
-                onClick={dictation.toggle}
-                aria-label={dictation.listening ? "Stop dictation" : "Speak the question in Hindi"}
-                title="Speak in Hindi"
-                className={cn(
-                  "flex w-12 shrink-0 items-center justify-center rounded-xl text-white",
-                  dictation.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
-                )}
-              >
-                {dictation.listening ? <Square className="h-4 w-4" /> : <Mic className="h-5 w-5" />}
-              </button>
-            )}
-          </div>
-          {config?.translate ? (
             <input
               value={textEn}
               onChange={(e) => setTextEn(e.target.value)}
-              placeholder="…or write it in English, we translate it"
+              disabled={!config?.translate}
+              placeholder="…or write or speak it in English, we translate it"
               aria-label="Question in English"
-              className="field text-[15px]"
+              className="field flex-1 text-[15px] disabled:opacity-60"
             />
-          ) : (
-            <p className="text-[13px] text-ink-faint">
-              Writing in English needs a Sarvam key for translation. Without one, write or speak in Hindi.
-            </p>
+            <button
+              type="button"
+              onClick={dictation.toggle}
+              disabled={!dictation.supported || dictation.transcribing}
+              aria-label={dictation.listening ? "Stop dictation" : "Speak the question in English"}
+              title="Speak in English"
+              className={cn(
+                "flex w-12 shrink-0 items-center justify-center rounded-xl text-white disabled:opacity-40",
+                dictation.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
+              )}
+            >
+              {dictation.transcribing ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : dictation.listening ? (
+                <Square className="h-4 w-4" />
+              ) : (
+                <Mic className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+          <VoiceOffNote className="-mt-1 text-[13px]" />
+          {!config?.translate && (
+            <p className="text-[13px] text-ink-faint">English questions also need a Sarvam key. Write the question in Hindi instead.</p>
           )}
           <div className="flex items-center justify-between gap-3">
             <div role="radiogroup" aria-label="How the patient answers" className="inline-flex rounded-xl border border-line bg-paper p-1 text-[14px] font-semibold">

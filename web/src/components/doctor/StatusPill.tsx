@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 export function statusText(e: Pick<QueueEntry, "status" | "awaiting_answer" | "doctor_name">): string {
   switch (e.status) {
     case "intake":
-    case "follow_up":
       return "Speaking now";
     case "waiting":
       return "Waiting";
@@ -20,7 +19,7 @@ export function statusText(e: Pick<QueueEntry, "status" | "awaiting_answer" | "d
 export function StatusPill({ entry, className }: { entry: Pick<QueueEntry, "status" | "awaiting_answer" | "doctor_name">; className?: string }) {
   const s = entry.status;
   const tone =
-    s === "intake" || s === "follow_up"
+    s === "intake"
       ? "bg-canvas text-ink-muted"
       : s === "waiting"
         ? "bg-marigold-soft text-marigold-deep"
@@ -29,7 +28,7 @@ export function StatusPill({ entry, className }: { entry: Pick<QueueEntry, "stat
           : s === "done"
             ? "bg-done-soft text-done"
             : "bg-canvas text-ink-faint";
-  const live = s === "intake" || s === "follow_up" || (s === "in_consult" && entry.awaiting_answer);
+  const live = s === "intake" || (s === "in_consult" && entry.awaiting_answer);
   return (
     <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold", tone, className)}>
       {live && (
@@ -39,14 +38,6 @@ export function StatusPill({ entry, className }: { entry: Pick<QueueEntry, "stat
         </span>
       )}
       {statusText(entry)}
-    </span>
-  );
-}
-
-export function UrgentStamp({ className }: { className?: string }) {
-  return (
-    <span className={cn("-rotate-3 inline-block rounded-md border-2 border-alert px-1.5 text-[12px] font-bold leading-5 text-alert", className)}>
-      See first
     </span>
   );
 }

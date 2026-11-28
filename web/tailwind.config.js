@@ -38,7 +38,7 @@ export default {
         primary: { DEFAULT: "#2B3FA0", foreground: "#FFFFFF" },
         page: "#F3F5FA",
         danger: { DEFAULT: "#C42B1C", bg: "#FDECEA" },
-        followup: { DEFAULT: "#C98500", bg: "#FFF3D6" },
+        caution: { DEFAULT: "#C98500", bg: "#FFF3D6" },
         quote: "#F2A20C",
       },
       fontFamily: {

@@ -1,0 +1,27 @@
+{"id": "hi-01", "language": "hi", "sentence": "मेरी छाती में बहुत दर्द है", "expected": ["chest_pain"]}
+{"id": "hi-02", "language": "hi", "sentence": "सीने में जलन हो रही है", "expected": ["chest_burning"]}
+{"id": "hi-03", "language": "hi", "sentence": "मुझे तीन दिन से बुखार है", "expected": ["fever"]}
+{"id": "hi-04", "language": "hi", "sentence": "बुखार नहीं है लेकिन खांसी है", "expected": ["cough"], "denied": ["fever"]}
+{"id": "hi-05", "language": "hi", "sentence": "भूख नहीं लगती", "expected": ["loss_of_appetite"]}
+{"id": "hi-06", "language": "hi", "sentence": "कल से सिर दर्द हो रहा है", "expected": ["headache"]}
+{"id": "hi-07", "language": "hi", "sentence": "पेट में बहुत दर्द है", "expected": ["abdominal_pain"]}
+{"id": "hi-08", "language": "hi", "sentence": "पेट में मरोड़ उठती है", "expected": ["abdominal_cramps"]}
+{"id": "hi-09", "language": "hi", "sentence": "बस में चक्कर आता है", "expected": ["dizziness"]}
+{"id": "hi-10", "language": "hi", "sentence": "मुझे उल्टी हो रही है", "expected": ["vomiting"]}
+{"id": "hi-11", "language": "hi", "sentence": "दो दिन से दस्त लगे हैं", "expected": ["diarrhoea"]}
+{"id": "hi-12", "language": "hi", "sentence": "बहुत कमज़ोरी महसूस होती है", "expected": ["weakness"]}
+{"id": "hi-13", "language": "hi", "sentence": "आँख में दर्द है", "expected": ["eye_pain"]}
+{"id": "hi-14", "language": "hi", "sentence": "कान में दर्द रहता है", "expected": ["ear_pain"]}
+{"id": "hi-15", "language": "hi", "sentence": "गले में खराश है", "expected": ["sore_throat"]}
+{"id": "hi-16", "language": "hi", "sentence": "पेशाब में जलन होती है", "expected": ["burning_urination"]}
+{"id": "hi-17", "language": "hi", "sentence": "रात को नींद नहीं आती", "expected": ["insomnia"]}
+{"id": "hi-18", "language": "hi", "sentence": "साँस फूलती है", "expected": ["breathlessness"]}
+{"id": "hi-19", "language": "hi", "sentence": "मेरा दिल घबरा रहा है", "expected": ["jee_ghabrana"]}
+{"id": "hi-20", "language": "hi", "sentence": "धड़कन बहुत तेज़ है", "expected": ["palpitations"]}
+{"id": "hi-21", "language": "hi", "sentence": "पूरे बदन में दर्द है", "expected": ["body_aches"]}
+{"id": "hi-22", "language": "hi", "sentence": "कमर में दर्द रहता है", "expected": ["back_pain"]}
+{"id": "hi-23", "language": "hi", "sentence": "घुटनों में दर्द है", "expected": ["joint_pain"]}
+{"id": "hi-24", "language": "hi", "sentence": "बहुत पसीना आ रहा है", "expected": ["sweating"]}
+{"id": "hi-25", "language": "hi", "sentence": "खांसी नहीं है पर जुकाम है", "expected": ["cold"], "denied": ["cough"]}
+{"id": "hi-26", "language": "hi", "sentence": "चक्कर आते हैं और उल्टी भी होती है", "expected": ["dizziness", "vomiting"]}
+{"id": "hi-27", "language": "hi", "sentence": "हाथ सुन्न हो जाता है", "expected": ["numbness"]}

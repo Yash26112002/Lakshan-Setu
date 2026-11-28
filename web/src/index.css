@@ -115,3 +115,13 @@
     @apply mb-1.5 block text-[15px] font-semibold text-ink;
   }
 }
+
+/* Punjabi (Gurmukhi): the display serif has no Gurmukhi, so headings use the sans too. */
+[lang="pa"] {
+  font-family: "Noto Sans Gurmukhi", "Mukta", ui-sans-serif, system-ui, sans-serif;
+}
+[lang="pa"] .font-display,
+.font-display[lang="pa"] {
+  font-family: "Noto Sans Gurmukhi", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+}

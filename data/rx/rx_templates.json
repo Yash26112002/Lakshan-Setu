@@ -1,0 +1,93 @@
+{
+ "_note": "hi is the original; pa was written by an AI (or by scripts/translate_templates.py) and is not yet checked by a Punjabi reader.",
+ "verified": {
+  "hi": false,
+  "pa": false
+ },
+ "hi": {
+  "frequency": {
+   "od": "दिन में एक बार",
+   "bd": "दिन में दो बार, सुबह और रात",
+   "tds": "दिन में तीन बार",
+   "qid": "दिन में चार बार",
+   "at_night": "रात को सोने से पहले",
+   "morning": "सुबह",
+   "morning_evening": "सुबह और शाम"
+  },
+  "timing": {
+   "before_food": "खाना खाने से पहले",
+   "after_food": "खाना खाने के बाद",
+   "with_food": "खाना खाते हुए",
+   "empty_stomach": "खाली पेट"
+  },
+  "form": {
+   "tablet": "गोली",
+   "capsule": "कैप्सूल",
+   "syrup": "शरबत",
+   "drops": "बूँदें",
+   "injection": "इंजेक्शन",
+   "cream": "क्रीम",
+   "ointment": "मरहम"
+  },
+  "count": {
+   "1": "एक",
+   "2": "दो",
+   "3": "तीन",
+   "4": "चार",
+   "half": "आधी",
+   "1.5": "डेढ़",
+   "5ml": "एक चम्मच",
+   "10ml": "दो चम्मच"
+  },
+  "duration_days": "{n} दिन तक",
+  "duration_weeks": "{n} हफ़्ते तक",
+  "duration_months": "{n} महीने तक",
+  "of": "की",
+  "follow_up": "{n} दिन बाद फिर से दिखाइए।",
+  "unit_days": "{n} दिन",
+  "unit_weeks": "{n} हफ़्ते"
+ },
+ "pa": {
+  "frequency": {
+   "od": "ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ",
+   "bd": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ, ਸਵੇਰੇ ਅਤੇ ਰਾਤ ਨੂੰ",
+   "tds": "ਦਿਨ ਵਿੱਚ ਤਿੰਨ ਵਾਰ",
+   "qid": "ਦਿਨ ਵਿੱਚ ਚਾਰ ਵਾਰ",
+   "at_night": "ਰਾਤ ਨੂੰ ਸੌਣ ਤੋਂ ਪਹਿਲਾਂ",
+   "morning": "ਸਵੇਰੇ",
+   "morning_evening": "ਸਵੇਰੇ ਅਤੇ ਸ਼ਾਮ ਨੂੰ"
+  },
+  "timing": {
+   "before_food": "ਖਾਣਾ ਖਾਣ ਤੋਂ ਪਹਿਲਾਂ",
+   "after_food": "ਖਾਣਾ ਖਾਣ ਤੋਂ ਬਾਅਦ",
+   "with_food": "ਖਾਣਾ ਖਾਂਦੇ ਹੋਏ",
+   "empty_stomach": "ਖਾਲੀ ਪੇਟ"
+  },
+  "form": {
+   "tablet": "ਗੋਲੀ",
+   "capsule": "ਕੈਪਸੂਲ",
+   "syrup": "ਸ਼ਰਬਤ",
+   "drops": "ਬੂੰਦਾਂ",
+   "injection": "ਟੀਕਾ",
+   "cream": "ਕਰੀਮ",
+   "ointment": "ਮਲ੍ਹਮ"
+  },
+  "count": {
+   "1": "ਇੱਕ",
+   "2": "ਦੋ",
+   "3": "ਤਿੰਨ",
+   "4": "ਚਾਰ",
+   "half": "ਅੱਧੀ",
+   "1.5": "ਡੇਢ",
+   "5ml": "ਇੱਕ ਚਮਚ",
+   "10ml": "ਦੋ ਚਮਚ"
+  },
+  "duration_days": "{n} ਦਿਨ ਤੱਕ",
+  "duration_weeks": "{n} ਹਫ਼ਤੇ ਤੱਕ",
+  "duration_months": "{n} ਮਹੀਨੇ ਤੱਕ",
+  "of": "ਦੀ",
+  "follow_up": "{n} ਦਿਨ ਬਾਅਦ ਦੁਬਾਰਾ ਦਿਖਾਓ।",
+  "unit_days": "{n} ਦਿਨ",
+  "unit_weeks": "{n} ਹਫ਼ਤੇ"
+ }
+}

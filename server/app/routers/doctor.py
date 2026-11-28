@@ -18,7 +18,6 @@ from ..models import (
     Doctor,
     DoctorQuestion,
     Finding,
-    FollowUp,
     Session as PatientSession,
 )
 from ..pipeline.consult import YES_NO_OPTIONS, load_advice, load_question_templates, question_template
@@ -38,6 +37,7 @@ from ..schemas import (
 )
 from ..views import (
     approved_prescription,
+    finding_out,
     open_question,
     prescription_out,
     question_out,
@@ -96,17 +96,16 @@ def get_stats(db: DbSession = Depends(get_session)) -> DoctorStats:
 
     active = [v for v in visits if v.status in ACTIVE_STATUSES]
     return DoctorStats(
-        speaking=sum(v.status in ("intake", "follow_up") for v in active),
+        speaking=sum(v.status == "intake" for v in active),
         waiting=sum(v.status == "waiting" for v in active),
         in_consult=sum(v.status == "in_consult" for v in active),
-        urgent=sum(v.triage == "red" for v in active),
         done_today=sum(closed_recently(v) for v in visits),
     )
 
 
 @router.get("/doctor/question-templates", response_model=list[QuestionTemplate])
 def get_question_templates() -> list[QuestionTemplate]:
-    return [QuestionTemplate(**{k: v for k, v in q.items() if k != "yes_code"}) for q in load_question_templates()]
+    return [QuestionTemplate(**q) for q in load_question_templates()]
 
 
 @router.get("/doctor/advice-templates", response_model=list[AdviceItem])
@@ -168,11 +167,13 @@ async def ask_question(
         raise HTTPException(status_code=409, detail="Wait for the patient to answer the last question first")
 
     template_id = None
+    text_pa = ""
     if body.template_id:
         tpl = question_template(body.template_id)
         if not tpl:
             raise HTTPException(status_code=404, detail="Unknown question template")
         template_id, text_en, text_hi, kind, options = tpl["id"], tpl["en"], tpl["hi"], tpl["kind"], tpl["options"]
+        text_pa = tpl.get("pa", "")
     else:
         text_en = (body.text_en or "").strip()
         text_hi = (body.text_hi or "").strip()
@@ -190,19 +191,23 @@ async def ask_question(
             if not text_hi:
                 raise HTTPException(
                     status_code=422,
-                    detail="Translation needs a Sarvam or LLM key. Type or speak the question in Hindi, or pick a ready-made one.",
+                    detail="Translation needs a Sarvam key. Type the question in Hindi, or pick a ready-made one.",
                 )
         if not text_hi and text_en:
             text_hi = await translate(text_en, "en-IN", "hi-IN") or ""
             if not text_hi:
                 raise HTTPException(
                     status_code=422,
-                    detail="English translation needs a Sarvam or LLM key. Type or speak the question in Hindi, or pick a ready-made one.",
+                    detail="English translation needs a Sarvam key. Type the question in Hindi, or pick a ready-made one.",
                 )
         if not text_hi:
             raise HTTPException(status_code=422, detail="Write the question first")
         if not text_en:
             text_en = await translate(text_hi, "hi-IN", "en-IN") or ""
+
+    # Punjabi patients read and hear Punjabi: use the template's text, else translate.
+    if ps.language == "pa" and not text_pa and text_en:
+        text_pa = await translate(text_en, "en-IN", "pa-IN") or ""
 
     q = DoctorQuestion(
         session_id=session_id,
@@ -210,11 +215,12 @@ async def ask_question(
         template_id=template_id,
         text_en=text_en,
         text_hi=text_hi,
+        text_pa=text_pa,
         kind=kind,
         options_json=json.dumps(options, ensure_ascii=False),
     )
     db.add(q)
-    if ps.status in ("waiting", "intake", "follow_up"):
+    if ps.status in ("waiting", "intake"):
         ps.status = "in_consult"
     if ps.doctor_id is None:
         ps.doctor_id = doctor.id
@@ -261,18 +267,7 @@ def patch_finding(
     db.commit()
     db.refresh(f)
 
-    fu = db.exec(select(FollowUp).where(FollowUp.finding_id == f.id)).first()
-    fu_answer = fu.answer_text if fu else None
-
-    return FindingOut(
-        id=f.id or 0,
-        label_en=f.label_en,
-        patient_words=f.patient_words,
-        duration=f.duration,
-        pattern=f.pattern,
-        follow_up_answer=fu_answer,
-        verified=f.verified,
-    )
+    return finding_out(f)
 
 
 @router.post("/doctor/sessions/{session_id}/seen", response_model=HealthResponse)

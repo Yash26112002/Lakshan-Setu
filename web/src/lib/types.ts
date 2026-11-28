@@ -1,9 +1,11 @@
 // TypeScript types that mirror server/app/schemas.py
 
+/** The language a patient picks at the start: Hindi, Haryanvi or Punjabi. */
+export type PatientLang = "hi" | "hr" | "pa";
+
 export interface ConfigResponse {
-  mode: "free" | "sarvam";
-  tts: "browser" | "sarvam";
-  llm: boolean;
+  /** A Sarvam key is set on the server: speech and translation work. */
+  voice: boolean;
   lexicon_size: number;
   translate: boolean;
 }
@@ -15,6 +17,7 @@ export interface HealthResponse {
 export interface CreateSessionResponse {
   id: number;
   token_no: number;
+  language: PatientLang;
 }
 
 export interface MatchResult {
@@ -22,31 +25,28 @@ export interface MatchResult {
   patient_words: string;
   span: [number, number];
   label_en: string;
-  needs_follow_up: boolean;
+  ambiguous: boolean;
+  /** The patient said they do not have it ("no fever"). */
+  negated: boolean;
+  may_mean: string[];
   verified: boolean;
-}
-
-export interface FollowUpQuestion {
-  id: number;
-  question_hi: string;
-  options: Array<{ code: string; label_hi: string; icon: string }>;
 }
 
 export interface TurnResult {
   matches: MatchResult[];
-  follow_up: FollowUpQuestion | null;
-  alert: { level: string; alert_en: string; alert_hi: string } | null;
   medicine_request: boolean;
-  say_hi: string;
-  triage: "green" | "amber" | "red";
+  /** The app's short reply, written in the patient's language. */
+  say: string;
+  /** The patient said they are done: the visit was already sent to the doctor. */
+  finished: boolean;
 }
 
 export interface FinishResponse {
   token_no: number;
-  say_hi: string;
+  say: string;
 }
 
-export type VisitStatus = "intake" | "follow_up" | "waiting" | "in_consult" | "done" | "seen";
+export type VisitStatus = "intake" | "waiting" | "in_consult" | "done" | "seen";
 
 export interface QueueEntry {
   id: number;
@@ -54,12 +54,13 @@ export interface QueueEntry {
   name: string | null;
   age: number | null;
   sex: string | null;
-  triage: "green" | "amber" | "red";
+  language: PatientLang;
   status: VisitStatus;
   chief_complaint_en: string;
   symptoms_en: string[];
   waiting_min: number;
-  alerts: Array<{ level: string; alert_en: string }>;
+  submitted_at: string | null;
+  created_at: string | null;
   doctor_name: string | null;
   awaiting_answer: boolean;
   closed_at: string | null;
@@ -69,7 +70,6 @@ export interface DoctorStats {
   speaking: number;
   waiting: number;
   in_consult: number;
-  urgent: number;
   done_today: number;
 }
 
@@ -94,6 +94,8 @@ export interface AuthResponse {
 export interface QuestionOption {
   code: string;
   label_hi: string;
+  /** Punjabi label; empty on old rows. */
+  label_pa?: string;
   label_en: string;
   icon: string;
 }
@@ -103,6 +105,7 @@ export interface QuestionTemplate {
   group: string;
   en: string;
   hi: string;
+  pa: string;
   kind: "yes_no" | "choice" | "free";
   options: QuestionOption[];
 }
@@ -111,6 +114,8 @@ export interface ConsultQuestion {
   id: number;
   text_en: string;
   text_hi: string;
+  /** Filled for Punjabi patients; empty means show the Hindi text. */
+  text_pa: string;
   kind: "yes_no" | "choice" | "free";
   options: QuestionOption[];
   answer_text: string | null;
@@ -124,6 +129,8 @@ export interface AdviceItem {
   code: string;
   en: string;
   hi: string;
+  /** Punjabi; empty when the doctor wrote custom advice and there was no translation. */
+  pa?: string;
 }
 
 export interface RxLine {
@@ -134,10 +141,13 @@ export interface RxLine {
   frequency: string;
   timing: string;
   timing_hi: string;
+  timing_pa: string;
   duration_en: string;
   duration_hi: string;
+  duration_pa: string;
   slots: { morning: boolean; afternoon: boolean; night: boolean };
   explain_hi: string;
+  explain_pa: string;
 }
 
 export interface Prescription {
@@ -145,8 +155,10 @@ export interface Prescription {
   advice: AdviceItem[];
   follow_up_days: number | null;
   follow_up_hi: string;
+  follow_up_pa: string;
   notes_en: string;
   explanation_hi: string;
+  explanation_pa: string;
   approved_at: string | null;
   doctor: Doctor | null;
 }
@@ -157,8 +169,8 @@ export interface PatientState {
   name: string | null;
   age: number | null;
   sex: string | null;
+  language: PatientLang;
   status: VisitStatus;
-  triage: "green" | "amber" | "red";
   queue_ahead: number;
   doctor: Doctor | null;
   question: ConsultQuestion | null;
@@ -172,7 +184,12 @@ export interface FindingOut {
   patient_words: string;
   duration: string | null;
   pattern: string | null;
-  follow_up_answer: string | null;
+  severity: string | null;
+  ambiguous: boolean;
+  /** The patient denied it: shown as "Denies: fever", never as a symptom. */
+  negated: boolean;
+  /** What an unclear word could also mean. Information for the doctor only. */
+  may_mean: string[];
   verified: boolean;
 }
 
@@ -183,19 +200,17 @@ export interface History {
     name: string | null;
     age: number | null;
     sex: string | null;
-    triage: "green" | "amber" | "red";
+    language: PatientLang;
     status: VisitStatus;
     doctor_name: string | null;
     submitted_at: string | null;
   };
   questions: ConsultQuestion[];
   prescription: Prescription | null;
-  alerts: Array<{ level: string; alert_en: string; trigger_words: string }>;
   chief_complaint_en: string;
   findings: FindingOut[];
-  not_understood: Array<{ text: string; english_gist: string | null }>;
   asked_for_medicine: boolean;
-  transcript: Array<{ at: string; text: string; source: string }>;
+  transcript: Array<{ at: string; text: string; source: string; english_gist: string | null }>;
 }
 
 // ── Prescription / Explain-back (P1) ─────────────────────────────────────────
@@ -216,6 +231,7 @@ export interface RxItem {
 export interface RxParseResponse {
   items: RxItem[];
   explanation_hi: string;
+  explanation_pa: string;
 }
 
 export interface RxApproveRequest {
@@ -232,8 +248,47 @@ export interface RxApproveResponse {
 
 export type RxPollResponse = Prescription;
 
-// ── Evaluation (P1) ───────────────────────────────────────────────────────────
+// ── Evaluation ────────────────────────────────────────────────────────────────
 
+export interface EvalFailure {
+  id: string | null;
+  sentence: string;
+  expected: string[];
+  denied: string[];
+  found: string[];
+  found_denied: string[];
+  missed: string[];
+  extra: string[];
+}
+
+export interface EvalScore {
+  rows: number;
+  items: number;
+  found: number;
+  recall: number | null;
+  false_positives: number;
+  failing: EvalFailure[];
+}
+
+export type EvalLanguage = "hi" | "hr" | "pa";
+
+/** Ordinary sentences with no symptom: any match is a false symptom. */
+export interface EvalEveryday {
+  rows: number;
+  false_symptoms: number;
+  false_per_100: number | null;
+  failing: EvalFailure[];
+}
+
+export interface EvalLanguageResult {
+  everyday: EvalEveryday;
+  filler: EvalScore;
+  speech: EvalScore;
+  dataset: EvalScore | null;
+  negatives: EvalScore;
+}
+
+/** The first 30 Haryanvi sentences, compared with plain machine translation. */
 export interface EvalRow {
   id: string;
   sentence: string;
@@ -254,6 +309,7 @@ export interface EvalSummary {
 
 export interface EvalResult {
   generated_at: string;
+  languages: Record<EvalLanguage, EvalLanguageResult>;
   summary: EvalSummary;
   rows: EvalRow[];
 }

@@ -1,12 +1,13 @@
 import { Check } from "lucide-react";
+import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
-
-const STEPS = ["नाम", "तकलीफ़", "डॉक्टर", "दवाई"];
 
 /** Where the patient is in the visit. Four real stages, so numbers are earned. */
 export function StepRail({ current }: { current: number }) {
+  const t = useT();
+  const STEPS = t.app.steps;
   return (
-    <ol className="flex items-center gap-1.5 sm:gap-3" aria-label="आपकी विज़िट के चरण">
+    <ol className="flex items-center gap-1.5 sm:gap-3" aria-label={t.app.stepsLabel}>
       {STEPS.map((label, i) => {
         const done = i < current;
         const active = i === current;

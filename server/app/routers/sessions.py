@@ -9,22 +9,17 @@ from fastapi.responses import Response
 from sqlmodel import Session as DbSession, func, select
 
 from ..db import get_session
-from ..models import Doctor, DoctorQuestion, FollowUp, Session as PatientSession
+from ..languages import sarvam_code
+from ..models import Doctor, DoctorQuestion, Session as PatientSession
 from ..pdf import build_prescription_pdf
-from ..pipeline.consult import option_label, question_template, resolve_answer
-from ..pipeline.run import (
-    _update_triage,
-    mark_submitted,
-    process_follow_up_answer,
-    process_utterance,
-)
+from ..pipeline.consult import option_label, resolve_answer
+from ..pipeline.run import mark_submitted, process_utterance, reply_text
 from ..providers.translate import translate
 from ..schemas import (
     AnswerQuestionRequest,
     CreateSessionRequest,
     CreateSessionResponse,
     FinishResponse,
-    FollowUpAnswer,
     PatientState,
     TurnResult,
     UtteranceRequest,
@@ -32,8 +27,6 @@ from ..schemas import (
 from ..views import approved_prescription, patient_state, prescription_out
 
 router = APIRouter()
-
-_FINISH_SAY_HI = "आपकी बात डॉक्टर साहब तक पहुँच गई है।"
 
 
 def _get_visit(db: DbSession, session_id: int) -> PatientSession:
@@ -54,12 +47,13 @@ def create_session(
         name=body.name.strip(),
         age=body.age,
         sex=body.sex,
+        language=body.language,
     )
     db.add(ps)
     db.commit()
     db.refresh(ps)
     assert ps.id is not None
-    return CreateSessionResponse(id=ps.id, token_no=ps.token_no)
+    return CreateSessionResponse(id=ps.id, token_no=ps.token_no, language=ps.language)
 
 
 @router.get("/sessions/{session_id}/state", response_model=PatientState)
@@ -69,39 +63,23 @@ def get_state(session_id: int, db: DbSession = Depends(get_session)) -> PatientS
 
 
 @router.post("/sessions/{session_id}/utterances", response_model=TurnResult)
-def add_utterance(
+async def add_utterance(
     session_id: int,
     body: UtteranceRequest,
     db: DbSession = Depends(get_session),
 ) -> TurnResult:
     ps = _get_visit(db, session_id)
+    # The doctor reads English, so give every line the patient adds an English gist.
+    english_gist = body.english_gist
+    if not english_gist:
+        english_gist = await translate(body.text, sarvam_code(ps.language), "en-IN")
     return process_utterance(
         db=db,
         patient_session=ps,
         text=body.text,
         source=body.source,
-        english_gist=body.english_gist,
-        in_consult=ps.status not in ("intake", "follow_up"),
-    )
-
-
-@router.post("/sessions/{session_id}/follow-ups/{follow_up_id}", response_model=TurnResult)
-def answer_follow_up(
-    session_id: int,
-    follow_up_id: int,
-    body: FollowUpAnswer,
-    db: DbSession = Depends(get_session),
-) -> TurnResult:
-    ps = _get_visit(db, session_id)
-    fu = db.get(FollowUp, follow_up_id)
-    if not fu or fu.session_id != session_id:
-        raise HTTPException(status_code=404, detail="Follow-up not found")
-    return process_follow_up_answer(
-        db=db,
-        patient_session=ps,
-        follow_up=fu,
-        text=body.text,
-        code=body.code,
+        english_gist=english_gist,
+        in_consult=ps.status != "intake",
     )
 
 
@@ -113,7 +91,7 @@ def finish_session(
     """Patient pressed "send to doctor"."""
     ps = _get_visit(db, session_id)
     mark_submitted(db, ps)
-    return FinishResponse(token_no=ps.token_no, say_hi=_FINISH_SAY_HI)
+    return FinishResponse(token_no=ps.token_no, say=reply_text(ps.language, "finish"))
 
 
 @router.post("/sessions/{session_id}/questions/{question_id}/answer", response_model=PatientState)
@@ -144,27 +122,30 @@ async def answer_doctor_question(
         code = resolve_answer(q.kind, options, text)
         if code:
             q.answer_code = code
-        # Spoken answers can carry new symptoms or danger signs: run the pipeline.
+        # The answer can mention new symptoms: record them too.
         turn = process_utterance(db, ps, text, source=body.source, in_consult=True)
         # Always give the doctor a full English rendering of what the patient said,
-        # not just a short Yes/No label, so the detail is not lost behind Hindi.
-        gist = await translate(text, "hi-IN", "en-IN")
-        if not gist and turn.matches:
-            gist = "Mentions: " + ", ".join(dict.fromkeys(m.label_en for m in turn.matches))
+        # not just a short Yes/No label, so the detail is not lost.
+        gist = await translate(text, sarvam_code(ps.language), "en-IN")
         if not gist and code:
             gist = option_label(options, code, "en")
+        if not gist and turn.matches:
+            has = [m.label_en for m in turn.matches if not m.negated]
+            denies = [m.label_en for m in turn.matches if m.negated]
+            parts = []
+            if has:
+                parts.append("Mentions: " + ", ".join(dict.fromkeys(has)))
+            if denies:
+                parts.append("Denies: " + ", ".join(dict.fromkeys(denies)))
+            gist = ". ".join(parts)
         q.answer_en = gist
     else:
-        raise HTTPException(status_code=422, detail="Send a spoken answer or tap an option")
+        raise HTTPException(status_code=422, detail="Send an answer first")
 
     q.answered_at = datetime.now(timezone.utc)
     db.add(q)
     db.commit()
 
-    # "Yes" to e.g. "Do you sweat with the pain?" is a symptom too: re-check red flags.
-    tpl = question_template(q.template_id) if q.template_id else None
-    if tpl and tpl.get("yes_code") and q.answer_code == "yes":
-        _update_triage(db, ps, extra_codes={tpl["yes_code"]})
     db.refresh(ps)
     return patient_state(db, ps)
 

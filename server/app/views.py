@@ -8,19 +8,20 @@ from typing import Optional
 from sqlmodel import Session as DbSession, col, select
 
 from .models import (
-    Alert,
     Doctor,
     DoctorQuestion,
     Finding,
     Prescription,
     Session as PatientSession,
 )
-from .pipeline.rx_explain import dose_slots, duration_text, explain_item, follow_up_hi, timing_hi
+from .pipeline.lexicon import may_mean_labels
+from .pipeline.rx_explain import dose_slots, duration_text, explain_item, explain_items, follow_up_text, timing_text
 from .pipeline.rx_parse import RxItem
 from .schemas import (
     AdviceItem,
     ConsultQuestionOut,
     DoctorOut,
+    FindingOut,
     PatientState,
     PrescriptionOut,
     QuestionOption,
@@ -28,8 +29,7 @@ from .schemas import (
     RxLineOut,
 )
 
-_TRIAGE_ORDER = {"red": 0, "amber": 1, "green": 2}
-_STATUS_ORDER = {"in_consult": 0, "waiting": 1, "follow_up": 2, "intake": 2}
+_STATUS_ORDER = {"in_consult": 0, "waiting": 1, "intake": 2}
 
 
 def as_utc(dt: datetime) -> datetime:
@@ -55,6 +55,7 @@ def question_out(q: DoctorQuestion) -> ConsultQuestionOut:
         id=q.id or 0,
         text_en=q.text_en,
         text_hi=q.text_hi,
+        text_pa=q.text_pa,
         kind=q.kind,
         options=[QuestionOption(**o) for o in json.loads(q.options_json or "[]")],
         answer_text=q.answer_text,
@@ -73,11 +74,14 @@ def rx_line(item: RxItem) -> RxLineOut:
         dose_count=item.dose_count,
         frequency=item.frequency,
         timing=item.timing,
-        timing_hi=timing_hi(item.timing),
+        timing_hi=timing_text(item.timing, "hi"),
+        timing_pa=timing_text(item.timing, "pa"),
         duration_en=duration_text(item, "en"),
         duration_hi=duration_text(item, "hi"),
+        duration_pa=duration_text(item, "pa"),
         slots=dose_slots(item.frequency),
-        explain_hi=explain_item(item),
+        explain_hi=explain_item(item, "hi"),
+        explain_pa=explain_item(item, "pa"),
     )
 
 
@@ -91,9 +95,11 @@ def prescription_out(db: DbSession, rx: Prescription) -> PrescriptionOut:
         items=[rx_line(i) for i in items],
         advice=[AdviceItem(**a) for a in json.loads(rx.advice_json or "[]")],
         follow_up_days=rx.follow_up_days,
-        follow_up_hi=follow_up_hi(rx.follow_up_days),
+        follow_up_hi=follow_up_text(rx.follow_up_days, "hi"),
+        follow_up_pa=follow_up_text(rx.follow_up_days, "pa"),
         notes_en=rx.notes_en or "",
         explanation_hi=rx.explanation_hi,
+        explanation_pa=rx.explanation_pa or explain_items(items, "pa"),
         approved_at=as_utc(rx.approved_at) if rx.approved_at else None,
         doctor=doctor_out(db.get(Doctor, rx.doctor_id) if rx.doctor_id else None),
     )
@@ -112,10 +118,33 @@ def open_question(db: DbSession, session_id: int) -> Optional[DoctorQuestion]:
     ).first()
 
 
+def present(findings: list[Finding]) -> list[Finding]:
+    """Symptoms the patient has. Denied ones ("no fever") are shown apart, never as symptoms."""
+    return [f for f in findings if f.status != "denied"]
+
+
+def finding_out(f: Finding) -> FindingOut:
+    return FindingOut(
+        id=f.id or 0,
+        label_en=f.label_en,
+        patient_words=f.patient_words,
+        duration=f.duration,
+        pattern=f.pattern,
+        severity=f.severity,
+        ambiguous=f.status == "ambiguous",
+        negated=f.status == "denied",
+        may_mean=may_mean_labels(f.symptom_code) if f.status == "ambiguous" else [],
+        verified=f.verified,
+    )
+
+
 def chief_complaint(findings: list[Finding]) -> str:
+    findings = present(findings)
     if not findings:
         return "No symptoms recorded yet"
-    primary = findings[0]
+    # The first thing the patient said: findings are saved in the order they were spoken
+    # (utterance by utterance, left to right within one), so the lowest id is the earliest.
+    primary = min(findings, key=lambda f: f.id or 0)
     text = primary.label_en.rstrip("?")
     if primary.duration:
         text = f"{text}, {primary.duration}"
@@ -125,9 +154,8 @@ def chief_complaint(findings: list[Finding]) -> str:
 def queue_entry(db: DbSession, ps: PatientSession) -> QueueEntry:
     assert ps.id is not None
     findings = list(db.exec(select(Finding).where(Finding.session_id == ps.id).order_by(Finding.id)))
-    alerts = list(db.exec(select(Alert).where(Alert.session_id == ps.id).order_by(Alert.id)))
     labels: list[str] = []
-    for f in findings:
+    for f in present(findings):
         label = f.label_en.rstrip("?")
         if label not in labels:
             labels.append(label)
@@ -138,12 +166,13 @@ def queue_entry(db: DbSession, ps: PatientSession) -> QueueEntry:
         name=ps.name,
         age=ps.age,
         sex=ps.sex,
-        triage=ps.triage,
+        language=ps.language,
         status=ps.status,
         chief_complaint_en=chief_complaint(findings),
         symptoms_en=labels,
         waiting_min=waiting_minutes(ps.submitted_at or ps.created_at),
-        alerts=[{"level": a.level, "alert_en": a.alert_en} for a in alerts],
+        submitted_at=as_utc(ps.submitted_at) if ps.submitted_at else None,
+        created_at=as_utc(ps.created_at),
         doctor_name=doctor.name if doctor else None,
         awaiting_answer=open_question(db, ps.id) is not None,
         closed_at=as_utc(ps.closed_at) if ps.closed_at else None,
@@ -151,9 +180,14 @@ def queue_entry(db: DbSession, ps: PatientSession) -> QueueEntry:
 
 
 def sort_queue(entries: list[QueueEntry]) -> list[QueueEntry]:
+    """Visits being read first, then first come, first served by when they were sent."""
     return sorted(
         entries,
-        key=lambda e: (_TRIAGE_ORDER.get(e.triage, 2), _STATUS_ORDER.get(e.status, 3), e.id),
+        key=lambda e: (
+            _STATUS_ORDER.get(e.status, 3),
+            e.submitted_at or e.created_at or datetime.max.replace(tzinfo=timezone.utc),
+            e.id,
+        ),
     )
 
 
@@ -180,11 +214,11 @@ def patient_state(db: DbSession, ps: PatientSession) -> PatientState:
         name=ps.name,
         age=ps.age,
         sex=ps.sex,
+        language=ps.language,
         status=ps.status,
-        triage=ps.triage,
         queue_ahead=queue_ahead(db, ps),
         doctor=doctor_out(db.get(Doctor, ps.doctor_id) if ps.doctor_id else None),
         question=question_out(q) if q else None,
         prescription=prescription_out(db, rx) if rx and ps.status == "done" else None,
-        symptoms=[{"patient_words": f.patient_words, "label_en": f.label_en} for f in findings],
+        symptoms=[{"patient_words": f.patient_words, "label_en": f.label_en} for f in present(findings)],
     )

@@ -12,11 +12,9 @@ from pydantic import BaseModel, Field
 # ── Config ────────────────────────────────────────────────────────────────────
 
 class ConfigResponse(BaseModel):
-    mode: str          # "free" | "sarvam"
-    tts: str           # "browser" | "sarvam"
-    llm: bool
+    voice: bool        # a Sarvam key is set: speech and translation work
     lexicon_size: int
-    translate: bool = False   # free-text English <-> Hindi in the consult chat
+    translate: bool = False   # doctor free text can be written in English and translated
 
 
 class HealthResponse(BaseModel):
@@ -29,27 +27,24 @@ class CreateSessionRequest(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     age: int = Field(ge=0, le=120)
     sex: Optional[str] = Field(default=None, pattern="^(M|F|O)$")
+    language: str = Field(default="hi", pattern="^(hi|hr|pa)$")
 
 
 class CreateSessionResponse(BaseModel):
     id: int
     token_no: int
+    language: str = "hi"
 
 
 class UtteranceRequest(BaseModel):
     text: str
-    source: str = "browser"   # browser | sarvam | typed
+    source: str = "typed"   # sarvam | typed
     english_gist: Optional[str] = None
-
-
-class FollowUpAnswer(BaseModel):
-    text: Optional[str] = None
-    code: Optional[str] = None
 
 
 class FinishResponse(BaseModel):
     token_no: int
-    say_hi: str
+    say: str
 
 
 # ── Pipeline turn result ──────────────────────────────────────────────────────
@@ -59,23 +54,17 @@ class MatchResult(BaseModel):
     patient_words: str
     span: list[int]
     label_en: str
-    needs_follow_up: bool
+    ambiguous: bool
+    negated: bool = False
+    may_mean: list[str] = []
     verified: bool
-
-
-class FollowUpQuestion(BaseModel):
-    id: int
-    question_hi: str
-    options: list[dict[str, Any]]
 
 
 class TurnResult(BaseModel):
     matches: list[MatchResult] = []
-    follow_up: Optional[FollowUpQuestion] = None
-    alert: Optional[dict[str, Any]] = None
     medicine_request: bool = False
-    say_hi: str = ""
-    triage: str = "green"
+    say: str = ""
+    finished: bool = False   # the patient said they are done, so the visit was sent to the doctor
 
 
 # ── Doctor accounts ───────────────────────────────────────────────────────────
@@ -113,6 +102,7 @@ class AuthResponse(BaseModel):
 class QuestionOption(BaseModel):
     code: str
     label_hi: str
+    label_pa: str = ""
     label_en: str = ""
     icon: str = ""
 
@@ -122,6 +112,7 @@ class QuestionTemplate(BaseModel):
     group: str
     en: str
     hi: str
+    pa: str = ""
     kind: str
     options: list[QuestionOption] = []
 
@@ -137,6 +128,7 @@ class ConsultQuestionOut(BaseModel):
     id: int
     text_en: str
     text_hi: str
+    text_pa: str = ""
     kind: str
     options: list[QuestionOption]
     answer_text: Optional[str]
@@ -149,7 +141,7 @@ class ConsultQuestionOut(BaseModel):
 class AnswerQuestionRequest(BaseModel):
     text: Optional[str] = None
     code: Optional[str] = None
-    source: str = "browser"
+    source: str = "typed"   # sarvam | typed
 
 
 # ── Doctor ────────────────────────────────────────────────────────────────────
@@ -160,12 +152,13 @@ class QueueEntry(BaseModel):
     name: Optional[str]
     age: Optional[int]
     sex: Optional[str]
-    triage: str
+    language: str = "hi"
     status: str = "waiting"
     chief_complaint_en: str
     symptoms_en: list[str] = []
     waiting_min: int
-    alerts: list[dict[str, Any]]
+    submitted_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
     doctor_name: Optional[str] = None
     awaiting_answer: bool = False
     closed_at: Optional[datetime] = None
@@ -175,7 +168,6 @@ class DoctorStats(BaseModel):
     speaking: int
     waiting: int
     in_consult: int
-    urgent: int
     done_today: int
 
 
@@ -185,7 +177,10 @@ class FindingOut(BaseModel):
     patient_words: str
     duration: Optional[str]
     pattern: Optional[str]
-    follow_up_answer: Optional[str]
+    severity: Optional[str] = None
+    ambiguous: bool = False
+    negated: bool = False
+    may_mean: list[str] = []   # what an unclear word could also mean; for the doctor only
     verified: bool
 
 
@@ -193,14 +188,13 @@ class TranscriptEntry(BaseModel):
     at: str
     text: str
     source: str
+    english_gist: Optional[str] = None
 
 
 class History(BaseModel):
     session: dict[str, Any]
-    alerts: list[dict[str, Any]]
     chief_complaint_en: str
     findings: list[FindingOut]
-    not_understood: list[dict[str, Any]]
     asked_for_medicine: bool
     transcript: list[TranscriptEntry]
     questions: list[ConsultQuestionOut] = []
@@ -213,7 +207,7 @@ class PatchFinding(BaseModel):
     status: Optional[str] = None
 
 
-# ── Speech (Sarvam mode) ──────────────────────────────────────────────────────
+# ── Speech (needs a Sarvam key) ───────────────────────────────────────────────
 
 class STTResponse(BaseModel):
     text: str
@@ -222,7 +216,7 @@ class STTResponse(BaseModel):
 
 class TTSRequest(BaseModel):
     text: str
-    lang: str = "hi-IN"
+    lang: str = Field(default="hi", pattern="^(hi|hr|pa)$")
 
 
 # ── Prescription / Explain-back (P1) ─────────────────────────────────────────
@@ -247,18 +241,22 @@ class RxParseRequest(BaseModel):
 class RxParseResponse(BaseModel):
     items: list[RxItemSchema]
     explanation_hi: str
+    explanation_pa: str = ""
 
 
 class AdviceItem(BaseModel):
     code: str
     en: str
     hi: str
+    pa: str = ""
 
 
 class RxApproveRequest(BaseModel):
     items: list[RxItemSchema]
     explanation_hi: str = ""
+    explanation_pa: str = ""
     advice_codes: list[str] = []
+    custom_advice_en: Optional[str] = None
     follow_up_days: Optional[int] = Field(default=None, ge=1, le=365)
     notes_en: str = ""
 
@@ -275,10 +273,13 @@ class RxLineOut(BaseModel):
     frequency: str
     timing: str
     timing_hi: str
+    timing_pa: str = ""
     duration_en: str
     duration_hi: str
+    duration_pa: str = ""
     slots: dict[str, bool]
     explain_hi: str
+    explain_pa: str = ""
 
 
 class PrescriptionOut(BaseModel):
@@ -286,8 +287,10 @@ class PrescriptionOut(BaseModel):
     advice: list[AdviceItem]
     follow_up_days: Optional[int]
     follow_up_hi: str
+    follow_up_pa: str = ""
     notes_en: str
     explanation_hi: str
+    explanation_pa: str = ""
     approved_at: Optional[datetime]
     doctor: Optional[DoctorOut] = None
 
@@ -300,8 +303,8 @@ class PatientState(BaseModel):
     name: Optional[str]
     age: Optional[int]
     sex: Optional[str]
+    language: str = "hi"
     status: str
-    triage: str
     queue_ahead: int
     doctor: Optional[DoctorOut] = None
     question: Optional[ConsultQuestionOut] = None

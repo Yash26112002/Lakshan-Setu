@@ -1,0 +1,10 @@
+{"id": "hi-filler-01", "language": "hi", "sentence": "मुझे सुबह से बुखार है", "expected": ["fever"], "highlight": "बुखार"}
+{"id": "hi-filler-02", "language": "hi", "sentence": "मैं कल से बीमार हूँ और सिर में दर्द है", "expected": ["headache"]}
+{"id": "hi-filler-03", "language": "hi", "sentence": "मैं बाहर गया था तब से पेट में दर्द है", "expected": ["abdominal_pain"]}
+{"id": "hi-filler-04", "language": "hi", "sentence": "मैंने दवा ले ली है पर खांसी है", "expected": ["cough"], "highlight": "खांसी"}
+{"id": "hi-filler-05", "language": "hi", "sentence": "मेरी माँ अस्पताल गई थी, मुझे चक्कर आते हैं", "expected": ["dizziness"], "highlight": "चक्कर"}
+{"id": "hi-filler-06", "language": "hi", "sentence": "हाथ में दर्द है", "expected": ["limb_pain"]}
+{"id": "hi-filler-07", "language": "hi", "sentence": "हड्डी में दर्द है", "expected": ["bone_pain"]}
+{"id": "hi-filler-08", "language": "hi", "sentence": "मैं रात से बीमार हूँ, उल्टी हो रही है", "expected": ["vomiting"], "highlight": "उल्टी"}
+{"id": "hi-filler-09", "language": "hi", "sentence": "बुखार नहीं है लेकिन सिर में दर्द है", "expected": ["headache"], "denied": ["fever"]}
+{"id": "hi-filler-10", "language": "hi", "sentence": "मैंने अच्छी तरह खाया पर पेट में दर्द है", "expected": ["abdominal_pain"]}

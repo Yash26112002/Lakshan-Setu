@@ -7,13 +7,10 @@ services:
       # Persist the SQLite database between container restarts.
       - ./var:/app/var
     environment:
-      # All env vars are optional. The app works without any of them (Free mode).
+      # All env vars are optional. Without a Sarvam key the app is typing-only.
       - SARVAM_API_KEY=${SARVAM_API_KEY:-}
       - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saaras:v4}
       - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v3}
       - SARVAM_TTS_SPEAKER=${SARVAM_TTS_SPEAKER:-shubh}
-      - LLM_BASE_URL=${LLM_BASE_URL:-}
-      - LLM_API_KEY=${LLM_API_KEY:-}
-      - LLM_MODEL=${LLM_MODEL:-}
       - DEMO_DOCTOR=${DEMO_DOCTOR:-1}
     restart: unless-stopped

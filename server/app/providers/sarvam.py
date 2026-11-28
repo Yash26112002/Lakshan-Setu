@@ -1,7 +1,8 @@
-"""Sarvam AI — speech-to-text and text-to-speech API calls.
+"""Sarvam AI: speech-to-text and text-to-speech API calls.
 
-Both functions are async and use httpx.  They raise httpx.HTTPStatusError on
+All functions are async and use httpx. They raise httpx.HTTPStatusError on
 non-2xx responses so callers can wrap them in a single try/except.
+Request fields follow https://docs.sarvam.ai (both endpoints take `language_code`).
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ async def transcribe(
     model: str = "saaras:v4",
     language_code: str = "hi-IN",
 ) -> str:
-    """Transcribe audio and return the Hindi transcript string."""
+    """Transcribe audio in the given language and return the transcript string."""
     resp = await _client.post(
         _STT_URL,
         headers={"api-subscription-key": api_key},
@@ -41,13 +42,14 @@ async def translate_to_english(
     *,
     api_key: str,
     model: str = "saaras:v4",
+    language_code: str = "hi-IN",
 ) -> str:
     """Translate audio to English and return the translation string."""
     resp = await _client.post(
         _STT_URL,
         headers={"api-subscription-key": api_key},
         files={"file": (filename, audio_bytes, "audio/wav")},
-        data={"model": model, "mode": "translate"},
+        data={"model": model, "mode": "translate", "language_code": language_code},
     )
     resp.raise_for_status()
     return str(resp.json().get("transcript", ""))

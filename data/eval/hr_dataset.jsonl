@@ -1,0 +1,216 @@
+{"id": "hr-row-2", "language": "hr", "sentence": "जी उचटना", "expected": ["jee_uchatna"]}
+{"id": "hr-row-3", "language": "hr", "sentence": "जी उचटता", "expected": ["jee_uchatna"]}
+{"id": "hr-row-4", "language": "hr", "sentence": "जी उचट रया", "expected": ["jee_uchatna"]}
+{"id": "hr-row-5", "language": "hr", "sentence": "खान में जी ना करता", "expected": ["jee_uchatna"]}
+{"id": "hr-row-6", "language": "hr", "sentence": "ना खान में जी करता", "expected": ["jee_uchatna"]}
+{"id": "hr-row-7", "language": "hr", "sentence": "खाने का मन नहीं करता", "expected": ["jee_uchatna"]}
+{"id": "hr-row-8", "language": "hr", "sentence": "jee uchatna", "expected": ["jee_uchatna"]}
+{"id": "hr-row-9", "language": "hr", "sentence": "ji uchat", "expected": ["jee_uchatna"]}
+{"id": "hr-row-10", "language": "hr", "sentence": "माथा भन्नाना", "expected": ["matha_bhannana"]}
+{"id": "hr-row-11", "language": "hr", "sentence": "माथा भन्ना", "expected": ["matha_bhannana"]}
+{"id": "hr-row-12", "language": "hr", "sentence": "माथा भन्ना आवे", "expected": ["matha_bhannana"]}
+{"id": "hr-row-13", "language": "hr", "sentence": "माथा भन्नावे", "expected": ["matha_bhannana"]}
+{"id": "hr-row-14", "language": "hr", "sentence": "माथा भन्ना रहा", "expected": ["matha_bhannana"]}
+{"id": "hr-row-15", "language": "hr", "sentence": "सिर भन्नाना", "expected": ["matha_bhannana"]}
+{"id": "hr-row-16", "language": "hr", "sentence": "matha bhannana", "expected": ["matha_bhannana"]}
+{"id": "hr-row-17", "language": "hr", "sentence": "matha bhanna", "expected": ["matha_bhannana"]}
+{"id": "hr-row-18", "language": "hr", "sentence": "चक्कर आना", "expected": ["dizziness"]}
+{"id": "hr-row-19", "language": "hr", "sentence": "चक्कर आवे", "expected": ["dizziness"]}
+{"id": "hr-row-20", "language": "hr", "sentence": "चक्कर आते", "expected": ["dizziness"]}
+{"id": "hr-row-21", "language": "hr", "sentence": "सिर घूमना", "expected": ["dizziness"]}
+{"id": "hr-row-22", "language": "hr", "sentence": "सिर घूमे", "expected": ["dizziness"]}
+{"id": "hr-row-23", "language": "hr", "sentence": "सिर घूम रया", "expected": ["dizziness"]}
+{"id": "hr-row-24", "language": "hr", "sentence": "chakkar aana", "expected": ["dizziness"]}
+{"id": "hr-row-25", "language": "hr", "sentence": "sir ghoomna", "expected": ["dizziness"]}
+{"id": "hr-row-26", "language": "hr", "sentence": "आखा के आगे अंधेरा छा जावे", "expected": ["near_fainting"]}
+{"id": "hr-row-27", "language": "hr", "sentence": "आँखों के आगे अंधेरा छा जावे", "expected": ["near_fainting"]}
+{"id": "hr-row-28", "language": "hr", "sentence": "आँखों के आगे अंधेरा", "expected": ["near_fainting"]}
+{"id": "hr-row-29", "language": "hr", "sentence": "आखा आगे अंधेरा", "expected": ["near_fainting"]}
+{"id": "hr-row-30", "language": "hr", "sentence": "अंधेरा छा जाना", "expected": ["near_fainting"]}
+{"id": "hr-row-31", "language": "hr", "sentence": "अंधेरा आ जावे", "expected": ["near_fainting"]}
+{"id": "hr-row-32", "language": "hr", "sentence": "andhera chha jave", "expected": ["near_fainting"]}
+{"id": "hr-row-33", "language": "hr", "sentence": "जी घबराना", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-34", "language": "hr", "sentence": "जी घबरावे", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-35", "language": "hr", "sentence": "जी घबरा रया", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-36", "language": "hr", "sentence": "दिल घबराना", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-37", "language": "hr", "sentence": "घबराहट होना", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-38", "language": "hr", "sentence": "jee ghabrana", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-39", "language": "hr", "sentence": "ji ghabrana", "expected": ["jee_ghabrana"]}
+{"id": "hr-row-40", "language": "hr", "sentence": "सीने में गैस का दर्द", "expected": ["chest_pain"]}
+{"id": "hr-row-41", "language": "hr", "sentence": "सीने में दर्द", "expected": ["chest_pain"]}
+{"id": "hr-row-42", "language": "hr", "sentence": "छाती में दर्द", "expected": ["chest_pain"]}
+{"id": "hr-row-43", "language": "hr", "sentence": "छाती में गैस", "expected": ["chest_pain"]}
+{"id": "hr-row-44", "language": "hr", "sentence": "सीने में जकड़न", "expected": ["chest_pain"]}
+{"id": "hr-row-45", "language": "hr", "sentence": "छाती दुखती", "expected": ["chest_pain"]}
+{"id": "hr-row-46", "language": "hr", "sentence": "seene mein dard", "expected": ["chest_pain"]}
+{"id": "hr-row-47", "language": "hr", "sentence": "chhati mein dard", "expected": ["chest_pain"]}
+{"id": "hr-row-48", "language": "hr", "sentence": "पेट में जकड़न", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-49", "language": "hr", "sentence": "पेट में ऐंठन", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-50", "language": "hr", "sentence": "पेट में मरोड़", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-51", "language": "hr", "sentence": "पेट मरोड़", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-52", "language": "hr", "sentence": "पेट में दर्द", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-53", "language": "hr", "sentence": "पेट दुखे", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-54", "language": "hr", "sentence": "pet mein marod", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-55", "language": "hr", "sentence": "pet mein aithan", "expected": ["abdominal_cramps"]}
+{"id": "hr-row-56", "language": "hr", "sentence": "बदन टूटना", "expected": ["body_aches"]}
+{"id": "hr-row-57", "language": "hr", "sentence": "बदन टूट रया", "expected": ["body_aches"]}
+{"id": "hr-row-58", "language": "hr", "sentence": "बदन टूटे", "expected": ["body_aches"]}
+{"id": "hr-row-59", "language": "hr", "sentence": "हाथ पैर टूटना", "expected": ["body_aches"]}
+{"id": "hr-row-60", "language": "hr", "sentence": "हाथ-पैर टूटना", "expected": ["body_aches"]}
+{"id": "hr-row-61", "language": "hr", "sentence": "हाथ पैर टूटे", "expected": ["body_aches"]}
+{"id": "hr-row-62", "language": "hr", "sentence": "सारा शरीर दुखे", "expected": ["body_aches"]}
+{"id": "hr-row-63", "language": "hr", "sentence": "badan tootna", "expected": ["body_aches"]}
+{"id": "hr-row-64", "language": "hr", "sentence": "ताप", "expected": ["fever"]}
+{"id": "hr-row-65", "language": "hr", "sentence": "ताप आवे", "expected": ["fever"]}
+{"id": "hr-row-66", "language": "hr", "sentence": "ताप चढ़ रया", "expected": ["fever"]}
+{"id": "hr-row-67", "language": "hr", "sentence": "बुखार", "expected": ["fever"]}
+{"id": "hr-row-68", "language": "hr", "sentence": "बुखार आवे", "expected": ["fever"]}
+{"id": "hr-row-69", "language": "hr", "sentence": "बुखार चढ़ रया", "expected": ["fever"]}
+{"id": "hr-row-70", "language": "hr", "sentence": "बदन गरम", "expected": ["fever"]}
+{"id": "hr-row-71", "language": "hr", "sentence": "taap", "expected": ["fever"]}
+{"id": "hr-row-72", "language": "hr", "sentence": "bukhar", "expected": ["fever"]}
+{"id": "hr-row-73", "language": "hr", "sentence": "साँस फूलना", "expected": ["breathlessness"]}
+{"id": "hr-row-74", "language": "hr", "sentence": "साँस फूले", "expected": ["breathlessness"]}
+{"id": "hr-row-75", "language": "hr", "sentence": "साँस फूलती", "expected": ["breathlessness"]}
+{"id": "hr-row-76", "language": "hr", "sentence": "साँस चढ़ना", "expected": ["breathlessness"]}
+{"id": "hr-row-77", "language": "hr", "sentence": "साँस चढ़े", "expected": ["breathlessness"]}
+{"id": "hr-row-78", "language": "hr", "sentence": "दम फूलना", "expected": ["breathlessness"]}
+{"id": "hr-row-79", "language": "hr", "sentence": "सांस फूलना", "expected": ["breathlessness"]}
+{"id": "hr-row-80", "language": "hr", "sentence": "saans phoolna", "expected": ["breathlessness"]}
+{"id": "hr-row-81", "language": "hr", "sentence": "बेहोश हो गया", "expected": ["fainting"]}
+{"id": "hr-row-82", "language": "hr", "sentence": "बेहोश हो गई", "expected": ["fainting"]}
+{"id": "hr-row-83", "language": "hr", "sentence": "बेहोश हो जावे", "expected": ["fainting"]}
+{"id": "hr-row-84", "language": "hr", "sentence": "गश आना", "expected": ["fainting"]}
+{"id": "hr-row-85", "language": "hr", "sentence": "गश खा गया", "expected": ["fainting"]}
+{"id": "hr-row-86", "language": "hr", "sentence": "बेहोशी", "expected": ["fainting"]}
+{"id": "hr-row-87", "language": "hr", "sentence": "behosh ho gaya", "expected": ["fainting"]}
+{"id": "hr-row-88", "language": "hr", "sentence": "gash aana", "expected": ["fainting"]}
+{"id": "hr-row-89", "language": "hr", "sentence": "मुँह टेढ़ा", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-90", "language": "hr", "sentence": "मुंह टेढ़ा", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-91", "language": "hr", "sentence": "एक तरफ़ का हाथ सुन्न", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-92", "language": "hr", "sentence": "एक तरफ का हाथ सुन्न", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-93", "language": "hr", "sentence": "एक तरफ़ सुन्न", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-94", "language": "hr", "sentence": "हाथ पैर सुन्न", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-95", "language": "hr", "sentence": "एक साइड कमज़ोरी", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-96", "language": "hr", "sentence": "munh tedha", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-97", "language": "hr", "sentence": "ek taraf sunn", "expected": ["one_sided_weakness"]}
+{"id": "hr-row-98", "language": "hr", "sentence": "ताप चढ़ रया सै", "expected": ["fever"]}
+{"id": "hr-row-99", "language": "hr", "sentence": "मन्नै ताप सै", "expected": ["fever"]}
+{"id": "hr-row-100", "language": "hr", "sentence": "मन्नै बुखार सै", "expected": ["fever"]}
+{"id": "hr-row-101", "language": "hr", "sentence": "दो दिन तै ताप आवै सै", "expected": ["fever"]}
+{"id": "hr-row-102", "language": "hr", "sentence": "तीन दिन तै बुखार सै", "expected": ["fever"]}
+{"id": "hr-row-103", "language": "hr", "sentence": "ताप कोनी उतरै सै", "expected": ["fever"]}
+{"id": "hr-row-105", "language": "hr", "sentence": "रात नै ताप चढ़ ज्यावै सै", "expected": ["fever"]}
+{"id": "hr-row-106", "language": "hr", "sentence": "कदे-कदे ताप आ ज्यावै सै", "expected": ["fever"]}
+{"id": "hr-row-107", "language": "hr", "sentence": "सुबह तै ताप सै", "expected": ["fever"]}
+{"id": "hr-row-108", "language": "hr", "sentence": "थोड्डा-थोड्डा ताप रवै सै", "expected": ["fever"]}
+{"id": "hr-row-109", "language": "hr", "sentence": "बच्चे नै ताप सै", "expected": ["fever"]}
+{"id": "hr-row-110", "language": "hr", "sentence": "जाड़ा लाग रया सै", "expected": ["fever"]}
+{"id": "hr-row-111", "language": "hr", "sentence": "कंपकंपी छूट रही सै", "expected": ["fever"]}
+{"id": "hr-row-112", "language": "hr", "sentence": "ठंड लाग कै ताप आवै सै", "expected": ["fever"]}
+{"id": "hr-row-113", "language": "hr", "sentence": "घणा पसीना आवै सै", "expected": ["sweating"]}
+{"id": "hr-row-114", "language": "hr", "sentence": "रात नै पसीना आवै सै", "expected": ["sweating"]}
+{"id": "hr-row-115", "language": "hr", "sentence": "कमजोरी लागै सै", "expected": ["weakness"]}
+{"id": "hr-row-118", "language": "hr", "sentence": "थकान रवै सै", "expected": ["weakness"]}
+{"id": "hr-row-119", "language": "hr", "sentence": "काम करदे ए थक ज्यां सूं", "expected": ["weakness"]}
+{"id": "hr-row-120", "language": "hr", "sentence": "हर बखत थकान रहवै सै", "expected": ["weakness"]}
+{"id": "hr-row-121", "language": "hr", "sentence": "बदन टूट रया सै", "expected": ["body_aches"]}
+{"id": "hr-row-124", "language": "hr", "sentence": "भूख कोनी लागै", "denied": ["loss_of_appetite"]}
+{"id": "hr-row-125", "language": "hr", "sentence": "भूख घणी घट गी", "expected": ["loss_of_appetite"]}
+{"id": "hr-row-130", "language": "hr", "sentence": "माथा दुखै सै", "expected": ["headache"]}
+{"id": "hr-row-131", "language": "hr", "sentence": "सिर म दर्द सै", "expected": ["headache"]}
+{"id": "hr-row-133", "language": "hr", "sentence": "माथा घणा भारी सै", "expected": ["head_pressure"]}
+{"id": "hr-row-134", "language": "hr", "sentence": "सुबह तै माथा दुखै सै", "expected": ["headache"]}
+{"id": "hr-row-135", "language": "hr", "sentence": "एक हफ्ते तै माथा दुखै सै", "expected": ["headache"]}
+{"id": "hr-row-136", "language": "hr", "sentence": "आधे माथे म दर्द सै", "expected": ["headache"]}
+{"id": "hr-row-137", "language": "hr", "sentence": "चक्कर आवै सै", "expected": ["dizziness"]}
+{"id": "hr-row-139", "language": "hr", "sentence": "उठते ए चक्कर आ ज्यावै सै", "expected": ["dizziness"]}
+{"id": "hr-row-140", "language": "hr", "sentence": "दिन भर चक्कर आवै-जावै सैं", "expected": ["dizziness"]}
+{"id": "hr-row-144", "language": "hr", "sentence": "रोशनी म आंख चुंधिया ज्यावै सै", "expected": ["eye_pain"]}
+{"id": "hr-row-145", "language": "hr", "sentence": "आंख दुखै सै", "expected": ["eye_pain"]}
+{"id": "hr-row-146", "language": "hr", "sentence": "आंख म खुजली सै", "expected": ["eye_itching"]}
+{"id": "hr-row-149", "language": "hr", "sentence": "धुंधला दीखै सै", "expected": ["blurred_vision"]}
+{"id": "hr-row-150", "language": "hr", "sentence": "कान म दर्द सै", "expected": ["ear_pain"]}
+{"id": "hr-row-154", "language": "hr", "sentence": "नाक बंद सै", "expected": ["nasal_block"]}
+{"id": "hr-row-155", "language": "hr", "sentence": "नाक तै पाणी बहवै सै", "expected": ["cold"]}
+{"id": "hr-row-156", "language": "hr", "sentence": "नाक तै खून आया", "expected": ["nosebleed"]}
+{"id": "hr-row-157", "language": "hr", "sentence": "घणी छींकां आवै सैं", "expected": ["sneezing"]}
+{"id": "hr-row-158", "language": "hr", "sentence": "गला दुखै सै", "expected": ["sore_throat"]}
+{"id": "hr-row-160", "language": "hr", "sentence": "निगलण म दर्द सै", "expected": ["sore_throat"]}
+{"id": "hr-row-161", "language": "hr", "sentence": "खाणा निगलण म दिक्कत सै", "expected": ["throat_discomfort"]}
+{"id": "hr-row-164", "language": "hr", "sentence": "दांत दुखै सै", "expected": ["mouth_pain"]}
+{"id": "hr-row-165", "language": "hr", "sentence": "मसूड़ां तै खून आवै सै", "expected": ["mouth_bleeding"]}
+{"id": "hr-row-166", "language": "hr", "sentence": "खांसी आवै सै", "expected": ["cough"]}
+{"id": "hr-row-167", "language": "hr", "sentence": "सूखी खांसी सै", "expected": ["cough"]}
+{"id": "hr-row-168", "language": "hr", "sentence": "रात नै घणी खांसी आवै सै", "expected": ["cough"]}
+{"id": "hr-row-169", "language": "hr", "sentence": "दो हफ्ते तै खांसी सै", "expected": ["cough"]}
+{"id": "hr-row-170", "language": "hr", "sentence": "पांच दिन तै खांसी सै", "expected": ["cough"]}
+{"id": "hr-row-171", "language": "hr", "sentence": "बच्चे नै खांसी सै", "expected": ["cough"]}
+{"id": "hr-row-172", "language": "hr", "sentence": "खांसी म बलगम आवै सै", "expected": ["cough"]}
+{"id": "hr-row-173", "language": "hr", "sentence": "कफ घणा निकलै सै", "expected": ["cough"]}
+{"id": "hr-row-174", "language": "hr", "sentence": "खांसी म खून आया", "expected": ["cough"]}
+{"id": "hr-row-175", "language": "hr", "sentence": "सांस लेण म तकलीफ सै", "expected": ["breathlessness"]}
+{"id": "hr-row-176", "language": "hr", "sentence": "चालदे-चालदे दम फूल ज्यावै सै", "expected": ["breathlessness"]}
+{"id": "hr-row-177", "language": "hr", "sentence": "सांस म सीटी बाजै सै", "expected": ["breathlessness"]}
+{"id": "hr-row-178", "language": "hr", "sentence": "छाती म दर्द सै", "expected": ["chest_pain"]}
+{"id": "hr-row-179", "language": "hr", "sentence": "छाती दुखै सै", "expected": ["chest_pain"]}
+{"id": "hr-row-180", "language": "hr", "sentence": "छाती म घणा दर्द सै", "expected": ["chest_pain"]}
+{"id": "hr-row-181", "language": "hr", "sentence": "छाती भारी सै", "expected": ["chest_pressure"]}
+{"id": "hr-row-182", "language": "hr", "sentence": "छाती म जकड़न सै", "expected": ["chest_pressure"]}
+{"id": "hr-row-183", "language": "hr", "sentence": "छाती कै बीच म दबाव सै", "expected": ["chest_pressure"]}
+{"id": "hr-row-184", "language": "hr", "sentence": "कदे-कदे छाती म दर्द उठै सै", "expected": ["chest_pain"]}
+{"id": "hr-row-185", "language": "hr", "sentence": "छाती म दर्द कोनी सै", "denied": ["chest_pain"]}
+{"id": "hr-row-186", "language": "hr", "sentence": "छाती म जलन सै", "expected": ["chest_burning"]}
+{"id": "hr-row-187", "language": "hr", "sentence": "खाणा खाण कै बाद छाती म जलन होवै सै", "expected": ["chest_burning"]}
+{"id": "hr-row-192", "language": "hr", "sentence": "पेट म दर्द सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-193", "language": "hr", "sentence": "पेट दुखै सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-194", "language": "hr", "sentence": "ऊपर कै पेट म दर्द सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-195", "language": "hr", "sentence": "नीचै कै पेट म दर्द सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-197", "language": "hr", "sentence": "खाणा खाण कै बाद पेट दुखै सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-198", "language": "hr", "sentence": "कल तै पेट दुखै सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-199", "language": "hr", "sentence": "पेट म मरोड़ उठै सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-200", "language": "hr", "sentence": "पेट म ऐंठन सै", "expected": ["abdominal_pain"]}
+{"id": "hr-row-201", "language": "hr", "sentence": "जी मिचलावै सै", "expected": ["nausea"]}
+{"id": "hr-row-202", "language": "hr", "sentence": "उबकाई आवै सै", "expected": ["vomiting"]}
+{"id": "hr-row-204", "language": "hr", "sentence": "उल्टी आ रही सै", "expected": ["vomiting"]}
+{"id": "hr-row-205", "language": "hr", "sentence": "तीन बार उल्टी हो गी", "expected": ["vomiting"]}
+{"id": "hr-row-206", "language": "hr", "sentence": "खाया-पिया सब उल्टी म निकल ज्यावै सै", "expected": ["vomiting"]}
+{"id": "hr-row-207", "language": "hr", "sentence": "परसों तै उल्टी आ रही सैं", "expected": ["vomiting"]}
+{"id": "hr-row-208", "language": "hr", "sentence": "रोटी खाण कै बाद उल्टी हो ज्यावै सै", "expected": ["vomiting"]}
+{"id": "hr-row-209", "language": "hr", "sentence": "उल्टी कोनी आई", "denied": ["vomiting"]}
+{"id": "hr-row-210", "language": "hr", "sentence": "उल्टी म खून आया", "expected": ["vomiting"]}
+{"id": "hr-row-211", "language": "hr", "sentence": "पतले दस्त लाग रे सैं", "expected": ["diarrhoea"]}
+{"id": "hr-row-212", "language": "hr", "sentence": "दो दिन तै दस्त लाग रे सैं", "expected": ["diarrhoea"]}
+{"id": "hr-row-214", "language": "hr", "sentence": "बच्चे नै दस्त लाग रे सैं", "expected": ["diarrhoea"]}
+{"id": "hr-row-215", "language": "hr", "sentence": "कब्ज सै", "expected": ["constipation"]}
+{"id": "hr-row-218", "language": "hr", "sentence": "पाखाने म खून आवै सै", "expected": ["blood_in_stool"]}
+{"id": "hr-row-219", "language": "hr", "sentence": "काला पाखाना आवै सै", "expected": ["blood_in_stool"]}
+{"id": "hr-row-220", "language": "hr", "sentence": "पेट म गैस बणै सै", "expected": ["gas"]}
+{"id": "hr-row-221", "language": "hr", "sentence": "खट्टे डकार आवै सैं", "expected": ["gas"]}
+{"id": "hr-row-222", "language": "hr", "sentence": "पेट फूल रया सै", "expected": ["bloating"]}
+{"id": "hr-row-223", "language": "hr", "sentence": "पेट भारी सै", "expected": ["stomach_pressure"]}
+{"id": "hr-row-226", "language": "hr", "sentence": "पेशाब म जलन सै", "expected": ["burning_urination"]}
+{"id": "hr-row-227", "language": "hr", "sentence": "बार-बार पेशाब आवै सै", "expected": ["altered_urine"]}
+{"id": "hr-row-228", "language": "hr", "sentence": "रात नै बार-बार पेशाब जाणा पड़ै सै", "expected": ["altered_urine"]}
+{"id": "hr-row-229", "language": "hr", "sentence": "पेशाब कम आवै सै", "expected": ["altered_urine"]}
+{"id": "hr-row-230", "language": "hr", "sentence": "पेशाब म खून आया", "expected": ["blood_in_urine"]}
+{"id": "hr-row-233", "language": "hr", "sentence": "महीने म घणा खून जावै सै", "expected": ["urine_pressure"]}
+{"id": "hr-row-236", "language": "hr", "sentence": "कमर म दर्द सै", "expected": ["back_pain"]}
+{"id": "hr-row-238", "language": "hr", "sentence": "पीठ म दर्द सै", "expected": ["back_pain"]}
+{"id": "hr-row-240", "language": "hr", "sentence": "कंधे म दर्द सै", "expected": ["joint_pain"]}
+{"id": "hr-row-241", "language": "hr", "sentence": "गोड्डे दुखै सैं", "expected": ["joint_pain"]}
+{"id": "hr-row-242", "language": "hr", "sentence": "जोड़ां म दर्द सै", "expected": ["joint_pain"]}
+{"id": "hr-row-243", "language": "hr", "sentence": "दो महीने तै जोड़ां म दर्द सै", "expected": ["joint_pain"]}
+{"id": "hr-row-245", "language": "hr", "sentence": "पैर म दर्द सै", "expected": ["joint_pain"]}
+{"id": "hr-row-247", "language": "hr", "sentence": "पैरां म सूजन सै", "expected": ["limb_swelling"]}
+{"id": "hr-row-249", "language": "hr", "sentence": "हाथ सुन्न हो ज्यावै सै", "expected": ["limb_numb"]}
+{"id": "hr-row-250", "language": "hr", "sentence": "पैरां म झुनझुनी आवै सै", "expected": ["limb_numb"]}
+{"id": "hr-row-253", "language": "hr", "sentence": "सारे बदन म खुजली सै", "expected": ["itching"]}
+{"id": "hr-row-256", "language": "hr", "sentence": "चमड़ी म जलन सै", "expected": ["skin_burning"]}
+{"id": "hr-row-261", "language": "hr", "sentence": "नींद कोनी आवै", "expected": ["insomnia"]}
+{"id": "hr-row-262", "language": "hr", "sentence": "रात भर नींद कोनी आई", "expected": ["insomnia"]}
+{"id": "hr-row-266", "language": "hr", "sentence": "पैड़ी तै गिर गया, पैर म सूजन सै", "expected": ["limb_swelling"]}
+{"id": "hr-row-268", "language": "hr", "sentence": "हाथ तै खून बह रया सै", "expected": ["limb_bleeding"]}
+{"id": "hr-row-272", "language": "hr", "sentence": "हाथ जल गया सै", "expected": ["limb_burning"]}
+{"id": "hr-row-275", "language": "hr", "sentence": "ताप कोनी सै", "denied": ["fever"]}
+{"id": "hr-row-276", "language": "hr", "sentence": "खांसी कोनी सै", "denied": ["cough"]}

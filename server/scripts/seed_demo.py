@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed three patients waiting for the doctor, for recording the demo.
+"""Seed three patients waiting for the doctor (Hindi, Haryanvi, Punjabi), for recording the demo.
 
 Usage (from repo root):
     python server/scripts/seed_demo.py
@@ -16,36 +16,61 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sqlmodel import Session, func, select  # noqa: E402
 
 from app.db import create_db_and_tables, get_engine  # noqa: E402
-from app.models import FollowUp  # noqa: E402
 from app.models import Session as Visit  # noqa: E402
-from app.pipeline.run import mark_submitted, process_follow_up_answer, process_utterance  # noqa: E402
+from app.pipeline.run import mark_submitted, process_utterance  # noqa: E402
 
-# name, age, sex, what they said, how they answer the app's own follow-up (option code)
+# name, age, sex, language, [(what they said, English gist)]. First-person, as patients speak.
+# The Haryanvi and Punjabi lines were written by an AI, not by native speakers (TODO verify).
 PATIENTS = [
-    ("सुनीता", 38, "F", ["दो दिन से बदन टूट रया से", "ताप भी आवे से"], None),
-    ("ओमप्रकाश", 61, "M", ["तीन दिन से माथा भन्नावे से"], "headache"),
-    ("रमेश", 54, "M", ["आज सुबह से सीने में गैस का दर्द से"], "sweating"),
+    (
+        "सुनीता",
+        38,
+        "F",
+        "hi",
+        [
+            ("दो दिन से मेरा सिर दर्द कर रहा है और बहुत कमज़ोरी लगती है", "My head has been hurting for two days and I feel very weak"),
+            ("भूख नहीं लगती और कल रात से उल्टी भी हो रही है", "I have no appetite and I have also been vomiting since last night"),
+            ("बुखार नहीं है", "I do not have fever"),
+        ],
+    ),
+    (
+        "ओमप्रकाश",
+        61,
+        "M",
+        "hr",
+        [
+            ("तीन दिन तै माथा भन्नावे सै और कदे कदे चक्कर आवे सै", "My head has been buzzing for three days and sometimes I feel dizzy"),
+            ("जी उचटता पड़ा है, खाणे का मन कोनी करता", "I feel uneasy and have no wish to eat"),
+            ("म्हारी छाती में घणा दर्द कोनी सै", "I do not have much pain in my chest"),
+        ],
+    ),
+    (
+        "ਗੁਰਪ੍ਰੀਤ",
+        45,
+        "M",
+        "pa",
+        [
+            ("ਮੇਰੇ ਸਿਰ ਵਿੱਚ ਬਹੁਤ ਦਰਦ ਹੈ, ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ", "I have had a bad pain in my head for three days"),
+            ("ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ ਅਤੇ ਭੁੱਖ ਨਹੀਂ ਲੱਗਦੀ", "I feel dizzy and I have no appetite"),
+            ("ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ", "I do not have fever"),
+        ],
+    ),
 ]
 
 
 def main() -> None:
     create_db_and_tables()
     with Session(get_engine()) as db:
-        for name, age, sex, lines, answer in PATIENTS:
+        for name, age, sex, language, lines in PATIENTS:
             token = (db.exec(select(func.max(Visit.token_no))).one() or 0) + 1
-            visit = Visit(token_no=token, name=name, age=age, sex=sex)
+            visit = Visit(token_no=token, name=name, age=age, sex=sex, language=language)
             db.add(visit)
             db.commit()
             db.refresh(visit)
-            for line in lines:
-                process_utterance(db, visit, line, source="typed")
-            open_fu = db.exec(
-                select(FollowUp).where(FollowUp.session_id == visit.id, FollowUp.answered_at.is_(None))  # type: ignore[union-attr]
-            ).first()
-            if open_fu and answer:
-                process_follow_up_answer(db, visit, open_fu, code=answer)
+            for text, gist in lines:
+                process_utterance(db, visit, text, source="typed", english_gist=gist)
             mark_submitted(db, visit)
-            print(f"#{token} {name}: triage={visit.triage}")
+            print(f"#{token} {name} ({language})")
 
 
 if __name__ == "__main__":

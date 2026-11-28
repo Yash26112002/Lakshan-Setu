@@ -1,97 +1,49 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import type { ConfigResponse } from "@/lib/types";
-import {
-  isBrowserSttSupported,
-  startBrowserStt,
-  type BrowserSttHandle,
-} from "./browserStt";
-import { speak, stopSpeaking } from "./speak";
+import { useConfig } from "@/lib/useConfig";
+import { micAvailable, transcribe, type SttLanguage } from "./stt";
+import { stopSpeaking } from "./speak";
 import { startWavRecorder, type WavRecorderHandle } from "./wavRecorder";
 
 export interface UseVoiceOptions {
-  onFinalTranscript?: (
-    text: string,
-    source: "browser" | "sarvam",
-    englishGist?: string
-  ) => void;
+  /** The patient's language: sent to /api/stt with every clip. */
+  language: SttLanguage;
+  onFinalTranscript?: (text: string, source: "sarvam", englishGist?: string) => void;
 }
 
-interface STTApiResponse {
-  text: string;
-  english_gist: string;
-}
-
-export function useVoice(options: UseVoiceOptions = {}) {
-  const { data: config } = useQuery<ConfigResponse>({
-    queryKey: ["config"],
-    queryFn: () => api.get<ConfigResponse>("/config"),
-    staleTime: 60_000,
-  });
-
-  const mode = config?.mode ?? "free";
-  const supported = mode === "sarvam" ? true : isBrowserSttSupported();
+/** Press-to-talk: record a clip, send it to /api/stt, hand back the transcript and its English gist. */
+export function useVoice({ language, onFinalTranscript }: UseVoiceOptions) {
+  const { data: config } = useConfig();
+  const voiceOn = config?.voice === true;
+  const supported = voiceOn && micAvailable();
 
   const [listening, setListening] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
-  const [interimText, setInterimText] = useState("");
-  const [finalLines, setFinalLines] = useState<string[]>([]);
+  const [transcribing, setTranscribing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [hasHindiVoice, setHasHindiVoice] = useState(true);
 
-  // Stable refs so callbacks never go stale
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
-  const sttHandleRef = useRef<BrowserSttHandle | null>(null);
+  const languageRef = useRef(language);
+  languageRef.current = language;
   const wavHandleRef = useRef<WavRecorderHandle | null>(null);
-  const onFinalRef = useRef(options.onFinalTranscript);
-  onFinalRef.current = options.onFinalTranscript;
-
-  // ── Stop ────────────────────────────────────────────────────────────────────
+  const onFinalRef = useRef(onFinalTranscript);
+  onFinalRef.current = onFinalTranscript;
 
   const stopListening = useCallback(() => {
-    if (modeRef.current === "sarvam") {
-      const handle = wavHandleRef.current;
-      wavHandleRef.current = null;
-      setListening(false);
-
-      if (handle) {
-        setInterimText("समझ रहे हैं...");
-        void (async () => {
-          try {
-            const blob = await handle.stop();
-            const form = new FormData();
-            form.append("file", blob, "audio.wav");
-            const res = await fetch("/api/stt", { method: "POST", body: form });
-            if (res.ok) {
-              const data = (await res.json()) as STTApiResponse;
-              const text = data.text?.trim();
-              if (text) {
-                setFinalLines((prev) => [...prev, text]);
-                onFinalRef.current?.(text, "sarvam", data.english_gist || undefined);
-              }
-            } else {
-              setError(`stt-${res.status}`);
-            }
-          } catch {
-            setError("stt-failed");
-          } finally {
-            setInterimText("");
-          }
-        })();
-      }
-      return;
-    }
-
-    // Browser mode
-    sttHandleRef.current?.stop();
-    sttHandleRef.current = null;
+    const handle = wavHandleRef.current;
+    wavHandleRef.current = null;
     setListening(false);
-    setInterimText("");
+    if (!handle) return;
+    setTranscribing(true);
+    void (async () => {
+      try {
+        const result = await transcribe(await handle.stop(), languageRef.current);
+        const text = result.text?.trim();
+        if (text) onFinalRef.current?.(text, "sarvam", result.english_gist || undefined);
+      } catch (err) {
+        setError(err instanceof Error && err.message.startsWith("stt-") ? err.message : "stt-failed");
+      } finally {
+        setTranscribing(false);
+      }
+    })();
   }, []);
-
-  // ── Start ────────────────────────────────────────────────────────────────────
 
   const startListening = useCallback(async () => {
     setError(null);
@@ -99,95 +51,29 @@ export function useVoice(options: UseVoiceOptions = {}) {
       setError("unsupported");
       return;
     }
-
     stopListening();
-
-    if (modeRef.current === "sarvam") {
-      try {
-        const handle = await startWavRecorder();
-        wavHandleRef.current = handle;
-        setListening(true);
-      } catch (err) {
-        const name = err instanceof Error ? err.name : "";
-        setError(name === "NotAllowedError" ? "not-allowed" : "start-failed");
-      }
-      return;
-    }
-
-    // Browser STT
-    const handle = startBrowserStt({
-      onInterim: (txt) => setInterimText(txt),
-      onFinal: (txt) => {
-        setInterimText("");
-        setFinalLines((prev) => [...prev, txt]);
-        onFinalRef.current?.(txt, "browser");
-      },
-      onError: (err) => {
-        setError(err);
-        setListening(false);
-      },
-      onEnd: () => {
-        setListening(false);
-        setInterimText("");
-      },
-    });
-
-    if (handle) {
-      sttHandleRef.current = handle;
+    // The app's own voice must not be picked up as the patient's.
+    stopSpeaking();
+    try {
+      wavHandleRef.current = await startWavRecorder();
       setListening(true);
+    } catch (err) {
+      const name = err instanceof Error ? err.name : "";
+      setError(name === "NotAllowedError" ? "not-allowed" : "start-failed");
     }
   }, [supported, stopListening]);
 
   const toggleListening = useCallback(() => {
-    if (listening) {
-      stopListening();
-    } else {
-      void startListening();
-    }
+    if (listening) stopListening();
+    else void startListening();
   }, [listening, startListening, stopListening]);
 
-  const speakText = useCallback(
-    async (text: string) => {
-      setSpeaking(true);
-      try {
-        const res = await speak(text, modeRef.current);
-        setHasHindiVoice(res.hasHindiVoice);
-      } finally {
-        setSpeaking(false);
-      }
-    },
-    [] // uses modeRef so safe with empty deps
-  );
-
-  const resetTranscript = useCallback(() => {
-    setInterimText("");
-    setFinalLines([]);
-  }, []);
-
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
-      sttHandleRef.current?.stop();
       wavHandleRef.current?.cancel();
       stopSpeaking();
     };
   }, []);
 
-  return {
-    config,
-    mode,
-    supported,
-    listening,
-    speaking,
-    hasHindiVoice,
-    interimText,
-    finalLines,
-    error,
-    startListening,
-    stopListening,
-    toggleListening,
-    speakText,
-    stopSpeaking,
-    resetTranscript,
-  };
+  return { voiceOn, supported, listening, transcribing, error, startListening, stopListening, toggleListening };
 }

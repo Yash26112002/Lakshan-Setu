@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""
-Evaluation script: score data/eval/test_sentences.jsonl against the lexicon pipeline
-and write results to var/eval.json.
+"""Score the real lexicon pipeline on data/eval/*.jsonl and write var/eval.json.
 
-Usage (from repo root):
     python server/scripts/run_eval.py
 
-The script adds server/ to sys.path so it can import app.pipeline.lexicon without
-needing an installed package.
+Files (one JSON object per line):
+    everyday_{hi,hr,pa}.jsonl ordinary sentences with no symptom: any match is a false symptom
+    filler_{hi,hr,pa}.jsonl   complaints wrapped in time and filler words: only the listed symptom,
+                              and "highlight" (if given) must be exactly the words marked
+    {hi,hr,pa}_speech.jsonl   hand-written first-person sentences
+    pa_dataset.jsonl          generated from the Punjabi spreadsheet by import_dataset.py
+    hr_dataset.jsonl          generated from the Haryanvi spreadsheet by import_dataset.py
+    negatives.jsonl           sentences with no symptom: they must match nothing
+    test_sentences.jsonl      the first 30 Haryanvi sentences (any listed code, or one it may mean)
+
+Row fields: sentence, language, expected (concepts that must be found), denied (concepts that
+must be found as "denied": the patient said they do not have it).
+A false positive is a symptom (not denied) the sentence does not contain.
 """
 from __future__ import annotations
 
@@ -16,95 +24,157 @@ import sys
 import time
 from pathlib import Path
 
-# ── Path setup ────────────────────────────────────────────────────────────────
-_REPO_ROOT = Path(__file__).parents[2]
-_SERVER_DIR = _REPO_ROOT / "server"
+# In the repo this file is server/scripts/; in the Docker image it is /app/scripts/.
+_HERE = Path(__file__).resolve()
+_REPO_ROOT = next(r for r in (_HERE.parents[2], _HERE.parents[1]) if (r / "data" / "eval").exists())
+_SERVER_DIR = _REPO_ROOT / "server" if (_REPO_ROOT / "server" / "app").exists() else _REPO_ROOT
 if str(_SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(_SERVER_DIR))
 
-from app.pipeline.lexicon import match_phrases  # noqa: E402
+from app.pipeline.lexicon import load_concepts, match_phrases  # noqa: E402
 
-# ── Paths ─────────────────────────────────────────────────────────────────────
-_SENTENCES_FILE = _REPO_ROOT / "data" / "eval" / "test_sentences.jsonl"
-_VAR_DIR = _REPO_ROOT / "var"
-_OUTPUT_FILE = _VAR_DIR / "eval.json"
+EVAL_DIR = _REPO_ROOT / "data" / "eval"
+OUTPUT_FILE = _REPO_ROOT / "var" / "eval.json"
+LANGUAGES = ("hi", "hr", "pa")
 
 
-def run_eval() -> dict:
-    _VAR_DIR.mkdir(parents=True, exist_ok=True)
-
-    if not _SENTENCES_FILE.exists():
-        print(f"[eval] Sentences file not found: {_SENTENCES_FILE}", file=sys.stderr)
-        sys.exit(1)
-
-    rows: list[dict] = []
-    total = 0
-    ls_correct = 0
-    plain_correct_total = 0
-
-    for line_no, line in enumerate(_SENTENCES_FILE.read_text(encoding="utf-8").splitlines(), 1):
+def _read(name: str) -> list[dict]:
+    path = EVAL_DIR / name
+    if not path.exists():
+        return []
+    rows = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        try:
-            rec = json.loads(line)
-        except json.JSONDecodeError as exc:
-            print(f"[eval] Line {line_no}: bad JSON — {exc}", file=sys.stderr)
-            continue
+        if line and not line.startswith("#"):
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                print(f"[eval] {name}:{n}: bad JSON ({exc})", file=sys.stderr)
+    return rows
 
-        sentence: str = rec.get("sentence", "")
-        expected: list[str] = rec.get("expected_codes", [])
-        plain_translation: str = rec.get("plain_translation", "")
-        plain_correct: bool = bool(rec.get("plain_correct", False))
 
-        # Run the lexicon
-        matches = match_phrases(sentence)
-        found_codes = [m.symptom_code for m in matches]
+def _score(rows: list[dict], language: str) -> dict:
+    """Recall over expected items, false positives, and the failing rows."""
+    items = found_items = fps = 0
+    failing: list[dict] = []
+    for r in rows:
+        matches = match_phrases(r["sentence"], language)
+        present = {m.concept_id for m in matches if not m.negated}
+        denied = {m.concept_id for m in matches if m.negated}
+        expected, must_deny = set(r.get("expected", [])), set(r.get("denied", []))
+        missed = (expected - present) | (must_deny - denied)
+        extra = present - expected
+        if r.get("highlight") and r["highlight"] not in {m.patient_words for m in matches}:
+            missed |= {f"highlight:{r['highlight']}"}
+        items += len(expected) + len(must_deny)
+        found_items += len(expected) + len(must_deny) - len(missed)
+        fps += len(extra)
+        if missed or extra:
+            failing.append({
+                "id": r.get("id"), "sentence": r["sentence"],
+                "expected": sorted(expected), "denied": sorted(must_deny),
+                "found": sorted(present), "found_denied": sorted(denied),
+                "missed": sorted(missed), "extra": sorted(extra),
+            })
+    return {
+        "rows": len(rows),
+        "items": items,
+        "found": found_items,
+        "recall": round(found_items / items, 3) if items else None,
+        "false_positives": fps,
+        "failing": failing,
+    }
 
-        # Mark correct if any found code intersects expected
-        correct = bool(set(found_codes) & set(expected))
 
-        total += 1
-        if correct:
-            ls_correct += 1
-        if plain_correct:
-            plain_correct_total += 1
+def _everyday(rows: list[dict], language: str) -> dict:
+    """Sentences with no symptom. Any match at all (even a denied one) is a false symptom."""
+    failing = []
+    false_symptoms = 0
+    for r in rows:
+        matches = match_phrases(r["sentence"], language)
+        if matches:
+            false_symptoms += len(matches)
+            failing.append({
+                "id": r.get("id"), "sentence": r["sentence"], "expected": [], "denied": [], "found": sorted(m.concept_id for m in matches),
+                "found_denied": [], "missed": [], "extra": sorted(m.concept_id for m in matches),
+            })
+    n = len(rows)
+    return {
+        "rows": n, "false_symptoms": false_symptoms,
+        "false_per_100": round(false_symptoms / n * 100, 1) if n else None,
+        "failing": failing,
+    }
 
-        rows.append(
-            {
-                "id": rec.get("id", f"s{line_no:02d}"),
-                "sentence": sentence,
-                "expected_codes": expected,
-                "lakshan_setu_found": found_codes,
-                "plain_translation": plain_translation,
-                "plain_correct": plain_correct,
-                "correct": correct,
-            }
-        )
 
-    ls_accuracy = round(ls_correct / total, 3) if total else 0.0
-    plain_accuracy = round(plain_correct_total / total, 3) if total else 0.0
-
-    result = {
-        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+def _legacy(rows: list[dict]) -> dict:
+    """The original 30 Haryanvi sentences, scored against plain machine translation."""
+    concepts = load_concepts()
+    out_rows = []
+    ls_correct = plain_total = 0
+    for rec in rows:
+        expected = set(rec.get("expected_codes", []))
+        matches = [m for m in match_phrases(rec["sentence"], "hr") if not m.negated]
+        found = [m.concept_id for m in matches]
+        # A concept counts when it, or one of the things it may mean, is expected.
+        reach = set(found)
+        for m in matches:
+            reach |= set(concepts[m.concept_id].may_mean)
+        correct = bool(reach & expected)
+        ls_correct += correct
+        plain_total += bool(rec.get("plain_correct"))
+        out_rows.append({
+            "id": rec.get("id"), "sentence": rec["sentence"], "expected_codes": sorted(expected),
+            "lakshan_setu_found": found, "plain_translation": rec.get("plain_translation", ""),
+            "plain_correct": bool(rec.get("plain_correct")), "correct": correct,
+        })
+    total = len(out_rows)
+    return {
         "summary": {
             "total": total,
             "lakshan_setu_correct": ls_correct,
-            "lakshan_setu_accuracy": ls_accuracy,
-            "plain_translation_correct": plain_correct_total,
-            "plain_translation_accuracy": plain_accuracy,
+            "lakshan_setu_accuracy": round(ls_correct / total, 3) if total else 0.0,
+            "plain_translation_correct": plain_total,
+            "plain_translation_accuracy": round(plain_total / total, 3) if total else 0.0,
         },
-        "rows": rows,
+        "rows": out_rows,
     }
 
-    _OUTPUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(
-        f"[eval] Done — {ls_correct}/{total} correct ({ls_accuracy * 100:.0f}%) "
-        f"vs plain translation {plain_correct_total}/{total} ({plain_accuracy * 100:.0f}%)"
-    )
-    print(f"[eval] Results → {_OUTPUT_FILE}")
+
+def run_eval(write: bool = True) -> dict:
+    negatives = _read("negatives.jsonl")
+    languages: dict[str, dict] = {}
+    for lang in LANGUAGES:
+        neg = _score([r for r in negatives if r.get("language") == lang], lang)
+        languages[lang] = {
+            "everyday": _everyday(_read(f"everyday_{lang}.jsonl"), lang),
+            "filler": _score(_read(f"filler_{lang}.jsonl"), lang),
+            "speech": _score(_read(f"{lang}_speech.jsonl"), lang),
+            "dataset": _score(_read(f"{lang}_dataset.jsonl"), lang) if (EVAL_DIR / f"{lang}_dataset.jsonl").exists() else None,
+            "negatives": neg,
+        }
+    legacy = _legacy(_read("test_sentences.jsonl"))
+
+    result = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "languages": languages, **legacy}
+    if write:
+        OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
 
+def main() -> None:
+    result = run_eval()
+    for lang, d in result["languages"].items():
+        ev, sp, ds, ng = d["everyday"], d["speech"], d["dataset"], d["negatives"]
+        ds_txt = f"  dataset recall {ds['recall']:.0%} ({ds['rows']} rows)" if ds and ds["recall"] is not None else ""
+        print(
+            f"[eval] {lang}: FALSE SYMPTOMS per 100 everyday sentences {ev['false_per_100']} ({ev['rows']} sentences)"
+            f"  |  speech recall {sp['recall']:.0%} ({sp['rows']} rows, {sp['false_positives']} false positives)"
+            f"{ds_txt}  negatives matched: {ng['false_positives']}/{ng['rows']}  filler ok: {d['filler']['rows'] - len(d['filler']['failing'])}/{d['filler']['rows']}"
+        )
+    s = result["summary"]
+    print(f"[eval] legacy Haryanvi sentences: {s['lakshan_setu_correct']}/{s['total']} (plain translation {s['plain_translation_correct']}/{s['total']})")
+    print(f"[eval] Results -> {OUTPUT_FILE}")
+
+
 if __name__ == "__main__":
-    run_eval()
+    main()

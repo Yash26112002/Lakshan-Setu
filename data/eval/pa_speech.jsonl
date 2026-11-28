@@ -1,0 +1,28 @@
+{"id": "pa-01", "language": "pa", "sentence": "ਮੇਰੀ ਛਾਤੀ ਵਿੱਚ ਬਹੁਤ ਦਰਦ ਹੈ", "expected": ["chest_pain"]}
+{"id": "pa-02", "language": "pa", "sentence": "ਛਾਤੀ ਵਿੱਚ ਜਲਨ ਹੋ ਰਹੀ ਹੈ", "expected": ["chest_burning"]}
+{"id": "pa-03", "language": "pa", "sentence": "ਮੈਨੂੰ ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਬੁਖ਼ਾਰ ਹੈ", "expected": ["fever"]}
+{"id": "pa-04", "language": "pa", "sentence": "ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ", "denied": ["fever"]}
+{"id": "pa-05", "language": "pa", "sentence": "ਭੁੱਖ ਨਹੀਂ ਲੱਗਦੀ", "expected": ["loss_of_appetite"]}
+{"id": "pa-06", "language": "pa", "sentence": "ਕੱਲ੍ਹ ਤੋਂ ਸਿਰ ਦਰਦ ਹੋ ਰਿਹਾ ਹੈ", "expected": ["headache"]}
+{"id": "pa-07", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਬਹੁਤ ਦਰਦ ਹੈ", "expected": ["abdominal_pain"]}
+{"id": "pa-08", "language": "pa", "sentence": "ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ", "expected": ["dizziness"]}
+{"id": "pa-09", "language": "pa", "sentence": "ਮੈਨੂੰ ਉਲਟੀਆਂ ਆ ਰਹੀਆਂ ਹਨ", "expected": ["vomiting"]}
+{"id": "pa-10", "language": "pa", "sentence": "ਦੋ ਦਿਨ ਤੋਂ ਦਸਤ ਲੱਗੇ ਹਨ", "expected": ["diarrhoea"]}
+{"id": "pa-11", "language": "pa", "sentence": "ਬਹੁਤ ਕਮਜ਼ੋਰੀ ਮਹਿਸੂਸ ਹੁੰਦੀ ਹੈ", "expected": ["weakness"]}
+{"id": "pa-12", "language": "pa", "sentence": "ਅੱਖ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["eye_pain"]}
+{"id": "pa-13", "language": "pa", "sentence": "ਕੰਨ ਵਿੱਚ ਦਰਦ ਰਹਿੰਦਾ ਹੈ", "expected": ["ear_pain"]}
+{"id": "pa-14", "language": "pa", "sentence": "ਗਲੇ ਵਿੱਚ ਖਰਾਸ਼ ਹੈ", "expected": ["sore_throat"]}
+{"id": "pa-15", "language": "pa", "sentence": "ਪਿਸ਼ਾਬ ਵਿੱਚ ਜਲਨ ਹੁੰਦੀ ਹੈ", "expected": ["burning_urination"]}
+{"id": "pa-16", "language": "pa", "sentence": "ਰਾਤ ਨੂੰ ਨੀਂਦ ਨਹੀਂ ਆਉਂਦੀ", "expected": ["insomnia"]}
+{"id": "pa-17", "language": "pa", "sentence": "ਸਾਹ ਫੁੱਲਦਾ ਹੈ", "expected": ["breathlessness"]}
+{"id": "pa-18", "language": "pa", "sentence": "ਧੜਕਣ ਬਹੁਤ ਤੇਜ਼ ਹੈ", "expected": ["palpitations"]}
+{"id": "pa-19", "language": "pa", "sentence": "ਸਾਰੇ ਸਰੀਰ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["body_aches"]}
+{"id": "pa-20", "language": "pa", "sentence": "ਕਮਰ ਵਿੱਚ ਦਰਦ ਰਹਿੰਦਾ ਹੈ", "expected": ["back_pain"]}
+{"id": "pa-21", "language": "pa", "sentence": "ਗੋਡਿਆਂ ਵਿੱਚ ਦਰਦ ਹੈ", "expected": ["joint_pain"]}
+{"id": "pa-22", "language": "pa", "sentence": "ਬਹੁਤ ਪਸੀਨਾ ਆ ਰਿਹਾ ਹੈ", "expected": ["sweating"]}
+{"id": "pa-23", "language": "pa", "sentence": "ਖੰਘ ਨਹੀਂ ਹੈ ਪਰ ਜ਼ੁਕਾਮ ਹੈ", "expected": ["cold"], "denied": ["cough"]}
+{"id": "pa-24", "language": "pa", "sentence": "ਮੈਨੂੰ ਖੰਘ ਆ ਰਹੀ ਹੈ", "expected": ["cough"]}
+{"id": "pa-25", "language": "pa", "sentence": "ਮਤਲੀ ਹੋ ਰਹੀ ਹੈ", "expected": ["nausea"]}
+{"id": "pa-26", "language": "pa", "sentence": "ਚੱਕਰ ਆਉਂਦੇ ਹਨ ਤੇ ਉਲਟੀ ਵੀ ਆਉਂਦੀ ਹੈ", "expected": ["dizziness", "vomiting"]}
+{"id": "pa-27", "language": "pa", "sentence": "ਹੱਥ ਸੁੰਨ ਹੋ ਜਾਂਦਾ ਹੈ", "expected": ["numbness"]}
+{"id": "pa-28", "language": "pa", "sentence": "ਪੇਟ ਵਿੱਚ ਜਲਨ ਨਹੀਂ ਹੈ ਪਰ ਸਿਰ ਦਰਦ ਹੈ", "expected": ["headache"]}

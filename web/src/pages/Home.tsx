@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Github, KeyRound, Linkedin, MonitorSmartphone, Play, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Ear, Github, Languages as LanguagesIcon, Linkedin, Play, Stethoscope } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
-import { site, stories } from "@/content/site";
+import { site, stories, taglines } from "@/content/site";
+import { LANGUAGE_NAMES } from "@/lib/languages";
 import { HeroSlip } from "./home/HeroSlip";
+import { Languages } from "./home/Languages";
 
 const NAV = [
+  { href: "#languages", label: "Languages" },
   { href: "#how", label: "How it works" },
   { href: "#stories", label: "Stories" },
   { href: "#demo", label: "Demo" },
@@ -57,15 +60,20 @@ function Hero() {
       <Container className="grid items-center gap-14 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
         <div>
           <h1 className="font-display text-[42px] leading-[1.06] tracking-[-0.01em] text-ink sm:text-[58px]">
-            Patients speak in their own words. Doctors read a clear history.
+            Speak in your own language. The doctor reads it in English.
           </h1>
-          <p lang="hi" className="mt-5 font-display text-[24px] text-stamp sm:text-[28px]">
-            आपकी बोली, डॉक्टर की समझ।
-          </p>
+          <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1 font-display text-[22px] text-stamp sm:text-[26px]">
+            {taglines.map((t) => (
+              <li key={t.lang} lang={t.lang === "pa" ? "pa" : "hi"}>
+                {t.text}
+              </li>
+            ))}
+          </ul>
           <p className="mt-6 max-w-[34rem] text-[19px] leading-relaxed text-ink-muted">
-            A voice kiosk for OPDs. Patients describe symptoms in Hindi or Haryanvi; the doctor gets a one-screen
-            English history with their exact words, asks follow-ups the patient hears in Hindi, and sends back medicines
-            the patient can listen to and download.
+            Lakshan Setu is a voice kiosk for clinic waiting rooms. Patients describe their problem in Hindi, Haryanvi or
+            Punjabi. The doctor gets one clear English page with the patient's own words beside every symptom, asks
+            questions the patient hears in their language, and sends back medicine instructions the patient can listen to
+            and download.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
@@ -84,16 +92,16 @@ function Hero() {
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-ink-muted">
             <li className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
-              Runs with no API keys
+              <LanguagesIcon className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
+              Hindi, Haryanvi and Punjabi
             </li>
             <li className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
-              Never diagnoses or prescribes
+              <Ear className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
+              Their own words stay beside every symptom
             </li>
             <li className="flex items-center gap-2">
-              <MonitorSmartphone className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
-              Works in Chrome and Edge
+              <Stethoscope className="h-4 w-4 shrink-0 text-stamp" aria-hidden="true" />
+              The doctor decides, the app never prescribes
             </li>
           </ul>
         </div>
@@ -109,8 +117,8 @@ function Stories() {
     <section id="stories" className="scroll-mt-20 bg-canvas py-20">
       <Container>
         <SectionHead
-          title="A morning at the community health centre"
-          sub="Illustrative cases built from our phrase list, not real patients. Hover to pause."
+          title="A morning in clinics across Haryana, Punjab and the Hindi belt"
+          sub="Illustrative cases built from our phrase lists, not real patients. Hover to pause."
         />
       </Container>
       <div className="group mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
@@ -125,35 +133,31 @@ function Stories() {
                 <div className="relative w-full overflow-hidden bg-canvas">
                   <img
                     src={s.photo}
-                    alt={s.who}
-                    className="w-full object-contain"
+                    alt={`${s.place}`}
+                    className="aspect-[3/2] w-full object-cover"
                     loading="lazy"
                     draggable={false}
                   />
-                  {s.urgent && (
-                    <span className="absolute right-3 top-3 -rotate-3 rounded-md border-2 border-alert bg-paper px-1.5 text-[11px] font-bold text-alert">
-                      See first
-                    </span>
-                  )}
                 </div>
               )}
               <div className="flex flex-1 flex-col p-6">
-              <p className="text-[14px] font-semibold text-ink-muted">{s.who}</p>
-              <p lang="hi" className="mt-3 font-display text-[26px] leading-snug text-ink">
-                "<span className="hl">{s.said}</span>"
-              </p>
-              <p className="mt-3 flex-1 text-[16px] leading-relaxed text-ink-muted">{s.happened}</p>
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-line pt-4">
-                <p className="text-[15px]">
-                  <span className="text-ink-muted">Doctor sees </span>
-                  <span className={`font-semibold ${s.urgent ? "text-alert" : "text-ink"}`}>{s.doctorSaw}</span>
-                </p>
-                {s.urgent && !s.photo && (
-                  <span className="-rotate-3 shrink-0 rounded-md border-2 border-alert px-1.5 text-[12px] font-bold text-alert">
-                    See first
+                <p className="flex flex-wrap items-center gap-2 text-[14px] text-ink-muted">
+                  <span className="rounded-full bg-canvas px-2.5 py-0.5 text-[13px] font-semibold text-ink ring-1 ring-line">
+                    {LANGUAGE_NAMES[s.language]}
                   </span>
-                )}
-              </div>
+                  <span>{s.place}</span>
+                </p>
+                <p className="mt-2 text-[14px] font-semibold text-ink-muted">{s.who}</p>
+                <p lang={s.language === "pa" ? "pa" : "hi"} className="mt-3 font-display text-[26px] leading-snug text-ink">
+                  “<span className="hl">{s.said}</span>”
+                </p>
+                <p className="mt-3 flex-1 text-[16px] leading-relaxed text-ink-muted">{s.happened}</p>
+                <div className="mt-5 border-t border-dashed border-line pt-4">
+                  <p className="text-[15px]">
+                    <span className="text-ink-muted">Doctor sees </span>
+                    <span className="font-semibold text-ink">{s.doctorSaw}</span>
+                  </p>
+                </div>
               </div>
             </li>
           ))}
@@ -163,21 +167,27 @@ function Stories() {
   );
 }
 
-const PROBLEMS = [
+const PROBLEMS: Array<{ phrase: string; lang: "hi" | "pa"; language: string; title: string; body: string }> = [
   {
     phrase: "जी उचटना",
+    lang: "hi",
+    language: "Haryanvi",
     title: "One phrase, three meanings",
-    body: "It can mean no appetite, nausea, or low mood. A translator picks one; the app asks the patient once, in their own words, and records the answer.",
+    body: "It can mean no appetite, nausea, or low mood. A translator picks one; the app keeps the patient's own words and tells the doctor the phrase can mean more than one thing.",
   },
   {
-    phrase: "सीने में गैस का दर्द",
-    title: "Danger hidden in everyday words",
-    body: "It sounds like acidity. With sweating or breathlessness it is a cardiac red flag, so the patient goes to the top of the queue on both screens.",
+    phrase: "ਸਿਰ ਭਾਰਾ ਲੱਗਦਾ ਹੈ",
+    lang: "pa",
+    language: "Punjabi",
+    title: "Everyday words, not textbook ones",
+    body: "People describe how it feels, not the medical name. The app keeps their exact words beside a clear English term, so the doctor can judge.",
   },
   {
     phrase: "दवाई कब खानी है?",
+    lang: "hi",
+    language: "Hindi",
     title: "Medicines leave the room unexplained",
-    body: "The doctor writes in English. The patient hears every medicine in Hindi and takes home a slip with morning, afternoon and night marked.",
+    body: "The doctor writes in English. The patient hears every medicine read aloud in their own language and takes home a slip with morning, afternoon and night marked.",
   },
 ];
 
@@ -187,14 +197,15 @@ function Problem() {
       <Container>
         <SectionHead
           title="What gets lost in a two-minute consult"
-          sub="Busy OPDs run on short conversations across a language gap. Three things slip through most often."
+          sub="Clinic visits are short, and the doctor and patient often do not share a language fully. Three things slip through most often."
         />
         <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
           {PROBLEMS.map((p, i) => (
             <article key={p.title} className={`md:px-8 ${i > 0 ? "md:border-l md:border-line" : "md:pl-0"}`}>
-              <p lang="hi" className="font-display text-[30px] leading-snug text-ink">
+              <p lang={p.lang} className="font-display text-[30px] leading-snug text-ink">
                 <span className="hl">{p.phrase}</span>
               </p>
+              <p className="mt-1 text-[13px] font-semibold text-ink-faint">{p.language}</p>
               <h3 className="mt-4 text-[21px] font-bold text-ink">{p.title}</h3>
               <p className="mt-2 text-[17px] leading-relaxed text-ink-muted">{p.body}</p>
             </article>
@@ -206,36 +217,40 @@ function Problem() {
 }
 
 const STEPS: Array<{ lane: "patient" | "doctor"; title: string; body: string }> = [
-  { lane: "patient", title: "Signs in with name and age", body: "Big buttons and Hindi prompts read aloud. No app, no phone number." },
+  {
+    lane: "patient",
+    title: "Picks their language and signs in with name and age",
+    body: "Hindi, Haryanvi or Punjabi on big buttons, written in their own script. Prompts are read aloud. No app to install, no phone number.",
+  },
   {
     lane: "patient",
     title: "Speaks the problem in their own words",
-    body: "A live Devanagari transcript. If a phrase can mean more than one thing, the app asks once.",
+    body: "The words appear on screen in Devanagari or Gurmukhi as they are spoken. The app only listens; it never quizzes the patient.",
   },
   {
     lane: "doctor",
     title: "Reads a one-screen English history",
-    body: "Each symptom sits next to the patient's exact words. Red flags jump the queue.",
+    body: "Each symptom sits next to the patient's exact words. Patients are listed in the order they arrived.",
   },
   {
     lane: "doctor",
-    title: "Asks a follow-up in one tap",
-    body: "Ready-made questions in English and Hindi, or one typed or spoken in Hindi. The patient's screen shows it and reads it aloud.",
+    title: "Asks a question in one tap",
+    body: "Pick a ready-made question, or type or speak one in English. The patient sees it in their language and hears it read aloud.",
   },
   {
     lane: "patient",
-    title: "Answers by voice or by tapping",
-    body: "Yes, no and choices are one tap. Spoken answers are checked again for danger signs.",
+    title: "Answers by voice",
+    body: "A short spoken answer in their own language, kept in their words and shown to the doctor in English.",
   },
   {
     lane: "doctor",
     title: "Writes the prescription",
-    body: "Dose pattern like 1-0-1, food timing and days, with a Hindi preview of what the patient will hear.",
+    body: "Dose pattern like 1-0-1, food timing and days, with a preview in the patient's language of what they will hear.",
   },
   {
     lane: "patient",
     title: "Hears every medicine and downloads the slip",
-    body: "A bilingual PDF with morning, afternoon and night marked, to show the chemist and family.",
+    body: "A one-page PDF in their language and English, with morning, afternoon and night marked, to show the chemist and family.",
   },
 ];
 
@@ -262,9 +277,8 @@ function HowItWorks() {
                   {!right && <Step title={s.title} body={s.body} align="right" />}
                 </div>
                 <span
-                  className={`relative z-10 flex h-10 w-10 items-center justify-center justify-self-center rounded-full text-[17px] font-bold tabular ${
-                    right ? "bg-stamp text-white" : "bg-marigold text-ink"
-                  }`}
+                  className={`relative z-10 flex h-10 w-10 items-center justify-center justify-self-center rounded-full text-[17px] font-bold tabular ${right ? "bg-stamp text-white" : "bg-marigold text-ink"
+                    }`}
                 >
                   {i + 1}
                 </span>
@@ -300,7 +314,7 @@ function Demo() {
         <div>
           <SectionHead
             title="Watch a full visit"
-            sub="A patient speaks in Haryanvi, the doctor asks a question, and the prescription comes back in Hindi with a PDF. Under three minutes."
+            sub="A Haryanvi patient and a Punjabi patient speak, the doctor asks a question, and the prescription comes back in their language with a PDF. Under three minutes."
           />
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -347,9 +361,11 @@ function Principle() {
         <p className="max-w-[46rem] font-display text-[36px] leading-[1.2] sm:text-[48px]">
           The doctor decides. The app listens and explains.
         </p>
-        <p lang="hi" className="mt-4 font-display text-[22px] text-white/75">
-          फ़ैसला डॉक्टर का। ऐप सिर्फ़ सुनता और समझाता है।
-        </p>
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-1 font-display text-[22px] text-white/75">
+          <li lang="hi">फ़ैसला डॉक्टर का। ऐप सिर्फ़ सुनता और समझाता है।</li>
+          <li lang="hi">फैसला डागदर का। सुणना अर समझाणा म्हारा काम।</li>
+          <li lang="pa">ਫ਼ੈਸਲਾ ਡਾਕਟਰ ਦਾ। ਸੁਣਨਾ ਤੇ ਸਮਝਾਉਣਾ ਸਾਡਾ।</li>
+        </ul>
         <div className="mt-12 grid gap-8 border-t border-white/20 pt-8 text-[17px] leading-relaxed text-white/85 md:grid-cols-3">
           <p>
             <strong className="block text-white">Never diagnoses or suggests medicine.</strong>
@@ -357,11 +373,11 @@ function Principle() {
           </p>
           <p>
             <strong className="block text-white">Every translation can be checked.</strong>
-            The patient's own words stay beside each symptom, and phrases not yet confirmed by a local speaker are marked.
+            The patient's own words stay beside each symptom. Phrases not yet checked by a native speaker are marked.
           </p>
           <p>
-            <strong className="block text-white">Starts free.</strong>
-            Speech runs in Chrome with no keys. A Sarvam key switches on Indian-language voices and free-text translation.
+            <strong className="block text-white">Works in all three languages.</strong>
+            Patients can type or speak. With a Sarvam key, voice input, spoken prompts and translation switch on for Hindi, Haryanvi and Punjabi.
           </p>
         </div>
       </Container>
@@ -424,6 +440,9 @@ function Footer() {
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ink-muted">
             A hackathon prototype, not a medical device. In an emergency, call 108.
           </p>
+          <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-ink-faint">
+            Runs with no API keys. Voice needs a Sarvam key.
+          </p>
         </div>
         <nav aria-label="Product" className="flex flex-col gap-2 text-[15px]">
           <p className="font-semibold text-ink">Try it</p>
@@ -455,6 +474,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <Languages />
         <Stories />
         <Problem />
         <HowItWorks />

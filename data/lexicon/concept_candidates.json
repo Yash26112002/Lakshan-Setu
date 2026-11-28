@@ -1,0 +1,224 @@
+[
+ {
+  "id": "altered_bowel_habit",
+  "label_en": "Change in bowel habit",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "altered_urine",
+  "label_en": "Change in urine",
+  "system": "urinary",
+  "may_mean": []
+ },
+ {
+  "id": "chest_discomfort",
+  "label_en": "Chest discomfort",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "chest_pressure",
+  "label_en": "Chest pressure",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "chest_swelling",
+  "label_en": "Chest swelling",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "ear_discomfort",
+  "label_en": "Ear discomfort",
+  "system": "ear",
+  "may_mean": []
+ },
+ {
+  "id": "ear_itching",
+  "label_en": "Ear itching",
+  "system": "ear",
+  "may_mean": []
+ },
+ {
+  "id": "ear_swelling",
+  "label_en": "Ear swelling",
+  "system": "ear",
+  "may_mean": []
+ },
+ {
+  "id": "eye_bleeding",
+  "label_en": "Eye bleeding",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "eye_burning",
+  "label_en": "Burning in the eye",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "eye_change",
+  "label_en": "Eye change",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "eye_discharge",
+  "label_en": "Eye discharge",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "eye_itching",
+  "label_en": "Eye itching",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "eye_swelling",
+  "label_en": "Eye swelling",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "nasal_block",
+  "label_en": "Blocked nose",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "nosebleed",
+  "label_en": "Nosebleed",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "skin_burning",
+  "label_en": "Burning in the skin",
+  "system": "skin",
+  "may_mean": []
+ },
+ {
+  "id": "skin_itching",
+  "label_en": "Skin itching",
+  "system": "skin",
+  "may_mean": []
+ },
+ {
+  "id": "throat_burning",
+  "label_en": "Burning in the throat",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_discomfort",
+  "label_en": "Throat discomfort",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_itching",
+  "label_en": "Throat itching",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_pressure",
+  "label_en": "Throat pressure",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_swelling",
+  "label_en": "Throat swelling",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "blood_in_urine",
+  "label_en": "Blood in urine",
+  "system": "urinary",
+  "may_mean": []
+ },
+ {
+  "id": "head_pressure",
+  "label_en": "Head pressure",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "limb_bleeding",
+  "label_en": "Limb bleeding",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "limb_burning",
+  "label_en": "Burning in the limb",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "limb_numb",
+  "label_en": "Limb numbness",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "limb_swelling",
+  "label_en": "Limb swelling",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_pressure",
+  "label_en": "Stomach pressure",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "urine_pressure",
+  "label_en": "Urine pressure",
+  "system": "urinary",
+  "may_mean": []
+ },
+ {
+  "id": "eye_discomfort",
+  "label_en": "Eye discomfort",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_discomfort",
+  "label_en": "Stomach discomfort",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_swelling",
+  "label_en": "Stomach swelling",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_change",
+  "label_en": "Stomach change",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_discharge",
+  "label_en": "Stomach discharge",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "stool_discharge",
+  "label_en": "Stool discharge",
+  "system": "gastrointestinal",
+  "may_mean": []
+ }
+]

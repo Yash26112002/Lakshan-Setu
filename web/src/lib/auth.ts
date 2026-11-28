@@ -1,4 +1,5 @@
 // Doctor sign-in token and the patient's current visit, kept in this browser.
+import type { PatientLang } from "./types";
 
 const DOCTOR_TOKEN = "ls.doctor.token";
 const PATIENT_VISIT = "ls.patient.visit";
@@ -32,13 +33,15 @@ export interface StoredVisit {
   id: number;
   token_no: number;
   name: string;
+  language: PatientLang;
 }
 
 export function getStoredVisit(): StoredVisit | null {
   const raw = read(PATIENT_VISIT);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as StoredVisit;
+    const visit = JSON.parse(raw) as Partial<StoredVisit> & Pick<StoredVisit, "id" | "token_no" | "name">;
+    return { ...visit, language: visit.language ?? "hi" };
   } catch {
     return null;
   }

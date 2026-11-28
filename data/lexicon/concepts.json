@@ -1,0 +1,298 @@
+[
+ {
+  "id": "loss_of_appetite",
+  "label_en": "Loss of appetite",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "nausea",
+  "label_en": "Nausea",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "low_mood",
+  "label_en": "Low mood",
+  "system": "psychiatric",
+  "may_mean": []
+ },
+ {
+  "id": "headache",
+  "label_en": "Headache",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "dizziness",
+  "label_en": "Dizziness (chakkar)",
+  "system": "neurological",
+  "may_mean": [
+   "vertigo",
+   "near_fainting"
+  ]
+ },
+ {
+  "id": "vertigo",
+  "label_en": "Vertigo",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "near_fainting",
+  "label_en": "Near-fainting (blackouts)",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "palpitations",
+  "label_en": "Palpitations",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "anxiety",
+  "label_en": "Anxiety / restlessness",
+  "system": "psychiatric",
+  "may_mean": []
+ },
+ {
+  "id": "chest_pain",
+  "label_en": "Chest pain",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "sweating",
+  "label_en": "Sweating",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "breathlessness",
+  "label_en": "Breathlessness",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "abdominal_cramps",
+  "label_en": "Abdominal cramps",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "body_aches",
+  "label_en": "Body aches",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "fever",
+  "label_en": "Fever",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "fainting",
+  "label_en": "Fainting / loss of consciousness",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "one_sided_weakness",
+  "label_en": "One-sided weakness or numbness",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "jee_uchatna",
+  "label_en": "Jee uchatna (unease, off food)",
+  "system": "general",
+  "may_mean": [
+   "loss_of_appetite",
+   "nausea",
+   "low_mood"
+  ]
+ },
+ {
+  "id": "matha_bhannana",
+  "label_en": "Matha bhannana (head buzzing or heavy)",
+  "system": "neurological",
+  "may_mean": [
+   "headache",
+   "dizziness"
+  ]
+ },
+ {
+  "id": "jee_ghabrana",
+  "label_en": "Jee ghabrana (restless, sinking feeling)",
+  "system": "general",
+  "may_mean": [
+   "palpitations",
+   "anxiety",
+   "nausea"
+  ]
+ },
+ {
+  "id": "chest_burning",
+  "label_en": "Burning sensation in the chest",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "cough",
+  "label_en": "Cough",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "cold",
+  "label_en": "Cold / runny nose",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "vomiting",
+  "label_en": "Vomiting",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "diarrhoea",
+  "label_en": "Loose motions (diarrhoea)",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "abdominal_pain",
+  "label_en": "Abdominal pain",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "weakness",
+  "label_en": "Weakness or tiredness",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "eye_pain",
+  "label_en": "Eye pain",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "ear_pain",
+  "label_en": "Ear pain",
+  "system": "ear",
+  "may_mean": []
+ },
+ {
+  "id": "sore_throat",
+  "label_en": "Sore throat",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "burning_urination",
+  "label_en": "Burning while passing urine",
+  "system": "urinary",
+  "may_mean": []
+ },
+ {
+  "id": "insomnia",
+  "label_en": "Sleeplessness",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "back_pain",
+  "label_en": "Back pain",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "joint_pain",
+  "label_en": "Joint or knee pain",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "itching",
+  "label_en": "Itching",
+  "system": "skin",
+  "may_mean": []
+ },
+ {
+  "id": "numbness",
+  "label_en": "Numbness",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "limb_pain",
+  "label_en": "Pain in the arm, hand or leg",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "bone_pain",
+  "label_en": "Bone pain",
+  "system": "musculoskeletal",
+  "may_mean": []
+ },
+ {
+  "id": "phlegm",
+  "label_en": "Phlegm",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "sneezing",
+  "label_en": "Sneezing",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "blood_in_stool",
+  "label_en": "Blood in stool",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "blurred_vision",
+  "label_en": "Blurred vision",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "ear_discharge",
+  "label_en": "Ear discharge",
+  "system": "ear",
+  "may_mean": []
+ },
+ {
+  "id": "gas",
+  "label_en": "Gas",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "bloating",
+  "label_en": "Bloating",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "acidity",
+  "label_en": "Acidity / reflux",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "stomach_burning",
+  "label_en": "Burning in the stomach",
+  "system": "gastrointestinal",
+  "may_mean": []
+ }
+]

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Mic, Moon, Plus, Send, Square, Sun, Sunrise, Trash2, Wand2 } from "lucide-react";
+import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import type { AdviceItem, RxItem, RxLine, RxParseResponse } from "@/lib/types";
+import { adviceText, explainText, rxLang } from "@/lib/rxText";
+import type { AdviceItem, PatientLang, RxItem, RxLine, RxParseResponse } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useDictation } from "@/lib/voice/useDictation";
 
@@ -68,15 +70,20 @@ function useDebounced<T>(value: T, ms: number): T {
 export function PrescribePanel({
   sessionId,
   patientName,
+  patientLanguage = "hi",
   onSent,
 }: {
   sessionId: number;
   patientName: string;
+  patientLanguage?: PatientLang;
   onSent: () => void;
 }) {
+  const rl = rxLang(patientLanguage);
+  const langName = rl === "pa" ? "Punjabi" : "Hindi";
   const queryClient = useQueryClient();
   const [items, setItems] = useState<RxItem[]>([emptyItem()]);
   const [advice, setAdvice] = useState<string[]>([]);
+  const [customAdvice, setCustomAdvice] = useState("");
   const [followUp, setFollowUp] = useState<number | null>(null);
   const [notes, setNotes] = useState("");
   const [dictation, setDictation] = useState("");
@@ -97,7 +104,7 @@ export function PrescribePanel({
     placeholderData: (prev) => prev,
   });
 
-  const mic = useDictation("en-IN", (t) => setDictation((prev) => (prev.trim() ? `${prev.trim()}. ${t}` : t)));
+  const mic = useDictation("en", (t) => setDictation((prev) => (prev.trim() ? `${prev.trim()}. ${t}` : t)));
 
   const parse = useMutation({
     mutationFn: (text: string) => api.post<RxParseResponse>(`/sessions/${sessionId}/rx`, { dictation_en: text }),
@@ -114,6 +121,7 @@ export function PrescribePanel({
       api.post(`/sessions/${sessionId}/rx/approve`, {
         items: named,
         advice_codes: advice,
+        custom_advice_en: customAdvice.trim() || undefined,
         follow_up_days: followUp,
         notes_en: notes,
       }),
@@ -140,25 +148,31 @@ export function PrescribePanel({
           <textarea
             id="rx-dictate"
             rows={2}
-            value={mic.listening && mic.interim ? `${dictation} ${mic.interim}` : dictation}
+            value={dictation}
             onChange={(e) => setDictation(e.target.value)}
             placeholder="Paracetamol 500 one tablet three times a day after food for 3 days"
             className="field min-h-[72px] flex-1 resize-none text-[15px]"
           />
-          {mic.supported && (
-            <button
-              type="button"
-              onClick={mic.toggle}
-              aria-label={mic.listening ? "Stop dictation" : "Dictate in English"}
-              className={cn(
-                "flex w-12 shrink-0 items-center justify-center rounded-xl text-white",
-                mic.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
-              )}
-            >
-              {mic.listening ? <Square className="h-4 w-4" /> : <Mic className="h-5 w-5" />}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={mic.toggle}
+            disabled={!mic.supported || mic.transcribing}
+            aria-label={mic.listening ? "Stop dictation" : "Dictate in English"}
+            className={cn(
+              "flex w-12 shrink-0 items-center justify-center rounded-xl text-white disabled:opacity-40",
+              mic.listening ? "bg-alert" : "bg-stamp hover:bg-stamp-deep"
+            )}
+          >
+            {mic.transcribing ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : mic.listening ? (
+              <Square className="h-4 w-4" />
+            ) : (
+              <Mic className="h-5 w-5" />
+            )}
+          </button>
         </div>
+        <VoiceOffNote className="mt-1 text-[13px]" />
         <Button
           variant="outline"
           size="sm"
@@ -289,7 +303,7 @@ export function PrescribePanel({
 
       {/* Advice */}
       <section>
-        <h3 className="text-[14px] font-semibold text-ink-muted">Advice (sent in Hindi)</h3>
+        <h3 className="text-[14px] font-semibold text-ink-muted">Advice (sent to patient in {langName})</h3>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {adviceOptions.map((a) => {
             const on = advice.includes(a.code);
@@ -298,7 +312,7 @@ export function PrescribePanel({
                 key={a.code}
                 type="button"
                 aria-pressed={on}
-                title={a.hi}
+                title={adviceText(a, rl)}
                 onClick={() => setAdvice((prev) => (on ? prev.filter((c) => c !== a.code) : [...prev, a.code]))}
                 className={cn(
                   "rounded-full border px-3 py-1 text-[14px] font-semibold",
@@ -310,6 +324,17 @@ export function PrescribePanel({
             );
           })}
         </div>
+        <label htmlFor="custom-advice" className="mt-3 block text-[14px] font-semibold text-ink-muted">
+          Or write your own advice
+        </label>
+        <textarea
+          id="custom-advice"
+          value={customAdvice}
+          onChange={(e) => setCustomAdvice(e.target.value)}
+          placeholder="Rest for 2 days, avoid heavy lifting..."
+          rows={2}
+          className="field mt-2 resize-none text-[14px]"
+        />
       </section>
 
       <section className="grid gap-4 sm:grid-cols-[auto_1fr]">
@@ -349,7 +374,7 @@ export function PrescribePanel({
       {/* What the patient will hear */}
       {named.length > 0 && preview.length > 0 && (
         <section className="rounded-2xl border border-line bg-canvas p-4">
-          <h3 className="text-[14px] font-semibold text-ink-muted">What {patientName} will hear</h3>
+          <h3 className="text-[14px] font-semibold text-ink-muted">What {patientName} will hear, in {langName}</h3>
           <ol className="mt-3 flex flex-col gap-3">
             {preview.map((p, i) => (
               <li key={i} className="flex items-start gap-3">
@@ -369,7 +394,7 @@ export function PrescribePanel({
                     );
                   })}
                 </span>
-                <span lang="hi" className="text-[15px] leading-snug text-ink">{p.explain_hi}</span>
+                <span lang={rl} className="text-[15px] leading-snug text-ink">{explainText(p, rl)}</span>
               </li>
             ))}
           </ol>
@@ -393,7 +418,7 @@ export function PrescribePanel({
         Send to {patientName}
       </Button>
       <p className="-mt-3 text-center text-[13px] text-ink-faint">
-        The patient hears it in Hindi and can download the PDF slip. This ends the visit.
+        The patient hears it in {langName} and can download the PDF slip. This ends the visit.
       </p>
     </div>
   );

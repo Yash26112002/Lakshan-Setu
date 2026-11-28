@@ -1,3 +1,4 @@
+import { useLanguage, useT } from "@/i18n";
 import type { MatchResult } from "@/lib/types";
 
 export interface TranscriptLine {
@@ -30,17 +31,17 @@ export function LiveTranscript({
   lines,
   interimText,
   processing,
-  placeholder = "माइक दबाइए और बोलिए। आप जो बोलेंगे, यहाँ लिखा दिखेगा।",
 }: {
   lines: TranscriptLine[];
   interimText: string;
   processing?: boolean;
-  placeholder?: string;
 }) {
+  const t = useT();
+  const { htmlLang } = useLanguage();
   return (
     <div
       aria-live="polite"
-      lang="hi"
+      lang={htmlLang}
       className="ruled flex min-h-[176px] w-full flex-col gap-3 rounded-[24px] border border-line bg-paper px-7 py-6 text-[30px] leading-[1.5] text-ink"
     >
       {lines.map((line, i) => (
@@ -49,8 +50,8 @@ export function LiveTranscript({
         </p>
       ))}
       {interimText && <p className="text-ink-faint">{interimText}</p>}
-      {lines.length === 0 && !interimText && <p className="text-[22px] text-ink-faint">{placeholder}</p>}
-      {processing && <span className="text-[16px] text-ink-muted">समझ रहे हैं…</span>}
+      {lines.length === 0 && !interimText && <p className="text-[22px] text-ink-faint">{t.record.transcriptPlaceholder}</p>}
+      {processing && <span className="text-[16px] text-ink-muted">{t.record.understanding}</span>}
     </div>
   );
 }

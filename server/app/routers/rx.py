@@ -61,11 +61,13 @@ def rx_parse(
     if not items:
         raise HTTPException(status_code=422, detail="Could not find any medicine in the dictation")
 
-    explanation = explain_items(items)
+    explanation = explain_items(items, "hi")
+    explanation_pa = explain_items(items, "pa")
     rx = _get_or_create(db, session_id)
     rx.dictation_en = body.dictation_en
     rx.items_json = _items_to_json(items)
     rx.explanation_hi = explanation
+    rx.explanation_pa = explanation_pa
     rx.approved_at = None
     db.add(rx)
     db.commit()
@@ -73,6 +75,7 @@ def rx_parse(
     return RxParseResponse(
         items=[RxItemSchema(**asdict(i)) for i in items],
         explanation_hi=explanation,
+        explanation_pa=explanation_pa,
     )
 
 
@@ -82,7 +85,7 @@ def rx_preview(body: RxPreviewRequest, _doctor: Doctor = Depends(current_doctor)
 
 
 @router.post("/sessions/{session_id}/rx/approve", response_model=RxApproveResponse)
-def rx_approve(
+async def rx_approve(
     session_id: int,
     body: RxApproveRequest,
     db: DbSession = Depends(get_session),
@@ -92,16 +95,31 @@ def rx_approve(
     if not ps:
         raise HTTPException(status_code=404, detail="Session not found")
     items = [_schema_to_rx(i) for i in body.items if i.medicine.strip()]
-    if not items and not body.advice_codes:
+    if not items and not body.advice_codes and not body.custom_advice_en:
         raise HTTPException(status_code=422, detail="Add at least one medicine or one piece of advice")
 
     advice_by_code = {a["code"]: a for a in load_advice()}
     advice = [advice_by_code[c] for c in body.advice_codes if c in advice_by_code]
 
+    # Translate custom advice to Hindi if provided
+    if body.custom_advice_en and body.custom_advice_en.strip():
+        from ..providers.translate import translate
+        advice_hi = await translate(body.custom_advice_en, "en-IN", "hi-IN") or body.custom_advice_en
+        # A Punjabi patient reads and hears Punjabi; others keep Hindi only.
+        advice_pa = (await translate(body.custom_advice_en, "en-IN", "pa-IN") or "") if ps.language == "pa" else ""
+        custom_item = {
+            "code": "custom_advice",
+            "en": body.custom_advice_en.strip(),
+            "hi": advice_hi,
+            "pa": advice_pa,
+        }
+        advice.append(custom_item)
+
     now = datetime.now(timezone.utc)
     rx = _get_or_create(db, session_id)
     rx.items_json = _items_to_json(items)
-    rx.explanation_hi = body.explanation_hi or explain_items(items)
+    rx.explanation_hi = body.explanation_hi or explain_items(items, "hi")
+    rx.explanation_pa = body.explanation_pa or explain_items(items, "pa")
     rx.advice_json = json.dumps(advice, ensure_ascii=False)
     rx.follow_up_days = body.follow_up_days
     rx.notes_en = body.notes_en.strip()

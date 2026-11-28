@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import type { PatientLang } from "@/lib/types";
 
 interface TranscriptEntry {
   at: string;
   text: string;
   source: string;
+  english_gist?: string | null;
 }
 
 interface TranscriptPanelProps {
   transcript: TranscriptEntry[];
+  language?: PatientLang;
 }
 
-export function TranscriptPanel({ transcript }: TranscriptPanelProps) {
+export function TranscriptPanel({ transcript, language }: TranscriptPanelProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,15 +40,29 @@ export function TranscriptPanel({ transcript }: TranscriptPanelProps) {
             transcript.map((t, i) => (
               <div
                 key={i}
-                className="flex gap-4 px-4 py-2.5 text-sm border-b border-slate-100 last:border-0 odd:bg-slate-50"
+                className="border-b border-slate-100 last:border-0 odd:bg-slate-50"
               >
-                <span className="text-xs text-ink-muted font-mono whitespace-nowrap pt-0.5 w-12 shrink-0">
-                  {t.at}
-                </span>
-                <span className="font-devanagari text-ink flex-1 leading-relaxed">{t.text}</span>
-                <span className="text-xs text-ink-muted whitespace-nowrap pt-0.5 shrink-0">
-                  {t.source}
-                </span>
+                <div className="flex gap-4 px-4 py-2.5 text-sm">
+                  <span className="text-xs text-ink-muted font-mono whitespace-nowrap pt-0.5 w-12 shrink-0">
+                    {t.at}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <div lang={language === "pa" ? "pa" : "hi"} className="font-devanagari text-ink leading-relaxed">
+                      {t.text}
+                    </div>
+                    {t.english_gist && (
+                      <div className="mt-1 text-xs text-ink-muted">
+                        <span className="italic">{t.english_gist}</span>
+                        <span className="ml-2 not-italic text-[11px] uppercase tracking-wide opacity-70">
+                          Machine translation, may be wrong
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <span className="text-xs text-ink-muted whitespace-nowrap pt-0.5 shrink-0">
+                    {t.source}
+                  </span>
+                </div>
               </div>
             ))
           )}

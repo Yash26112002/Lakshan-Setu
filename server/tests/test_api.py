@@ -1,4 +1,4 @@
-"""Full end-to-end API tests with no environment variables (Free mode)."""
+"""Full end-to-end API tests with no environment variables (typing-only mode)."""
 from __future__ import annotations
 
 import pytest
@@ -29,22 +29,22 @@ def client() -> TestClient:
     app.dependency_overrides.clear()
 
 
-def test_health_and_config_free_mode(client: TestClient) -> None:
+def test_health_and_config_without_a_key(client: TestClient) -> None:
     r_health = client.get("/api/health")
     assert r_health.status_code == 200
     assert r_health.json() == {"ok": True}
 
-    r_cfg = client.get("/api/config")
-    assert r_cfg.status_code == 200
-    cfg = r_cfg.json()
-    assert cfg["mode"] == "free"
-    assert cfg["tts"] == "browser"
+    cfg = client.get("/api/config").json()
+    assert cfg["voice"] is False
+    assert cfg["translate"] is False
     assert cfg["lexicon_size"] >= 12
+    assert set(cfg) == {"voice", "translate", "lexicon_size"}
 
 
-def test_speech_endpoints_return_501_in_free_mode(client: TestClient) -> None:
-    assert client.post("/api/stt").status_code == 501
-    assert client.post("/api/tts").status_code == 501
+def test_speech_endpoints_return_501_without_a_key(client: TestClient) -> None:
+    for resp in (client.post("/api/stt"), client.post("/api/tts")):
+        assert resp.status_code == 501
+        assert resp.json()["detail"] == "Voice needs a Sarvam key. You can type instead."
 
 
 def _doctor_headers(client: TestClient) -> dict[str, str]:
@@ -62,61 +62,56 @@ def test_doctor_endpoints_need_sign_in(client: TestClient) -> None:
 
 def test_full_patient_to_doctor_flow(client: TestClient) -> None:
     doc = _doctor_headers(client)
-    # 1) Normal green/amber patient arrives first
     s1 = client.post("/api/sessions", json={"name": "सुनीता", "age": 38, "sex": "F"}).json()
     assert s1["token_no"] == 1
+    assert s1["language"] == "hi"
     r1 = client.post(
         f"/api/sessions/{s1['id']}/utterances",
-        json={"text": "दो हफ़्ते से बुखार है", "source": "browser"},
+        json={"text": "दो हफ़्ते से बुखार है", "source": "typed"},
     )
     assert r1.status_code == 200
-    assert r1.json()["triage"] == "green"
+    assert r1.json()["say"] == "ठीक है, और कुछ?"
+    assert set(r1.json()) == {"matches", "medicine_request", "say", "finished"}
+    assert r1.json()["finished"] is False
 
-    # 2) Red-flag patient arrives second (chest pain + sweating)
     s2 = client.post("/api/sessions", json={"name": "रामेश", "age": 54, "sex": "M"}).json()
     assert s2["token_no"] == 2
-
     u1 = client.post(
         f"/api/sessions/{s2['id']}/utterances",
-        json={"text": "आज सुबह से सीने में गैस का दर्द है", "source": "browser"},
+        json={"text": "आज सुबह से सीने में गैस का दर्द है", "source": "typed"},
     ).json()
-    assert u1["triage"] == "amber"
-    assert u1["follow_up"] is not None
-    fid = u1["follow_up"]["id"]
+    # No automatic question, no alert: the patient only talks.
+    assert u1["say"] == "ठीक है, और कुछ?"
 
-    # Answer follow-up with sweating -> triggers red alert
-    fu_res = client.post(
-        f"/api/sessions/{s2['id']}/follow-ups/{fid}",
-        json={"text": "हाँ, पसीना आता है"},
-    ).json()
-    assert fu_res["triage"] == "red"
-    assert fu_res["alert"]["level"] == "red"
-
-    # Medicine request gets gentle reply
     med_res = client.post(
         f"/api/sessions/{s2['id']}/utterances",
-        json={"text": "किमें दवा बता दो", "source": "browser"},
+        json={"text": "किमें दवा बता दो", "source": "typed"},
     ).json()
     assert med_res["medicine_request"] is True
-    assert "डॉक्टर साहब ही बताएंगे" in med_res["say_hi"]
+    assert "डॉक्टर साहब ही बताएंगे" in med_res["say"]
 
-    # Finish session
     fin = client.post(f"/api/sessions/{s2['id']}/finish").json()
     assert fin["token_no"] == s2["token_no"]
+    assert "पहुँच गई" in fin["say"]
+    client.post(f"/api/sessions/{s1['id']}/finish")
 
-    # 3) Doctor queue puts red-flag patient (रामेश) at the top
+    # First come, first served: s2 was sent first, so it comes first.
     queue = client.get("/api/doctor/queue", headers=doc).json()
-    assert len(queue) == 2
-    assert queue[0]["id"] == s2["id"]
-    assert queue[0]["triage"] == "red"
+    assert [e["id"] for e in queue] == [s2["id"], s1["id"]]
+    assert set(queue[0]) == {
+        "id", "token_no", "name", "age", "sex", "language", "status", "chief_complaint_en", "symptoms_en",
+        "waiting_min", "submitted_at", "created_at", "doctor_name", "awaiting_answer", "closed_at",
+    }
+    assert queue[0]["language"] == "hi"
 
-    # 4) Doctor history has alerts, findings with patient's words, medicine flag
     hist = client.get(f"/api/doctor/sessions/{s2['id']}", headers=doc).json()
     assert hist["asked_for_medicine"] is True
-    assert len(hist["alerts"]) == 1
-    assert any("सीने में गैस का दर्द" in f["patient_words"] for f in hist["findings"])
+    assert set(hist) == {
+        "session", "chief_complaint_en", "findings", "asked_for_medicine", "transcript", "questions", "prescription",
+    }
+    assert set(hist["session"]) >= {"id", "token_no", "name", "age", "sex", "language"}
+    assert any("सीने में गैस" in f["patient_words"] for f in hist["findings"])
 
-    # 5) Doctor edits finding and marks seen
     finding_id = hist["findings"][0]["id"]
     patched = client.patch(
         f"/api/doctor/findings/{finding_id}",
@@ -127,12 +122,21 @@ def test_full_patient_to_doctor_flow(client: TestClient) -> None:
 
     seen = client.post(f"/api/doctor/sessions/{s2['id']}/seen", headers=doc).json()
     assert seen == {"ok": True}
-
     queue_after = client.get("/api/doctor/queue", headers=doc).json()
     assert all(entry["id"] != s2["id"] for entry in queue_after)
 
 
-def test_openapi_docs_lists_p0_endpoints(client: TestClient) -> None:
+def test_patient_state_shape(client: TestClient) -> None:
+    sid = client.post("/api/sessions", json={"name": "राम", "age": 30}).json()["id"]
+    state = client.get(f"/api/sessions/{sid}/state").json()
+    assert set(state) == {
+        "id", "token_no", "name", "age", "sex", "language", "status", "queue_ahead",
+        "doctor", "question", "prescription", "symptoms",
+    }
+    assert state["language"] == "hi"
+
+
+def test_openapi_docs_lists_endpoints(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
     paths = set(schema["paths"].keys())
     expected = {
@@ -140,7 +144,6 @@ def test_openapi_docs_lists_p0_endpoints(client: TestClient) -> None:
         "/api/config",
         "/api/sessions",
         "/api/sessions/{session_id}/utterances",
-        "/api/sessions/{session_id}/follow-ups/{follow_up_id}",
         "/api/sessions/{session_id}/finish",
         "/api/doctor/queue",
         "/api/doctor/sessions/{session_id}",
@@ -150,3 +153,65 @@ def test_openapi_docs_lists_p0_endpoints(client: TestClient) -> None:
         "/api/tts",
     }
     assert expected.issubset(paths)
+    assert not any("follow-ups" in p for p in paths)
+
+
+def test_denied_symptom_is_shown_apart_and_a_bus_does_not_finish_the_visit(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ", "age": 40, "language": "pa"}).json()["id"]
+
+    first = client.post(
+        f"/api/sessions/{sid}/utterances", json={"text": "ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ, ਪਰ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ", "source": "typed"}
+    ).json()
+    assert {(m["label_en"], m["negated"]) for m in first["matches"]} == {("Fever", True), ("Headache", False)}
+
+    bus = client.post(
+        f"/api/sessions/{sid}/utterances", json={"text": "ਮੈਨੂੰ ਬੱਸ ਵਿੱਚ ਚੱਕਰ ਆਉਂਦੇ ਹਨ", "source": "typed"}
+    ).json()
+    assert bus["finished"] is False
+    assert [m["label_en"] for m in bus["matches"]] == ["Dizziness (chakkar)"]
+    assert client.post(f"/api/sessions/{sid}/utterances", json={"text": "ਬੱਸ", "source": "typed"}).json()["finished"] is True
+
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    by_label = {f["label_en"]: f for f in hist["findings"]}
+    assert by_label["Fever"]["negated"] is True
+    assert by_label["Headache"]["negated"] is False
+    assert by_label["Dizziness (chakkar)"]["may_mean"] == ["Vertigo", "Near-fainting (blackouts)"]
+    # "no fever" is not a symptom: it is not the complaint and not in the queue's symptom list
+    assert "Fever" not in hist["chief_complaint_en"]
+    queue = client.get("/api/doctor/queue", headers=doc).json()
+    assert "Fever" not in queue[0]["symptoms_en"]
+    assert set(queue[0]["symptoms_en"]) == {"Headache", "Dizziness (chakkar)"}
+
+
+def test_chief_complaint_is_the_first_thing_said_not_a_word_like_morning(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "ਗੁਰਪ੍ਰੀਤ", "age": 40, "language": "pa"}).json()["id"]
+    turn = client.post(
+        f"/api/sessions/{sid}/utterances",
+        json={"text": "ਮੈਂ ਸਵੇਰ ਤੋਂ ਬਿਮਾਰ ਹਾਂ ਅਤੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ", "source": "typed"},
+    ).json()
+    assert [m["label_en"] for m in turn["matches"]] == ["Headache"]
+    client.post(f"/api/sessions/{sid}/finish")
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["chief_complaint_en"] == "Headache, since this morning"
+    assert [f["label_en"] for f in hist["findings"]] == ["Headache"]
+
+
+def test_chief_complaint_follows_the_order_spoken_across_utterances(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "राम", "age": 40}).json()["id"]
+    for text in ("मुझे बुखार नहीं है", "पेट में दर्द है", "सिर में भी दर्द है"):
+        client.post(f"/api/sessions/{sid}/utterances", json={"text": text, "source": "typed"})
+    client.post(f"/api/sessions/{sid}/finish")
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["chief_complaint_en"] == "Abdominal pain"        # the denied fever is skipped
+
+
+def test_a_longer_goodbye_finishes_the_visit_but_a_bus_does_not(client: TestClient) -> None:
+    sid = client.post("/api/sessions", json={"name": "राम", "age": 40}).json()["id"]
+    bus = client.post(f"/api/sessions/{sid}/utterances", json={"text": "बस में चक्कर आता है", "source": "typed"}).json()
+    assert bus["finished"] is False
+    done = client.post(f"/api/sessions/{sid}/utterances", json={"text": "बस इतना ही बताना है", "source": "typed"}).json()
+    assert done["finished"] is True
+    assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "waiting"

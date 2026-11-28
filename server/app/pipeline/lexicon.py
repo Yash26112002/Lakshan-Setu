@@ -1,149 +1,383 @@
-"""Step 2: Load data/lexicon, fuzzy-match phrases, return non-overlapping spans."""
+"""Step 2: slot-based lexicon matching (lexicon v2).
+
+data/lexicon/concepts.json   one entry per symptom, language-neutral
+data/lexicon/packs/<l>.json  words per language; each item is a list of slots of synonyms
+
+A concept is found when one word from every slot appears within `window` tokens. Words are
+matched one at a time with rapidfuzz (>= 85, and words under 5 code points must match exactly).
+A negation word right next to the span marks the concept as denied.
+"""
 from __future__ import annotations
 
+import itertools
 import json
+import logging
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from rapidfuzz import fuzz
+from rapidfuzz import fuzz, process
 
-from .normalise import NormalisedText, normalise
+from .modifiers import chain_for, clause_breakers, modifier_tokens, negation_words
+from .normalise import LEXICON_DIR, NormalisedText, normalise
 
-_CANDIDATE_LEXICONS = [
-    Path(__file__).parents[2] / "data" / "lexicon",
-    Path(__file__).parents[3] / "data" / "lexicon",
-]
-_LEXICON_DIR = next((p for p in _CANDIDATE_LEXICONS if p.exists()), _CANDIDATE_LEXICONS[0])
+log = logging.getLogger(__name__)
 
-MATCH_THRESHOLD = 85.0
+
+class LexiconError(ValueError):
+    """A pack would turn an everyday word into a symptom. The app refuses to start."""
+
+_EVAL_DIR = LEXICON_DIR.parent / "eval"
+
+WORD_THRESHOLD = 85.0
+MIN_FUZZY_LEN = 5          # shorter words must match exactly
+NEGATION_REACH = 2         # tokens before / after the span searched for a negation word
+_MAX_COMBINATIONS = 400
 
 
 @dataclass(frozen=True)
-class PhraseEntry:
+class Concept:
     id: str
-    variants: list[str]
-    normalised_variants: list[list[str]]  # each variant as list of normalised tokens
-    meanings: list[dict[str, Any]]
-    follow_up: dict[str, Any] | None
+    label_en: str
+    system: str
+    may_mean: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Entry:
+    key: str                                   # "<concept>#<n>" for debugging
+    concept: str
+    slots: tuple[tuple[tuple[str, ...], ...], ...]   # slot -> synonym -> tokens
+    window: int
+    ordered: bool
+    negatable: bool
     verified: bool
-    dialect: str
 
 
 @dataclass(frozen=True)
 class LexiconMatch:
-    phrase_id: str
-    patient_words: str
-    span: tuple[int, int]       # (orig_start, orig_end)
-    token_span: tuple[int, int] # (tok_start, tok_end) in NormalisedText
-    symptom_code: str
+    concept_id: str
     label_en: str
-    needs_follow_up: bool
+    may_mean: tuple[str, ...]      # labels of what this could also mean (for the doctor only)
+    patient_words: str
+    span: tuple[int, int]          # (orig_start, orig_end)
+    token_span: tuple[int, int]    # (tok_start, tok_end)
+    negated: bool
     verified: bool
     score: float
 
+    @property
+    def phrase_id(self) -> str:
+        return self.concept_id
+
+    @property
+    def symptom_code(self) -> str:
+        return self.concept_id
+
+    @property
+    def ambiguous(self) -> bool:
+        return bool(self.may_mean)
+
 
 @lru_cache(maxsize=1)
-def load_symptoms() -> dict[str, dict[str, Any]]:
-    path = _LEXICON_DIR / "symptoms.json"
+def load_concepts() -> dict[str, Concept]:
+    path = LEXICON_DIR / "concepts.json"
     if not path.exists():
         return {}
     items = json.loads(path.read_text(encoding="utf-8"))
-    return {item["code"]: item for item in items}
+    return {
+        i["id"]: Concept(i["id"], i["label_en"], i.get("system", "general"), tuple(i.get("may_mean", [])))
+        for i in items
+    }
 
 
-@lru_cache(maxsize=1)
-def load_phrases() -> list[PhraseEntry]:
-    path = _LEXICON_DIR / "phrases.json"
+def concept_label(concept_id: str) -> str:
+    c = load_concepts().get(concept_id)
+    return c.label_en if c else concept_id.replace("_", " ").capitalize()
+
+
+def may_mean_labels(concept_id: str) -> list[str]:
+    c = load_concepts().get(concept_id)
+    return [concept_label(m) for m in c.may_mean] if c else []
+
+
+# ── Index ─────────────────────────────────────────────────────────────────────
+
+@dataclass(frozen=True)
+class _Index:
+    entries: tuple[Entry, ...]
+    by_word: dict[str, tuple[tuple[int, int, int], ...]]   # first word -> (entry, slot, synonym)
+    fuzzy_words: tuple[str, ...]                            # first words long enough to fuzzy match
+
+
+def _chain_words(folder: Path, language: str, suffix: str = ".json") -> list[str]:
+    out: list[str] = []
+    for name in chain_for(language):
+        path = folder / f"{name}{suffix}"
+        if path.exists():
+            out.extend(json.loads(path.read_text(encoding="utf-8")))
+    return out
+
+
+@lru_cache(maxsize=8)
+def stopwords(language: str) -> frozenset[str]:
+    """Everyday words (pronouns, auxiliaries, time and place words) that are never a symptom."""
+    dialect = language == "hr"
+    words = _chain_words(LEXICON_DIR / "stopwords", language)
+    return frozenset(t for w in words for t in normalise(w, apply_dialect=dialect).tokens)
+
+
+@lru_cache(maxsize=8)
+def everyday_tokens(language: str) -> frozenset[str]:
+    """Every word of the no-symptom sentences in data/eval/everyday_<language>.jsonl."""
+    dialect = language == "hr"
+    out: set[str] = set()
+    for name in chain_for(language):
+        path = _EVAL_DIR / f"everyday_{name}.jsonl"
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                out.update(normalise(json.loads(line)["sentence"], apply_dialect=dialect).tokens)
+    return frozenset(out)
+
+
+def _check_item(pack: str, concept: str, slots: list[tuple[tuple[str, ...], ...]], language: str) -> None:
+    """Refuse packs where an everyday word alone can create a symptom."""
+    stop = stopwords(language)
+    singles = lambda slot: [syn[0] for syn in slot if len(syn) == 1]  # noqa: E731  (lone words only)
+    if len(slots) == 1:
+        everyday = everyday_tokens(language)
+        for w in singles(slots[0]):
+            if w in stop:
+                raise LexiconError(f"{pack}.json: {concept}: stopword {w!r} is a single-word symptom")
+            if w in everyday:
+                raise LexiconError(f"{pack}.json: {concept}: {w!r} appears in an everyday sentence")
+    else:
+        # A stopword may only sit in a later slot, after a body-part slot has been matched.
+        for w in singles(slots[0]):
+            if w in stop:
+                raise LexiconError(f"{pack}.json: {concept}: stopword {w!r} in the first (body-part) slot")
+
+
+def _read_pack(name: str) -> list[dict[str, Any]]:
+    path = LEXICON_DIR / "packs" / f"{name}.json"
     if not path.exists():
         return []
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    entries: list[PhraseEntry] = []
-    for item in raw:
-        norm_vars = [normalise(v).tokens for v in item.get("variants", []) if normalise(v).tokens]
-        entries.append(
-            PhraseEntry(
-                id=item["id"],
-                variants=item.get("variants", []),
-                normalised_variants=norm_vars,
-                meanings=item.get("meanings", []),
-                follow_up=item.get("follow_up"),
-                verified=bool(item.get("verified", False)),
-                dialect=item.get("dialect", "hindi"),
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=8)
+def _index(language: str) -> _Index:
+    dialect = language == "hr"
+    concepts = load_concepts()
+    entries: list[Entry] = []
+    for pack_name in chain_for(language):
+        for n, item in enumerate(_read_pack(pack_name)):
+            concept = item["concept"]
+            if concept not in concepts:
+                log.warning("pack %s: unknown concept %r", pack_name, concept)
+                continue
+            slots = []
+            for slot in item["slots"]:
+                syns = []
+                for word in slot:
+                    toks = tuple(normalise(word, apply_dialect=dialect).tokens)
+                    if toks and toks not in syns:
+                        syns.append(toks)
+                if syns:
+                    slots.append(tuple(syns))
+            if not slots:
+                continue
+            _check_item(pack_name, concept, slots, language)
+            width = sum(max(len(s) for s in slot) for slot in slots)
+            entries.append(
+                Entry(
+                    key=f"{concept}#{n}",
+                    concept=concept,
+                    slots=tuple(slots),
+                    window=max(int(item.get("window", 4)), width),
+                    ordered=bool(item.get("ordered", False)),
+                    negatable=bool(item.get("negatable", True)),
+                    verified=bool(item.get("verified", False)),
+                )
             )
-        )
-    return entries
+
+    by_word: dict[str, list[tuple[int, int, int]]] = {}
+    for ei, e in enumerate(entries):
+        for si, slot in enumerate(e.slots):
+            for yi, syn in enumerate(slot):
+                by_word.setdefault(syn[0], []).append((ei, si, yi))
+    fuzzy = tuple(w for w in by_word if len(w) >= MIN_FUZZY_LEN)
+    return _Index(tuple(entries), {w: tuple(r) for w, r in by_word.items()}, fuzzy)
 
 
-def _symptom_label(code: str, symptoms: dict[str, dict[str, Any]]) -> str:
-    if code in symptoms:
-        return symptoms[code]["label"]
-    return code.replace("_", " ").capitalize()
+def _word_score(token: str, word: str) -> float:
+    """Similarity 0-100 of one patient token against one lexicon word."""
+    if token == word:
+        return 100.0
+    if len(token) < MIN_FUZZY_LEN or len(word) < MIN_FUZZY_LEN:
+        return 0.0
+    score = fuzz.ratio(token, word)
+    return score if score >= WORD_THRESHOLD else 0.0
 
 
-def match_phrases(
-    text: str | NormalisedText,
-    threshold: float = MATCH_THRESHOLD,
-) -> list[LexiconMatch]:
-    """Slide windows over normalised tokens, score with rapidfuzz, keep longest non-overlapping."""
-    norm = normalise(text) if isinstance(text, str) else text
+# ── Matching ──────────────────────────────────────────────────────────────────
+
+@dataclass(frozen=True)
+class _Hit:
+    start: int
+    end: int
+    score: float
+
+
+def _find_hits(tokens: list[str], idx: _Index) -> dict[tuple[int, int], list[_Hit]]:
+    """(entry, slot) -> every place in the text where one of that slot's words occurs."""
+    hits: dict[tuple[int, int], list[_Hit]] = {}
+    n = len(tokens)
+    for pos, tok in enumerate(tokens):
+        words: dict[str, float] = {}
+        if tok in idx.by_word:
+            words[tok] = 100.0
+        if len(tok) >= MIN_FUZZY_LEN and idx.fuzzy_words:
+            for word, score, _ in process.extract(
+                tok, idx.fuzzy_words, scorer=fuzz.ratio, score_cutoff=WORD_THRESHOLD, limit=None
+            ):
+                words.setdefault(word, float(score))
+        for word, first_score in words.items():
+            for ei, si, yi in idx.by_word[word]:
+                syn = idx.entries[ei].slots[si][yi]
+                if pos + len(syn) > n:
+                    continue
+                total = first_score
+                for k in range(1, len(syn)):
+                    s = _word_score(tokens[pos + k], syn[k])
+                    if not s:
+                        total = 0.0
+                        break
+                    total += s
+                if total:
+                    hits.setdefault((ei, si), []).append(_Hit(pos, pos + len(syn), total / len(syn)))
+    return hits
+
+
+def _best_span(
+    entry: Entry, per_slot: list[list[_Hit]], skip: list[bool], breaker: list[bool]
+) -> tuple[int, int, float] | None:
+    """Tightest span with one hit per slot, within the entry's window.
+
+    Modifier words (duration, severity, "से") between the hits do not count toward the window,
+    and a clause breaker ("लेकिन", "ਪਰ") between them rules the combination out."""
+    best: tuple[int, float, int, int] | None = None
+    combos = itertools.islice(itertools.product(*per_slot), _MAX_COMBINATIONS)
+    for combo in combos:
+        used: set[int] = set()
+        ok = True
+        for h in combo:
+            cells = set(range(h.start, h.end))
+            if used & cells:
+                ok = False
+                break
+            used |= cells
+        if not ok:
+            continue
+        if entry.ordered and any(a.start >= b.start for a, b in zip(combo, combo[1:])):
+            continue
+        start = min(h.start for h in combo)
+        end = max(h.end for h in combo)
+        gap = [i for i in range(start, end) if i not in used]
+        if any(breaker[i] for i in gap):
+            continue
+        length = (end - start) - sum(1 for i in gap if skip[i])
+        if length > entry.window:
+            continue
+        score = sum(h.score for h in combo) / len(combo)
+        key = (length, -score, start, end)
+        if best is None or key < (best[0], -best[1], best[2], best[3]):
+            best = (length, score, start, end)
+    if best is None:
+        return None
+    return best[2], best[3], best[1]
+
+
+def match_phrases(text: str | NormalisedText, language: str = "hi") -> list[LexiconMatch]:
+    """Find concepts in `text` for a patient speaking `language` (hi | hr | pa)."""
+    norm = normalise(text, apply_dialect=language == "hr") if isinstance(text, str) else text
     tokens = norm.tokens
     if not tokens:
         return []
 
-    phrases = load_phrases()
-    symptoms = load_symptoms()
+    idx = _index(language)
+    if not idx.entries:
+        return []
+    concepts = load_concepts()
 
-    candidates: list[tuple[int, float, int, int, PhraseEntry]] = []
-    n_tokens = len(tokens)
+    mods, breakers = modifier_tokens(language), clause_breakers(language)
+    skip = [t in mods or t.isdigit() for t in tokens]
+    breaker = [t in breakers for t in tokens]
 
-    for entry in phrases:
-        for var_tokens in entry.normalised_variants:
-            w = len(var_tokens)
-            if w == 0 or w > n_tokens:
-                continue
-            var_str = " ".join(var_tokens)
-            for start in range(n_tokens - w + 1):
-                end = start + w
-                window_str = " ".join(tokens[start:end])
-                score = fuzz.ratio(var_str, window_str)
-                if score >= threshold:
-                    candidates.append((w, score, start, end, entry))
+    hits = _find_hits(tokens, idx)
+    by_entry: dict[int, dict[int, list[_Hit]]] = {}
+    for (ei, si), lst in hits.items():
+        by_entry.setdefault(ei, {})[si] = lst
 
-    # Longest match first, then highest score, then earliest position
+    candidates: list[tuple[int, float, int, int, Entry]] = []
+    for ei, slot_hits in by_entry.items():
+        entry = idx.entries[ei]
+        if len(slot_hits) < len(entry.slots):
+            continue
+        span = _best_span(entry, [slot_hits[si] for si in range(len(entry.slots))], skip, breaker)
+        if span:
+            start, end, score = span
+            candidates.append((end - start, score, start, end, entry))
+
+    # Longer span first, then higher score, then earlier.
     candidates.sort(key=lambda c: (-c[0], -c[1], c[2]))
 
-    used_indices: set[int] = set()
-    matches: list[LexiconMatch] = []
-
-    for w, score, start, end, entry in candidates:
-        if any(idx in used_indices for idx in range(start, end)):
+    taken: set[int] = set()
+    chosen: list[tuple[int, int, float, Entry]] = []
+    seen_concepts: set[str] = set()
+    for length, score, start, end, entry in candidates:
+        cells = set(range(start, end))
+        if taken & cells or entry.concept in seen_concepts:
             continue
-        used_indices.update(range(start, end))
+        taken |= cells
+        seen_concepts.add(entry.concept)
+        chosen.append((start, end, score, entry))
 
-        orig_start, orig_end = norm.orig_span_for_token_range(start, end)
-        patient_words = norm.original[orig_start:orig_end]
-
-        primary_code = entry.meanings[0]["code"] if entry.meanings else entry.id
-        needs_follow_up = entry.follow_up is not None
-        label_en = _symptom_label(primary_code, symptoms)
-        if needs_follow_up and len(entry.meanings) > 1:
-            label_en = f"{label_en}?"
-
+    negs = negation_words(language)
+    matches: list[LexiconMatch] = []
+    for start, end, score, entry in chosen:
+        negated = False
+        if entry.negatable and negs:
+            # Look a couple of words either side, but not across a clause breaker.
+            near = []
+            for i in range(start - 1, max(0, start - NEGATION_REACH) - 1, -1):
+                if breaker[i]:
+                    break
+                near.append(i)
+            for i in range(end, min(len(tokens), end + NEGATION_REACH)):
+                if breaker[i]:
+                    break
+                near.append(i)
+            # A negation word that belongs to another match is part of that symptom, not ours.
+            owned = {i for s, e, _, _ in chosen for i in range(s, e)}
+            negated = any(tokens[i] in negs and i not in owned for i in near)
+        o_start, o_end = norm.orig_span_for_token_range(start, end)
+        concept = concepts[entry.concept]
         matches.append(
             LexiconMatch(
-                phrase_id=entry.id,
-                patient_words=patient_words,
-                span=(orig_start, orig_end),
+                concept_id=entry.concept,
+                label_en=concept.label_en,
+                may_mean=tuple(may_mean_labels(entry.concept)),
+                patient_words=norm.original[o_start:o_end],
+                span=(o_start, o_end),
                 token_span=(start, end),
-                symptom_code=primary_code,
-                label_en=label_en,
-                needs_follow_up=needs_follow_up,
+                negated=negated,
                 verified=entry.verified,
-                score=score,
+                score=round(score, 1),
             )
         )
-
     matches.sort(key=lambda m: m.span[0])
     return matches

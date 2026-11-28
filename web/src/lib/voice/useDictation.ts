@@ -1,52 +1,56 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isBrowserSttSupported, startBrowserStt, type BrowserSttHandle } from "./browserStt";
+import { useConfig } from "@/lib/useConfig";
+import { micAvailable, transcribe, type SttLanguage } from "./stt";
+import { startWavRecorder, type WavRecorderHandle } from "./wavRecorder";
 
-/** Short dictation into a text field with the browser's recogniser. */
-export function useDictation(lang: string, onText: (text: string) => void) {
+/** Short dictation into a text field: record, send to /api/stt, hand the text to `onText`. */
+export function useDictation(language: SttLanguage, onText: (text: string) => void) {
+  const { data: config } = useConfig();
+  const voiceOn = config?.voice === true;
+  const supported = voiceOn && micAvailable();
+
   const [listening, setListening] = useState(false);
-  const [interim, setInterim] = useState("");
+  const [transcribing, setTranscribing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const handleRef = useRef<BrowserSttHandle | null>(null);
+  const handleRef = useRef<WavRecorderHandle | null>(null);
   const onTextRef = useRef(onText);
   onTextRef.current = onText;
-  const supported = isBrowserSttSupported();
+  const languageRef = useRef(language);
+  languageRef.current = language;
 
   const stop = useCallback(() => {
-    handleRef.current?.stop();
+    const handle = handleRef.current;
     handleRef.current = null;
     setListening(false);
-    setInterim("");
+    if (!handle) return;
+    setTranscribing(true);
+    void (async () => {
+      try {
+        const { text } = await transcribe(await handle.stop(), languageRef.current);
+        if (text.trim()) onTextRef.current(text.trim());
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "stt-failed");
+      } finally {
+        setTranscribing(false);
+      }
+    })();
   }, []);
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     setError(null);
-    handleRef.current?.stop();
-    const handle = startBrowserStt({
-      lang,
-      continuous: true,
-      onInterim: (t) => setInterim(t),
-      onFinal: (t) => {
-        setInterim("");
-        onTextRef.current(t);
-      },
-      onError: (e) => {
-        if (e !== "no-speech" && e !== "aborted") setError(e);
-        setListening(false);
-      },
-      onEnd: () => {
-        setListening(false);
-        setInterim("");
-      },
-    });
-    if (handle) {
-      handleRef.current = handle;
+    if (!supported) return;
+    handleRef.current?.cancel();
+    try {
+      handleRef.current = await startWavRecorder();
       setListening(true);
+    } catch (err) {
+      setError(err instanceof Error && err.name === "NotAllowedError" ? "not-allowed" : "start-failed");
     }
-  }, [lang]);
+  }, [supported]);
 
-  const toggle = useCallback(() => (listening ? stop() : start()), [listening, start, stop]);
+  const toggle = useCallback(() => (listening ? stop() : void start()), [listening, start, stop]);
 
-  useEffect(() => () => handleRef.current?.stop(), []);
+  useEffect(() => () => handleRef.current?.cancel(), []);
 
-  return { supported, listening, interim, error, start, stop, toggle };
+  return { voiceOn, supported, listening, transcribing, error, start, stop, toggle };
 }

@@ -1,0 +1,28 @@
+{"id": "hr-01", "language": "hr", "sentence": "म्हारी छाती में घणा दर्द सै", "expected": ["chest_pain"]}
+{"id": "hr-02", "language": "hr", "sentence": "मन्ने तीन दिन तै ताप सै", "expected": ["fever"]}
+{"id": "hr-03", "language": "hr", "sentence": "ताप कोनी सै", "denied": ["fever"]}
+{"id": "hr-04", "language": "hr", "sentence": "खांसी कोनी सै", "denied": ["cough"]}
+{"id": "hr-05", "language": "hr", "sentence": "जी उचटता पड़ा है", "expected": ["jee_uchatna"]}
+{"id": "hr-06", "language": "hr", "sentence": "कदे माथा भन्ना आवे सै", "expected": ["matha_bhannana"]}
+{"id": "hr-07", "language": "hr", "sentence": "चक्कर आवे सै", "expected": ["dizziness"]}
+{"id": "hr-08", "language": "hr", "sentence": "जी घबरावे सै", "expected": ["jee_ghabrana"]}
+{"id": "hr-09", "language": "hr", "sentence": "आखा के आगे अंधेरा छा जावे सै", "expected": ["near_fainting"]}
+{"id": "hr-10", "language": "hr", "sentence": "पेट में मरोड़ उठे सै", "expected": ["abdominal_cramps"]}
+{"id": "hr-11", "language": "hr", "sentence": "बदन टूट रया सै", "expected": ["body_aches"]}
+{"id": "hr-12", "language": "hr", "sentence": "साँस फूले सै", "expected": ["breathlessness"]}
+{"id": "hr-13", "language": "hr", "sentence": "घणी कमजोरी सै", "expected": ["weakness"]}
+{"id": "hr-14", "language": "hr", "sentence": "सिर दरद घणा सै", "expected": ["headache"]}
+{"id": "hr-15", "language": "hr", "sentence": "पेट दुखे सै", "expected": ["abdominal_pain"]}
+{"id": "hr-16", "language": "hr", "sentence": "कान दुखे सै", "expected": ["ear_pain"]}
+{"id": "hr-17", "language": "hr", "sentence": "आंख दुखे सै", "expected": ["eye_pain"]}
+{"id": "hr-18", "language": "hr", "sentence": "भूख कोनी लगती", "expected": ["loss_of_appetite"]}
+{"id": "hr-19", "language": "hr", "sentence": "नींद कोनी आती", "expected": ["insomnia"]}
+{"id": "hr-20", "language": "hr", "sentence": "उल्टी आवे सै", "expected": ["vomiting"]}
+{"id": "hr-21", "language": "hr", "sentence": "दस्त लाग रे सैं", "expected": ["diarrhoea"]}
+{"id": "hr-22", "language": "hr", "sentence": "कमर दुखे सै", "expected": ["back_pain"]}
+{"id": "hr-23", "language": "hr", "sentence": "घुटने दुखे सै", "expected": ["joint_pain"]}
+{"id": "hr-24", "language": "hr", "sentence": "बेहोश हो ग्या था", "expected": ["fainting"]}
+{"id": "hr-25", "language": "hr", "sentence": "मुंह टेढ़ा हो रया सै", "expected": ["one_sided_weakness"]}
+{"id": "hr-26", "language": "hr", "sentence": "बदन गरम सै", "expected": ["fever"]}
+{"id": "hr-27", "language": "hr", "sentence": "छाती में जलन सै", "expected": ["chest_burning"]}
+{"id": "hr-28", "language": "hr", "sentence": "जी मिचलावे सै", "expected": ["nausea"]}

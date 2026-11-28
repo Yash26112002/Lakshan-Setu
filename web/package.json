@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource/mukta": "^5.3.0",
+    "@fontsource/noto-sans-gurmukhi": "^5.3.0",
     "@fontsource/tiro-devanagari-hindi": "^5.3.0",
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-slot": "^1.1.1",

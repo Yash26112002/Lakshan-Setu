@@ -1,0 +1,1065 @@
+[
+ {
+  "concept": "chest_burning",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਹੱਡੀ"
+   ],
+   [
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "phlegm",
+  "slots": [
+   [
+    "ਕਫ",
+    "ਬਾਹਰ",
+    "ਝਾਗ",
+    "ਝਾਗਦਾਰ",
+    "ਯੁਕਤ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pressure",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਹੱਡੀ"
+   ],
+   [
+    "ਦਬਾਅ",
+    "ਜਕੜਨ",
+    "ਭਾਰੀ",
+    "ਆਵਾਜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_discomfort",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਮੁਸਕਲ",
+    "ਅਸੁਵਿਧਾ",
+    "ਬੇਅਰਾਮੀ",
+    "ਬੇਚੈਨੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_swelling",
+  "slots": [
+   [
+    "ਗਲ",
+    "ਨਿਗਲਣ",
+    "ਗਲੇ"
+   ],
+   [
+    "ਸੋਜਸ",
+    "ਸੋਜ",
+    "ਪਹਿਲੀ",
+    "ਡਿਗਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pain",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਹੱਡੀ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "acidity",
+  "slots": [
+   [
+    "ਐਸਿਡ",
+    "ਰਿਫਲੱਕਸ",
+    "ਐਸਿਡਿਟੀ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "vomiting",
+  "slots": [
+   [
+    "ਉਲਟੀ",
+    "ਬਿਮਾਰ",
+    "ਉਲਟੀਆਂ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_discomfort",
+  "slots": [
+   [
+    "ਗਲ",
+    "ਨਿਗਲਣ",
+    "ਗਲੇ"
+   ],
+   [
+    "ਮੁਸਕਲ",
+    "ਅਸੁਵਿਧਾ",
+    "ਬੇਅਰਾਮੀ",
+    "ਬੇਚੈਨੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ਬੁਖਾਰ",
+    "ਠੰਡ",
+    "ਠੰਢ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "weakness",
+  "slots": [
+   [
+    "ਥੱਕਾਈ",
+    "ਥਦਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "loss_of_appetite",
+  "slots": [
+   [
+    "ਭੁੱਖ",
+    "ਗਈ",
+    "ਚੰਗੀ",
+    "ਖਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "ਲੰਬਾਗੋ",
+    "ਘੱਟਰ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blood_in_stool",
+  "slots": [
+   [
+    "ਮਲ",
+    "ਟੱਟੀ",
+    "ਕਾਲਾ",
+    "ਦਾਲੈ",
+    "ਖੂਨੀ"
+   ],
+   [
+    "ਖੂਨ",
+    "ਦਿੱਸਦਾ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "cough",
+  "slots": [
+   [
+    "ਖੰਘ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "ਫੁੱਲਣ",
+    "ਫੁੱਲ",
+    "ਫੁੱਲਣਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nasal_block",
+  "slots": [
+   [
+    "ਨੱਕ"
+   ],
+   [
+    "ਬੰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_bleeding",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਖੂਨ",
+    "ਦਿੱਸਦਾ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "altered_bowel_habit",
+  "slots": [
+   [
+    "ਮਲ",
+    "ਟੱਟੀ",
+    "ਕਾਲਾ",
+    "ਦਾਲੈ",
+    "ਖੂਨੀ"
+   ],
+   [
+    "ਤਿਆਗ",
+    "ਬਦਲਾਵ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_burning",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_burning",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_burning",
+  "slots": [
+   [
+    "ਗਲ",
+    "ਨਿਗਲਣ",
+    "ਗਲੇ"
+   ],
+   [
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "skin_burning",
+  "slots": [
+   [
+    "ਚਮੜੀ"
+   ],
+   [
+    "ਸਾੜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_change",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਤਿਆਗ",
+    "ਬਦਲਾਵ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "breathlessness",
+  "slots": [
+   [
+    "ਸਾਹ",
+    "ਲੈਣ",
+    "ਲੈ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "diarrhoea",
+  "slots": [
+   [
+    "ਦਸਤ",
+    "ਗਏ",
+    "ਪਤਲਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "ਸਿਰਦਰਦ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "ਮੰਦਿ",
+    "ਸਵੇਰ",
+    "ਕੱਚਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_discharge",
+  "slots": [
+   [
+    "ਦਾਨ",
+    "ਕੰਨ"
+   ],
+   [
+    "ਰਿੱਸਾਵ",
+    "ਪੱਸ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sneezing",
+  "slots": [
+   [
+    "ਛੀਂਕ",
+    "ਛਿੱਕ",
+    "ਛਿੱਕਾਂ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_discharge",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਰਿੱਸਾਵ",
+    "ਪੱਸ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "ਚੱਕਰ",
+    "ਆਉਂਦੇ",
+    "ਰਹੇ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blurred_vision",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਦੋਹਰਾ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_discomfort",
+  "slots": [
+   [
+    "ਦਾਨ",
+    "ਕੰਨ"
+   ],
+   [
+    "ਮੁਸਕਲ",
+    "ਅਸੁਵਿਧਾ",
+    "ਬੇਅਰਾਮੀ",
+    "ਬੇਚੈਨੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_pain",
+  "slots": [
+   [
+    "ਦਾਨ",
+    "ਕੰਨ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_swelling",
+  "slots": [
+   [
+    "ਦਾਨ",
+    "ਕੰਨ"
+   ],
+   [
+    "ਸੋਜਸ",
+    "ਸੋਜ",
+    "ਪਹਿਲੀ",
+    "ਡਿਗਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "ਗੈਸ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_pain",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_swelling",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਸੋਜਸ",
+    "ਸੋਜ",
+    "ਪਹਿਲੀ",
+    "ਡਿਗਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_change",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਤਿਆਗ",
+    "ਬਦਲਾਵ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "altered_urine",
+  "slots": [
+   [
+    "ਪਿਸਾਬ"
+   ],
+   [
+    "ਤਿਆਗ",
+    "ਬਦਲਾਵ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "ਹੱਥ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_pressure",
+  "slots": [
+   [
+    "ਗਲ",
+    "ਨਿਗਲਣ",
+    "ਗਲੇ"
+   ],
+   [
+    "ਦਬਾਅ",
+    "ਜਕੜਨ",
+    "ਭਾਰੀ",
+    "ਆਵਾਜ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "insomnia",
+  "slots": [
+   [
+    "ਨੀਂਦ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "itching",
+  "slots": [
+   [
+    "ਖਾਰਸ",
+    "ਖੁਜਲੀ",
+    "ਖਰਜ",
+    "ਮਾਸਪੇਸੀਆਂ",
+    "ਟਿਵਚ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_discomfort",
+  "slots": [
+   [
+    "ਅੱਖਾਂ",
+    "ਨਜਰ",
+    "ਅੱਖ"
+   ],
+   [
+    "ਮੁਸਕਲ",
+    "ਅਸੁਵਿਧਾ",
+    "ਬੇਅਰਾਮੀ",
+    "ਬੇਚੈਨੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_itching",
+  "slots": [
+   [
+    "ਖਾਰਸ",
+    "ਖੁਜਲੀ",
+    "ਖਰਜ",
+    "ਮਾਸਪੇਸੀਆਂ",
+    "ਟਿਵਚ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_itching",
+  "slots": [
+   [
+    "ਖਾਰਸ",
+    "ਖੁਜਲੀ",
+    "ਖਰਜ",
+    "ਮਾਸਪੇਸੀਆਂ",
+    "ਟਿਵਚ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "skin_itching",
+  "slots": [
+   [
+    "ਖਾਰਸ",
+    "ਖੁਜਲੀ",
+    "ਖਰਜ",
+    "ਮਾਸਪੇਸੀਆਂ",
+    "ਟਿਵਚ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_itching",
+  "slots": [
+   [
+    "ਖਾਰਸ",
+    "ਖੁਜਲੀ",
+    "ਖਰਜ",
+    "ਮਾਸਪੇਸੀਆਂ",
+    "ਟਿਵਚ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stool_discharge",
+  "slots": [
+   [
+    "ਮਲ",
+    "ਟੱਟੀ",
+    "ਕਾਲਾ",
+    "ਦਾਲੈ",
+    "ਖੂਨੀ"
+   ],
+   [
+    "ਰਿੱਸਾਵ",
+    "ਪੱਸ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sweating",
+  "slots": [
+   [
+    "ਪਸੀਨਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nosebleed",
+  "slots": [
+   [
+    "ਨੱਕ"
+   ],
+   [
+    "ਖੂਨ",
+    "ਦਿੱਸਦਾ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sore_throat",
+  "slots": [
+   [
+    "ਗਲ",
+    "ਨਿਗਲਣ",
+    "ਗਲੇ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "burning_urination",
+  "slots": [
+   [
+    "ਪਿਸਾਬ"
+   ],
+   [
+    "ਦਰਦ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "palpitations",
+  "slots": [
+   [
+    "ਧੜਕਨ",
+    "ਦਿਲ",
+    "ਧੜਕਣ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "ਵਗਦਾ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_swelling",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਸੋਜਸ",
+    "ਸੋਜ",
+    "ਪਹਿਲੀ",
+    "ਡਿਗਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_discomfort",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਹੱਡੀ"
+   ],
+   [
+    "ਮੁਸਕਲ",
+    "ਅਸੁਵਿਧਾ",
+    "ਬੇਅਰਾਮੀ",
+    "ਬੇਚੈਨੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_discharge",
+  "slots": [
+   [
+    "ਪੇਟ"
+   ],
+   [
+    "ਰਿੱਸਾਵ",
+    "ਪੱਸ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_swelling",
+  "slots": [
+   [
+    "ਛਾਤੀ",
+    "ਹੱਡੀ"
+   ],
+   [
+    "ਸੋਜਸ",
+    "ਸੋਜ",
+    "ਪਹਿਲੀ",
+    "ਡਿਗਰੀ"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ }
+]

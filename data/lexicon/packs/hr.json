@@ -1,0 +1,189 @@
+[
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ताप",
+    "taap"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "बदन",
+    "शरीर"
+   ],
+   [
+    "गरम",
+    "गर्म",
+    "तपे",
+    "तपता",
+    "तपै"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "jee_uchatna",
+  "slots": [
+   [
+    "जी",
+    "जि",
+    "jee",
+    "ji"
+   ],
+   [
+    "उचटना",
+    "उचटता",
+    "उचट",
+    "उचटे",
+    "उचटती",
+    "uchatna",
+    "uchat"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "jee_uchatna",
+  "slots": [
+   [
+    "खान",
+    "खाने",
+    "खाणे"
+   ],
+   [
+    "जी",
+    "मन"
+   ],
+   [
+    "ना",
+    "नहीं",
+    "नी",
+    "कोनी"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": false,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "matha_bhannana",
+  "slots": [
+   [
+    "माथा",
+    "सिर",
+    "माथे",
+    "matha"
+   ],
+   [
+    "भन्नाना",
+    "भन्ना",
+    "भन्नावे",
+    "भन्नाता",
+    "bhannana",
+    "bhanna"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "near_fainting",
+  "slots": [
+   [
+    "अंधेरा",
+    "अँधेरा",
+    "अंधेरे",
+    "andhera"
+   ],
+   [
+    "आखा",
+    "आँखों",
+    "आंखों",
+    "आंख",
+    "आंखें",
+    "छा",
+    "आ",
+    "जावे",
+    "जाना",
+    "जाता",
+    "chha"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "गोड्डे",
+    "गोड्डा",
+    "गोड्डों",
+    "गोडे",
+    "गोडा",
+    "गोड"
+   ],
+   [
+    "दर्द",
+    "दरद",
+    "दुखे",
+    "दुखता",
+    "दुखती",
+    "दुखना",
+    "दुख",
+    "पीड़ा"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "कमर"
+   ],
+   [
+    "टूट",
+    "टूटे",
+    "टूटना",
+    "टूटण",
+    "टूटती",
+    "टूटता"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual"
+ }
+]
