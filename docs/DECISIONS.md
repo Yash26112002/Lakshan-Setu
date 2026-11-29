@@ -268,3 +268,12 @@ The production deployment itself (see "Before going live" in `docs/SECURITY_AUDI
 
 `/api/eval` read only `var/eval.json`. `var/` is git-ignored and kept out of the image on purpose (it holds the SQLite file, the signing key and backups), so a fresh deployment answered 404 and the home page's "See the accuracy report" link led to an error. The report now also ships as `data/eval/eval_report.json` (committed, and inside the image with the rest of `data/`); the page uses a fresh `var/eval.json` when there is one and the shipped copy otherwise. `run_eval.py --publish` refreshes it. A test fails when the shipped copy no longer matches what the matcher produces, so the page cannot quietly show old numbers. The report contains only the evaluation sentences already in `data/eval/` and the scores; a test checks it holds no paths, addresses or secret-like words.
 
+## Nothing reaches the doctor before "send to doctor"
+
+- **First visit.** Each line the patient speaks or types is only previewed (`POST /api/sessions/{id}/utterances/preview`): the kiosk still highlights the symptoms, shows the medicine notice and says "ठीक है, और कुछ?", but nothing is saved and the doctor sees nothing. The kiosk keeps the lines, and the green button sends them all with `POST /api/sessions/{id}/finish` (`{"lines": [{text, source, english_gist}]}`), saved in one transaction together with the visit joining the queue. Spoken lines bring their English from speech-to-text; typed ones are translated when they are sent.
+- **Saying "बस"** no longer sends the visit: only the button does.
+- **Answering a question.** Tapping Yes / No (or a choice) selects it; speaking or typing fills "your answer" (several pieces add up, and Clear starts again). The two replace each other. The answer goes only when the patient presses **send to doctor**. The kiosk says once per question "जवाब भेजने के लिए हरा बटन दबाइए", for a patient who cannot read the screen.
+- **Adding more while waiting** works the same way: the lines wait on the kiosk for the green button.
+- If sending fails, everything stays on the kiosk and pressing the button again sends it.
+- `POST /api/sessions/{id}/utterances` (save one line now) is kept for older kiosks and the tests; the kiosk no longer calls it.
+

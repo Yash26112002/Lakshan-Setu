@@ -149,7 +149,7 @@ export default function DoctorDashboard() {
             <h2 id="s-head" className="text-[20px] font-bold text-ink">
               Still speaking at the kiosk <span className="tabular font-semibold text-ink-faint">{speaking.length}</span>
             </h2>
-            <p className="mt-1 text-[15px] text-ink-muted">You can open them early; what they say appears as they say it.</p>
+            <p className="mt-1 text-[15px] text-ink-muted">You can open them early; what they say reaches you when they press “send to doctor”.</p>
             <ul className="mt-4 flex flex-col gap-2.5 opacity-90">
               {speaking.map((e) => (
                 <QueueRow key={e.id} e={e} />

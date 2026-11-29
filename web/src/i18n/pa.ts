@@ -64,7 +64,8 @@ export const pa: Strings = {
     replay: "ਫਿਰ ਸੁਣੋ", // TODO verify
     typeToggleAria: "ਲਿਖ ਕੇ ਦੱਸੋ", // TODO verify
     sendToDoctor: "ਡਾਕਟਰ ਨੂੰ ਭੇਜੋ", // TODO verify
-    sendHint: "ਕੁਝ ਬੋਲਣ ਤੋਂ ਬਾਅਦ ਇਹ ਬਟਨ ਚਾਲੂ ਹੋਵੇਗਾ। ਬੋਲ ਕੇ “ਬੱਸ” ਕਹਿਣ ਨਾਲ ਵੀ ਭੇਜ ਦਿੱਤਾ ਜਾਵੇਗਾ।", // TODO verify
+    sendHint: "ਕੁਝ ਬੋਲਣ ਤੋਂ ਬਾਅਦ ਇਹ ਬਟਨ ਚਾਲੂ ਹੋਵੇਗਾ। ਤੁਹਾਡੀ ਗੱਲ ਇਹ ਬਟਨ ਦਬਾਉਣ 'ਤੇ ਹੀ ਡਾਕਟਰ ਤੱਕ ਜਾਵੇਗੀ।", // TODO verify
+    notSentYet: "ਹਾਲੇ ਡਾਕਟਰ ਨੂੰ ਨਹੀਂ ਗਿਆ। ਭੇਜਣ ਲਈ ਹਰਾ ਬਟਨ ਦਬਾਓ।", // TODO verify
   },
   waiting: {
     reading: "ਡਾਕਟਰ ਸਾਹਿਬ ਤੁਹਾਡੀ ਗੱਲ ਪੜ੍ਹ ਰਹੇ ਹਨ", // TODO verify
@@ -87,6 +88,9 @@ export const pa: Strings = {
     answerLabel: "ਮਾਈਕ ਦਬਾ ਕੇ ਜਵਾਬ ਬੋਲੋ", // TODO verify
     chooseAnswer: "ਜਵਾਬ ਚੁਣੋ", // TODO verify
     orSpeak: "ਜਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਜਵਾਬ ਬੋਲੋ", // TODO verify
+    yourAnswer: "ਤੁਹਾਡਾ ਜਵਾਬ", // TODO verify
+    clear: "ਮਿਟਾਓ", // TODO verify
+    pressSend: "ਜਵਾਬ ਭੇਜਣ ਲਈ ਹਰਾ ਬਟਨ ਦਬਾਓ।", // TODO verify
   },
   done: {
     thanks: (name: string): string =>

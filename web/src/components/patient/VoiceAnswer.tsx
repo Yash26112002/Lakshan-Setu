@@ -6,7 +6,8 @@ import { En, useEn, useLanguage, useT } from "@/i18n";
 import { useVoice } from "@/lib/voice/useVoice";
 import { cn } from "@/lib/utils";
 
-/** Answer by speaking (one sentence) or by typing. Calls onSubmit once per answer. */
+/** Answer by speaking (one sentence) or by typing. Calls onSubmit once per answer, with the English gist
+ *  speech-to-text made for a spoken one. */
 export function VoiceAnswer({
   onSubmit,
   disabled,
@@ -15,7 +16,7 @@ export function VoiceAnswer({
   label,
   labelEn,
 }: {
-  onSubmit: (text: string, source: "sarvam" | "typed") => void;
+  onSubmit: (text: string, source: "sarvam" | "typed", englishGist?: string) => void;
   disabled?: boolean;
   big?: boolean;
   autoStart?: boolean;
@@ -34,9 +35,9 @@ export function VoiceAnswer({
 
   const { supported, listening, transcribing, error, startListening, stopListening, toggleListening } = useVoice({
     language: lang,
-    onFinalTranscript: (text, source) => {
+    onFinalTranscript: (text, source, englishGist) => {
       stopListening();
-      onSubmitRef.current(text, source);
+      onSubmitRef.current(text, source, englishGist);
     },
   });
 

@@ -304,6 +304,41 @@ def test_custom_advice_for_a_punjabi_patient_falls_back_to_english_on_the_pdf(cl
     assert "Walk for 20 minutes" in text      # no key -> no Punjabi, so English instead of Devanagari boxes
 
 
+def test_long_advice_wraps_in_its_own_column_on_the_pdf(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A doctor's own advice can be long. The patient's language wraps in the left column (20-105 mm) and the English
+    in the right one (108-195 mm). They used to be single lines, so a long one ran into the other."""
+    import fitz  # PyMuPDF (test-only)
+
+    import app.providers.translate as tr
+
+    advice_en = "Take rest and avoid heavy lifting because it can cause you to vomit in the future"
+    advice_hi = "आराम करें और भारी उठाने से बचें क्योंकि इससे भविष्य में आपको उल्टी हो सकती है।"
+
+    async def fake_translate(text: str, source: str, target: str) -> str | None:
+        return advice_hi if (text, target) == (advice_en, "hi-IN") else None
+
+    monkeypatch.setattr(tr, "translate", fake_translate)
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    sent = client.post(
+        f"/api/sessions/{sid}/rx/approve", json={"items": [], "advice_codes": ["rest"], "custom_advice_en": advice_en},
+        headers=doc,
+    )
+    assert sent.status_code == 200, sent.text
+    page = fitz.open(stream=client.get(f"/api/sessions/{sid}/prescription.pdf").content, filetype="pdf")[0]
+    mm = 72 / 25.4
+    below = page.search_for("Advice")[0].y1
+    spans = [
+        s for b in page.get_text("dict")["blocks"] for line in b.get("lines", []) for s in line["spans"]
+        if s["bbox"][1] > below and s["text"].strip()
+    ]
+    devanagari = [s for s in spans if any("ऀ" <= ch <= "ॿ" for ch in s["text"])]
+    english = [s for s in spans if s["text"].strip().split()[0] in advice_en.split()]
+    assert len(devanagari) >= 2 and len(english) >= 2      # both texts wrapped onto a second line
+    assert all(s["bbox"][2] <= 105.5 * mm for s in devanagari)
+    assert all(107.5 * mm <= s["bbox"][0] and s["bbox"][2] <= 195.5 * mm for s in english)
+
+
 def test_every_template_has_punjabi_text() -> None:
     import json
 
@@ -525,3 +560,64 @@ def test_a_visit_with_a_prescription_cannot_be_closed_again(client: TestClient) 
     assert client.post(f"/api/sessions/{sid}/rx/approve", json={"items": [item]}, headers=doc).status_code == 200
     assert client.post(f"/api/doctor/sessions/{sid}/close", headers=doc).status_code == 409
     assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "done"
+
+
+# ── Nothing reaches the doctor until the patient presses "send to doctor" ─────
+
+def test_preview_shows_symptoms_but_saves_nothing(client: TestClient) -> None:
+    """While the patient speaks, the kiosk only previews each line: highlights, the medicine notice, a short reply.
+    The doctor sees nothing, and "बस" does not send the visit: only the button does."""
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    fever = client.post(f"/api/sessions/{sid}/utterances/preview", json={"text": "दो दिन से बुखार है"}).json()
+    assert any("बुखार" in m["patient_words"] for m in fever["matches"]) and fever["say"] == "ठीक है, और कुछ?"
+    medicine = client.post(f"/api/sessions/{sid}/utterances/preview", json={"text": "दवा बताइए"}).json()
+    assert medicine["medicine_request"] is True
+    done = client.post(f"/api/sessions/{sid}/utterances/preview", json={"text": "बस"}).json()
+    assert done["finished"] is False
+
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["transcript"] == [] and hist["findings"] == [] and hist["asked_for_medicine"] is False
+    assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "intake"
+    # Like every patient-side call, it needs the visit's secret.
+    assert client.post(
+        f"/api/sessions/{sid}/utterances/preview", json={"text": "बुखार है"}, headers={"X-Visit-Token": "wrong"}
+    ).status_code == 404
+
+
+def test_send_to_doctor_delivers_the_kept_lines_together(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.routers import sessions as sessions_router
+
+    async def fake_translate(text: str, source: str, target: str) -> str | None:
+        return {"पेट में दर्द है, दवा बताइए": "Stomach pain, tell me a medicine"}.get(text)
+
+    monkeypatch.setattr(sessions_router, "translate", fake_translate)
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    sent = client.post(f"/api/sessions/{sid}/finish", json={"lines": [
+        {"text": "दो दिन से बुखार है", "source": "sarvam", "english_gist": "Fever for two days"},
+        {"text": "पेट में दर्द है, दवा बताइए", "source": "typed"},  # typed: no English yet
+        {"text": "  ", "source": "typed"},                          # empty lines are skipped
+    ]})
+    assert sent.status_code == 200, sent.text
+
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert [(t["text"], t["english_gist"]) for t in hist["transcript"]] == [
+        ("दो दिन से बुखार है", "Fever for two days"),
+        ("पेट में दर्द है, दवा बताइए", "Stomach pain, tell me a medicine"),
+    ]
+    assert {"Fever", "Abdominal pain"} <= {f["label_en"].rstrip("?") for f in hist["findings"]}
+    assert hist["asked_for_medicine"] is True
+    assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "waiting"
+
+
+def test_lines_added_while_waiting_wait_for_the_button_too(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    client.post(f"/api/sessions/{sid}/finish", json={"lines": [{"text": "सिर में दर्द है", "english_gist": "Headache"}]})
+    client.post(f"/api/doctor/sessions/{sid}/open", headers=doc)
+    # Later the patient adds a line and presses send again: it is added, and the visit stays with the doctor.
+    client.post(f"/api/sessions/{sid}/finish", json={"lines": [{"text": "बस, और कुछ नहीं", "english_gist": "That's all"}]})
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert [t["text"] for t in hist["transcript"]] == ["सिर में दर्द है", "बस, और कुछ नहीं"]
+    assert hist["session"]["status"] == "in_consult"

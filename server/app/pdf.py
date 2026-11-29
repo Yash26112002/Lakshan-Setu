@@ -26,6 +26,10 @@ LINE = (214, 219, 233)
 MARIGOLD = (242, 162, 12)
 SOFT = (243, 245, 250)
 
+# Advice: the patient's language from 20 to 105 mm, English from 108 to 195 mm (after the bullet at 15 mm).
+_ADVICE_LEFT_W = 85
+_ADVICE_RIGHT_W = 87
+
 # Words printed on the slip, per language. English stays beside the patient's language.
 _TEXT = {
     "hi": {
@@ -277,13 +281,29 @@ def build_prescription_pdf(
         pdf.ln(3)
         _label(pdf, t["advice"])
         for a in rx.advice:
+            regional = (getattr(a, lang) or a.en) if lang in ("pa", "mr") else a.hi
+            english = a.en if a.en != regional else ""
+            # Two columns that each wrap (a doctor's own advice can be long); the next item starts below the taller.
+            pdf.set_font(pdf.fam, "", 11)
+            left = pdf.multi_cell(_ADVICE_LEFT_W, 6, regional, align="L", dry_run=True, output="LINES")
+            pdf.set_font(pdf.fam, "", 9)
+            right = pdf.multi_cell(_ADVICE_RIGHT_W, 5, english, align="L", dry_run=True, output="LINES") if english else []
+            height = max(len(left) * 6, len(right) * 5)
+            if pdf.get_y() + height > pdf.page_break_trigger:
+                pdf.add_page()  # keep an item's two columns on one page
+            y = pdf.get_y()
             pdf.set_font(pdf.fam, "", 11)
             pdf.set_text_color(*INK)
+            pdf.set_xy(15, y)
             pdf.cell(5, 6, "•")
-            pdf.cell(85, 6, (getattr(a, lang) or a.en) if lang in ("pa", "mr") else a.hi)
-            pdf.set_font(pdf.fam, "", 9)
-            pdf.set_text_color(*MUTED)
-            pdf.cell(0, 6, a.en, new_x="LMARGIN", new_y="NEXT")
+            pdf.set_xy(20, y)
+            pdf.multi_cell(_ADVICE_LEFT_W, 6, regional, align="L")
+            if english:
+                pdf.set_font(pdf.fam, "", 9)
+                pdf.set_text_color(*MUTED)
+                pdf.set_xy(195 - _ADVICE_RIGHT_W, y + 0.5)  # 5 mm English lines, centred on the 6 mm regional ones
+                pdf.multi_cell(_ADVICE_RIGHT_W, 5, english, align="L")
+            pdf.set_xy(15, y + height + 1)
         if rx.notes_en:
             pdf.set_font(pdf.fam, "", 10)
             pdf.set_text_color(*INK)

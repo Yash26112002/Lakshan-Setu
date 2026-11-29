@@ -146,7 +146,7 @@ Current results: **0 false symptoms on everyday sentences in all four languages;
 `POST /api/sessions/{id}/utterances` stores the utterance and runs `server/app/pipeline/run.py` (section 5). It records the symptoms found, any "that's all" or "tell me a medicine" intent, and returns a short reply in the patient's language (for example *"ਠੀਕ ਹੈ, ਹੋਰ ਕੁਝ?"*).
 
 ### Step 4: send to the doctor
-The patient presses **Send to doctor**, or says "बस" / "ਬੱਸ" / "बस इतना ही बताना है". The visit changes from `intake` to `waiting` and gets a `submitted_at` time. The patient then sees their queue position ("N patients before you").
+The patient presses **Send to doctor**. Until then the kiosk keeps what they said (each line is only previewed, for the highlights) and the doctor sees nothing; saying "बस" does not send. The lines are saved together with the visit joining the queue. The visit changes from `intake` to `waiting` and gets a `submitted_at` time. The patient then sees their queue position ("N patients before you").
 
 If the patient asks for medicine ("दवा बता दो"), the app only says *the doctor will decide* and tells the doctor they asked.
 
@@ -220,7 +220,7 @@ Sending the prescription (`POST /api/sessions/{id}/rx/approve`) is the **only wa
 Tables (PostgreSQL in Docker, SQLite without it; SQLModel): `Doctor`, `AuthToken`, `Session` (the patient visit), `Utterance`, `Finding`, `DoctorQuestion`, `Prescription`. A tiny forward-only migration adds new columns to older databases, so upgrading never needs a fresh file.
 
 ```
-intake  --(patient sends / says "बस")-->  waiting  --(doctor opens)-->  in_consult
+intake  --(patient presses send)-->  waiting  --(doctor opens)-->  in_consult
                                                                             |
                                                       (doctor sends the prescription)
                                                                             v

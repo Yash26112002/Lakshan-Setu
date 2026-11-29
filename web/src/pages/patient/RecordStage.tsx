@@ -13,6 +13,8 @@ import { useVoice } from "@/lib/voice/useVoice";
 import type { Speaker } from "./PatientApp";
 
 type Source = "sarvam" | "typed";
+/** A line the patient said. It stays on the kiosk until "send to doctor": the doctor sees nothing before that. */
+type KeptLine = TranscriptLine & { source: Source; english_gist?: string };
 
 export function RecordStage({
   visit,
@@ -27,7 +29,7 @@ export function RecordStage({
   const en = useEn();
   const { on: helpOn } = useEnglishHelp();
   const { lang, htmlLang } = useLanguage();
-  const [lines, setLines] = useState<TranscriptLine[]>([]);
+  const [lines, setLines] = useState<KeptLine[]>([]);
   const [chips, setChips] = useState<MatchResult[]>([]);
   const [medicineNotice, setMedicineNotice] = useState(false);
   const [processing, setProcessing] = useState(false);
@@ -74,24 +76,25 @@ export function RecordStage({
     if (!voice.supported || voice.error === "not-allowed") setShowTyped(true);
   }, [voice.supported, voice.error]);
 
-  const sendToDoctor = useCallback(
-    async (alreadySubmitted = false) => {
-      submittedRef.current = true;
-      voice.stopListening();
-      setSending(true);
-      try {
-        if (!alreadySubmitted) await api.post<FinishResponse>(`/sessions/${visit.id}/finish`);
-        await speaker.say(t.record.sent);
-        onSubmitted();
-      } catch {
-        submittedRef.current = false;
-        setServerError(t.record.sendError);
-      } finally {
-        setSending(false);
-      }
-    },
-    [onSubmitted, speaker, t, visit.id, voice]
-  );
+  // Everything the patient said reaches the doctor here, all together, and only when they press the button.
+  const sendToDoctor = useCallback(async () => {
+    submittedRef.current = true;
+    voice.stopListening();
+    setSending(true);
+    setServerError(null);
+    try {
+      await api.post<FinishResponse>(`/sessions/${visit.id}/finish`, {
+        lines: lines.map(({ text, source, english_gist }) => ({ text, source, english_gist })),
+      });
+      await speaker.say(t.record.sent);
+      onSubmitted();
+    } catch {
+      submittedRef.current = false; // the lines are still here: pressing the button again sends them
+      setServerError(t.record.sendError);
+    } finally {
+      setSending(false);
+    }
+  }, [lines, onSubmitted, speaker, t, visit.id, voice]);
 
   const handleText = useCallback(
     async (text: string, source: Source = "sarvam", englishGist?: string) => {
@@ -100,20 +103,12 @@ export function RecordStage({
       setProcessing(true);
       setServerError(null);
       try {
-        const res = await api.post<TurnResult>(`/sessions/${visit.id}/utterances`, {
-          text: clean,
-          source,
-          english_gist: englishGist,
-        });
-        setLines((prev) => [...prev, { text: clean, matches: res.matches }]);
+        // Only a preview (highlights and a short reply): nothing is saved until "send to doctor".
+        const res = await api.post<TurnResult>(`/sessions/${visit.id}/utterances/preview`, { text: clean, source });
+        setLines((prev) => [...prev, { text: clean, matches: res.matches, source, english_gist: englishGist }]);
         const spoken = res.matches.filter((m) => !m.negated);
         if (spoken.length) setChips((prev) => [...prev, ...spoken]);
         if (res.medicine_request) setMedicineNotice(true);
-        // "बस" / "ਬੱਸ": the server already queued the visit.
-        if (res.finished) {
-          await sendToDoctor(true);
-          return;
-        }
         if (res.say) await say(res.say);
       } catch {
         setServerError(t.record.serverError);
@@ -121,7 +116,7 @@ export function RecordStage({
         setProcessing(false);
       }
     },
-    [say, sendToDoctor, t, visit.id]
+    [say, t, visit.id]
   );
   handleFinalRef.current = handleText;
 
@@ -293,12 +288,10 @@ export function RecordStage({
           </span>
         </Button>
       </div>
-      {lines.length === 0 && (
-        <p lang={htmlLang} className="-mt-3 text-right text-[16px] text-ink-faint">
-          {t.record.sendHint}
-          <En>{en.record.sendHint}</En>
-        </p>
-      )}
+      <p lang={htmlLang} className={cn("-mt-3 text-right text-[16px]", lines.length ? "font-semibold text-marigold-deep" : "text-ink-faint")}>
+        {lines.length ? t.record.notSentYet : t.record.sendHint}
+        <En className="font-normal">{lines.length ? en.record.notSentYet : en.record.sendHint}</En>
+      </p>
     </div>
   );
 }

@@ -61,6 +61,11 @@ class UtteranceRequest(BaseModel):
     english_gist: Optional[str] = Field(default=None, max_length=4000)
 
 
+class FinishRequest(BaseModel):
+    """What the patient said since the last "send to doctor", kept on the kiosk until the button was pressed."""
+    lines: list[UtteranceRequest] = Field(default_factory=list, max_length=50)
+
+
 class FinishResponse(BaseModel):
     token_no: int
     say: str
