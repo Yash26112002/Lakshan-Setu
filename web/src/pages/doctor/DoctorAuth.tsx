@@ -85,7 +85,7 @@ export default function DoctorAuth() {
           </p>
           <ul className="mt-8 flex max-w-[26rem] flex-col gap-4 text-[17px] text-white/85">
             <li>Patients arrive in your queue in the order they were sent, with their own words beside each symptom.</li>
-            <li>Ask a question in one tap. The patient hears it in Hindi or Punjabi and answers by voice.</li>
+            <li>Ask a question in one tap. The patient hears it in their own language and answers by voice.</li>
             <li>Write medicines as you normally would. The patient hears them read aloud and downloads a slip.</li>
           </ul>
         </div>

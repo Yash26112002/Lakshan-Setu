@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { PatientLang } from "@/lib/types";
 import { clockTime } from "@/lib/utils";
+import { htmlLangFor } from "@/i18n";
 
 interface TranscriptEntry {
   /** UTC timestamp (ISO 8601). */
@@ -49,7 +50,7 @@ export function TranscriptPanel({ transcript, language }: TranscriptPanelProps) 
                     {clockTime(t.at)}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div lang={language === "pa" ? "pa" : "hi"} className="font-devanagari text-ink leading-relaxed">
+                    <div lang={htmlLangFor(language ?? "hi")} className="font-devanagari text-ink leading-relaxed">
                       {t.text}
                     </div>
                     {t.english_gist && (

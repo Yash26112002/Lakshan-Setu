@@ -1,0 +1,30 @@
+{"id": "mr-01", "language": "mr", "sentence": "मला छातीत खूप दुखत आहे", "expected": ["chest_pain"]}
+{"id": "mr-02", "language": "mr", "sentence": "छातीत जळजळ होत आहे", "expected": ["chest_burning"]}
+{"id": "mr-03", "language": "mr", "sentence": "मला तीन दिवसांपासून ताप आहे", "expected": ["fever"]}
+{"id": "mr-04", "language": "mr", "sentence": "ताप नाही पण खोकला आहे", "expected": ["cough"], "denied": ["fever"]}
+{"id": "mr-05", "language": "mr", "sentence": "भूक लागत नाही", "expected": ["loss_of_appetite"]}
+{"id": "mr-06", "language": "mr", "sentence": "काल पासून डोके दुखत आहे", "expected": ["headache"]}
+{"id": "mr-07", "language": "mr", "sentence": "पोटात खूप दुखत आहे", "expected": ["abdominal_pain"]}
+{"id": "mr-08", "language": "mr", "sentence": "पोटात मुरडा येतो", "expected": ["abdominal_cramps"]}
+{"id": "mr-09", "language": "mr", "sentence": "बसमध्ये मला चक्कर येते", "expected": ["dizziness"]}
+{"id": "mr-10", "language": "mr", "sentence": "मला उलटी होत आहे", "expected": ["vomiting"]}
+{"id": "mr-11", "language": "mr", "sentence": "दोन दिवसांपासून जुलाब होत आहेत", "expected": ["diarrhoea"]}
+{"id": "mr-12", "language": "mr", "sentence": "खूप अशक्तपणा वाटतो", "expected": ["weakness"]}
+{"id": "mr-13", "language": "mr", "sentence": "डोळ्यात दुखते", "expected": ["eye_pain"]}
+{"id": "mr-14", "language": "mr", "sentence": "कानात दुखत आहे", "expected": ["ear_pain"]}
+{"id": "mr-15", "language": "mr", "sentence": "घशात खवखव आहे", "expected": ["sore_throat"]}
+{"id": "mr-16", "language": "mr", "sentence": "लघवी करताना जळजळ होते", "expected": ["burning_urination"]}
+{"id": "mr-17", "language": "mr", "sentence": "रात्री झोप येत नाही", "expected": ["insomnia"]}
+{"id": "mr-18", "language": "mr", "sentence": "दम लागतो", "expected": ["breathlessness"]}
+{"id": "mr-19", "language": "mr", "sentence": "जीव घाबरतो", "expected": ["jee_ghabrana"]}
+{"id": "mr-20", "language": "mr", "sentence": "छातीत धडधड होते", "expected": ["palpitations"]}
+{"id": "mr-21", "language": "mr", "sentence": "अंग दुखत आहे", "expected": ["body_aches"]}
+{"id": "mr-22", "language": "mr", "sentence": "कंबर दुखते", "expected": ["back_pain"]}
+{"id": "mr-23", "language": "mr", "sentence": "गुडघे दुखत आहेत", "expected": ["joint_pain"]}
+{"id": "mr-24", "language": "mr", "sentence": "खूप घाम येतो", "expected": ["sweating"]}
+{"id": "mr-25", "language": "mr", "sentence": "खोकला नाही पण सर्दी आहे", "expected": ["cold"], "denied": ["cough"]}
+{"id": "mr-26", "language": "mr", "sentence": "चक्कर येते आणि उलटी पण होते", "expected": ["dizziness", "vomiting"]}
+{"id": "mr-27", "language": "mr", "sentence": "हात सुन्न होतो", "expected": ["numbness"]}
+{"id": "mr-28", "language": "mr", "sentence": "पोट फुगते", "expected": ["bloating"]}
+{"id": "mr-29", "language": "mr", "sentence": "मला शिंका येतात", "expected": ["sneezing"]}
+{"id": "mr-30", "language": "mr", "sentence": "बलगम पडतो", "expected": ["phlegm"]}

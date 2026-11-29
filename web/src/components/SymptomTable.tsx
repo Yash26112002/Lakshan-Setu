@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Pencil, X } from "lucide-react";
 import type { FindingOut, PatientLang } from "@/lib/types";
 import { PatientQuote } from "./PatientQuote";
+import { htmlLangFor } from "@/i18n";
 
 interface SymptomTableProps {
   findings: FindingOut[];
@@ -141,7 +142,7 @@ export function SymptomTable({ findings, language, onEdit }: SymptomTableProps) 
             <li key={f.id} className="flex flex-wrap items-baseline gap-x-2">
               <span>Denies: {f.label_en.toLowerCase()}</span>
               <span className="text-xs">
-                (<span lang={language === "pa" ? "pa" : "hi"} className="font-devanagari">{f.patient_words}</span>)
+                (<span lang={htmlLangFor(language ?? "hi")} className="font-devanagari">{f.patient_words}</span>)
               </span>
             </li>
           ))}

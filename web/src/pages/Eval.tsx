@@ -4,6 +4,7 @@ import { ModeBadge } from "@/components/ModeBadge";
 import { api } from "@/lib/api";
 import { LANGUAGE_NAMES } from "@/lib/languages";
 import type { EvalLanguage, EvalLanguageResult, EvalResult, EvalRow, EvalScore } from "@/lib/types";
+import { htmlLangFor } from "@/i18n";
 
 export default function Eval() {
   const { data, isLoading, isError, error } = useQuery<EvalResult>({
@@ -52,7 +53,7 @@ export default function Eval() {
   );
 }
 
-const LANGUAGE_ORDER: EvalLanguage[] = ["hi", "hr", "pa"];
+const LANGUAGE_ORDER: EvalLanguage[] = ["hi", "hr", "pa", "mr"];
 
 const pct = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
 
@@ -81,7 +82,7 @@ function LanguageColumn({ lang, result }: { lang: EvalLanguage; result: EvalLang
   const fp = result.everyday.false_per_100;
   return (
     <div className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6">
-      <h2 lang={lang === "pa" ? "pa" : "hi"} className="text-lg font-bold text-ink">
+      <h2 lang={htmlLangFor(lang)} className="text-lg font-bold text-ink">
         {LANGUAGE_NAMES[lang]}
       </h2>
       <div className="flex flex-col gap-1">
@@ -107,7 +108,7 @@ function LanguageColumn({ lang, result }: { lang: EvalLanguage; result: EvalLang
           <ul className="mt-2 flex max-h-72 flex-col gap-2 overflow-y-auto">
             {failing.slice(0, 60).map((f, i) => (
               <li key={`${f.id}-${i}`} className="rounded-lg bg-slate-50 p-2">
-                <span lang={lang === "pa" ? "pa" : "hi"} className="font-devanagari text-sm text-ink">{f.sentence}</span>
+                <span lang={htmlLangFor(lang)} className="font-devanagari text-sm text-ink">{f.sentence}</span>
                 <br />
                 {f.missed.length > 0 && <>missed: {f.missed.join(", ")} </>}
                 {f.extra.length > 0 && <>wrong: {f.extra.join(", ")}</>}
@@ -123,7 +124,7 @@ function LanguageColumn({ lang, result }: { lang: EvalLanguage; result: EvalLang
 function LanguageColumns({ languages, generatedAt }: { languages: EvalResult["languages"]; generatedAt: string }) {
   return (
     <section className="flex flex-col gap-3" aria-label="Scores by language">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {LANGUAGE_ORDER.map((lang) => (
           <LanguageColumn key={lang} lang={lang} result={languages[lang]} />
         ))}

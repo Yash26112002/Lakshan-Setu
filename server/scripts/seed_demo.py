@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed three patients waiting for the doctor (Hindi, Haryanvi, Punjabi), for recording the demo.
+"""Seed four patients waiting for the doctor (Hindi, Haryanvi, Punjabi, Marathi), for recording the demo.
 
 Usage (from repo root):
     python server/scripts/seed_demo.py
@@ -20,7 +20,7 @@ from app.models import Session as Visit  # noqa: E402
 from app.pipeline.run import mark_submitted, process_utterance  # noqa: E402
 
 # name, age, sex, language, [(what they said, English gist)]. First-person, as patients speak.
-# The Haryanvi and Punjabi lines were written by an AI, not by native speakers (TODO verify).
+# The Haryanvi, Punjabi and Marathi lines were written by an AI, not by native speakers (TODO verify).
 PATIENTS = [
     (
         "सुनीता",
@@ -53,6 +53,17 @@ PATIENTS = [
             ("ਮੇਰੇ ਸਿਰ ਵਿੱਚ ਬਹੁਤ ਦਰਦ ਹੈ, ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ", "I have had a bad pain in my head for three days"),
             ("ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ ਅਤੇ ਭੁੱਖ ਨਹੀਂ ਲੱਗਦੀ", "I feel dizzy and I have no appetite"),
             ("ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ", "I do not have fever"),
+        ],
+    ),
+    (
+        "सुनील",
+        52,
+        "M",
+        "mr",
+        [
+            ("मला तीन दिवसांपासून डोके खूप दुखत आहे", "I have had a bad headache for three days"),
+            ("मला चक्कर येते आणि भूक लागत नाही", "I feel dizzy and I have no appetite"),
+            ("मला ताप नाही", "I do not have fever"),
         ],
     ),
 ]

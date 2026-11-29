@@ -4,38 +4,38 @@ import { Container, Section, SectionHead } from "./Section";
 const STEPS: Array<{ lane: "patient" | "doctor"; title: string; body: string }> = [
   {
     lane: "patient",
-    title: "Picks their language and signs in with name and age",
-    body: "Big buttons in their own script, and every prompt is read aloud. No app to install, no phone number.",
+    title: "Chooses a language and gives name and age",
+    body: "Language buttons are written in each language's own script, and every prompt is read aloud. No app to install, no phone number.",
   },
   {
     lane: "patient",
-    title: "Speaks the problem in their own words",
-    body: "The words appear on screen in their own script as they are spoken. The app only listens; it never quizzes the patient.",
+    title: "Describes the problem by voice",
+    body: "They speak the way they would at home and get a token number. Their words appear on screen, along with the points noted for the doctor.",
   },
   {
     lane: "doctor",
-    title: "Reads a one-screen English history",
-    body: "Each symptom sits next to the patient's exact words. Patients are listed in the order they arrived.",
+    title: "Reads one clear English page",
+    body: "Each symptom shows how long and how bad, with the patient's own words highlighted beside it. Phrases that can mean more than one thing are flagged.",
   },
   {
     lane: "doctor",
-    title: "Asks a question in one tap",
-    body: "Pick a ready-made question, or type or speak one in English. The patient sees it in their language and hears it read aloud.",
+    title: "Asks a question",
+    body: "They pick a ready-made question, or type or dictate one in English. The patient sees it and hears it in their own language.",
   },
   {
     lane: "patient",
-    title: "Answers by voice",
-    body: "A short spoken answer in their own language, kept in their words and shown to the doctor in English.",
+    title: "Answers with a tap or by voice",
+    body: "Large answer buttons, or a short spoken reply. The doctor reads the answer in English.",
   },
   {
     lane: "doctor",
     title: "Writes the prescription",
-    body: "Dose pattern like 1-0-1, food timing and days, with a preview in the patient's language of what they will hear.",
+    body: "Dose pattern, food timing and number of days, with a preview of what the patient will hear. The app never suggests a medicine.",
   },
   {
     lane: "patient",
-    title: "Hears every medicine and downloads the slip",
-    body: "A one-page PDF in their language and English, with morning, afternoon and night marked, to show the chemist and family.",
+    title: "Hears every medicine and takes home a slip",
+    body: "Each medicine is read aloud in their language. The PDF slip is in their language and English, with morning, afternoon and night marked.",
   },
 ];
 
@@ -43,12 +43,9 @@ export function HowItWorks() {
   const photo = sectionPhotos.kiosk;
   return (
     <Section id="how" tone="paper">
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="self-start lg:sticky lg:top-28">
-          <SectionHead
-            title="One visit, two screens"
-            sub="The patient's kiosk and the doctor's dashboard stay in sync while the visit moves back and forth."
-          />
+          <SectionHead title="How a visit works" sub="Seven steps, from the kiosk to a clear prescription in the patient's language." />
           {photo.src && (
             <img
               src={photo.src}
@@ -57,15 +54,18 @@ export function HowItWorks() {
               height={640}
               loading="lazy"
               decoding="async"
-              className="mt-10 aspect-[3/2] w-full rounded-[22px] border border-line object-cover"
+              className="mt-8 aspect-[3/2] w-full rounded-[20px] border border-line object-cover"
             />
           )}
-          <ul className={`${photo.src ? "mt-5" : "mt-8"} flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-muted`} aria-label="Legend">
+          <ul
+            className={`${photo.src ? "mt-4" : "mt-8"} flex flex-wrap gap-x-6 gap-y-2 rounded-[14px] bg-canvas px-4 py-3 text-[14px] text-ink-muted`}
+            aria-label="Legend"
+          >
             <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-marigold" aria-hidden="true" /> Patient at the kiosk
+              <span className="h-3 w-3 rounded-full bg-marigold" aria-hidden="true" /> Patient steps
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-stamp" aria-hidden="true" /> Doctor at the desk
+              <span className="h-3 w-3 rounded-full bg-stamp" aria-hidden="true" /> Doctor steps
             </li>
           </ul>
         </div>
@@ -76,25 +76,23 @@ export function HowItWorks() {
             const last = i === STEPS.length - 1;
             return (
               <li key={s.title} className="relative flex gap-4 pb-8 last:pb-0">
-                {!last && <span aria-hidden="true" className="absolute bottom-0 left-[19px] top-10 w-px bg-stamp/25" />}
+                {!last && <span aria-hidden="true" className="absolute bottom-0 left-[17.5px] top-9 w-px bg-line" />}
                 <span
-                  className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[17px] font-bold tabular ${
+                  className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[16px] font-bold tabular ${
                     doctor ? "bg-stamp text-white" : "bg-marigold text-ink"
                   }`}
                 >
                   {i + 1}
                 </span>
-                <div className="max-w-[34rem] pt-1">
-                  <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[20px] font-bold leading-snug text-ink">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${
-                        doctor ? "bg-stamp-soft text-stamp" : "bg-marigold-soft text-marigold-deep"
-                      }`}
-                    >
-                      {doctor ? "Doctor" : "Patient"}
-                    </span>
-                    {s.title}
-                  </h3>
+                <div className="max-w-[34rem] pt-0.5">
+                  <span
+                    className={`inline-block rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${
+                      doctor ? "bg-stamp-soft text-stamp" : "bg-marigold-soft text-marigold-deep"
+                    }`}
+                  >
+                    {doctor ? "Doctor" : "Patient"}
+                  </span>
+                  <h3 className="mt-1.5 text-[19px] font-bold leading-snug text-ink">{s.title}</h3>
                   <p className="mt-1.5 text-[16px] leading-relaxed text-ink-muted">{s.body}</p>
                 </div>
               </li>

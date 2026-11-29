@@ -1,6 +1,6 @@
 """Bilingual prescription slip as a PDF (fpdf2 + HarfBuzz shaping for Devanagari and Gurmukhi).
 
-English plus the patient's language: Hindi (Devanagari) or Punjabi (Gurmukhi). Haryanvi patients get Hindi.
+English plus the patient's language: Hindi or Marathi (Devanagari) or Punjabi (Gurmukhi). Haryanvi patients get Hindi.
 
 Fonts are bundled in app/assets/fonts (SIL Open Font License), so this works
 offline and inside Docker with no system fonts.
@@ -36,6 +36,17 @@ _TEXT = {
         "advice": "Advice / सलाह",
         "sex_values": {"M": "Male / पुरुष", "F": "Female / महिला", "O": "Other / अन्य"},
         "script": "deva", "shape_lang": "hin",
+    },
+    # Marathi wording: written by an AI, not yet checked by a Marathi reader. Devanagari, so the
+    # Hindi fonts are used; only the shaping language tag differs.
+    "mr": {
+        "brand": "लक्षण सेतू", "sub": "Lakshan Setu  |  औषधांची चिठ्ठी  |  Prescription",
+        "patient": "Patient / रुग्ण", "age": "Age / वय", "sex": "Sex / लिंग", "date": "Date / तारीख",
+        "told": "Symptoms in the patient's words / रुग्णाने सांगितले",
+        "heads": ["#", "Medicine / औषध", "सकाळ", "दुपार", "रात्र", "When / केव्हा", "For / किती दिवस"],
+        "advice": "Advice / सल्ला",
+        "sex_values": {"M": "Male / पुरुष", "F": "Female / स्त्री", "O": "Other / इतर"},
+        "script": "deva", "shape_lang": "mar",
     },
     # Punjabi wording: written by an AI, not yet checked by a Punjabi reader.
     "pa": {
@@ -123,7 +134,7 @@ def build_prescription_pdf(
     rx: PrescriptionOut,
     doctor: Optional[Doctor],
 ) -> bytes:
-    lang = "pa" if ps.language == "pa" else "hi"
+    lang = ps.language if ps.language in ("pa", "mr") else "hi"
     t = _TEXT[lang]
     pdf = _new_pdf(lang)
     when = (rx.approved_at or datetime.now(timezone.utc)).astimezone(IST)
@@ -255,13 +266,13 @@ def build_prescription_pdf(
         pdf.set_x(15 + widths[0])
         pdf.set_font(pdf.fam, "", 10.5)
         pdf.set_text_color(*INK)
-        pdf.multi_cell(sum(widths[1:]), 5.5, (item.explain_pa if lang == "pa" else item.explain_hi), new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(sum(widths[1:]), 5.5, getattr(item, f"explain_{lang}"), new_x="LMARGIN", new_y="NEXT")
         pdf.set_draw_color(*LINE)
         pdf.line(15, pdf.get_y() + 1.5, 195, pdf.get_y() + 1.5)
         pdf.ln(3)
 
     # ── Advice and follow-up ────────────────────────────────────────────────
-    follow_up = rx.follow_up_pa if lang == "pa" else rx.follow_up_hi
+    follow_up = getattr(rx, f"follow_up_{lang}")
     if rx.advice or follow_up or rx.notes_en:
         pdf.ln(3)
         _label(pdf, t["advice"])
@@ -269,7 +280,7 @@ def build_prescription_pdf(
             pdf.set_font(pdf.fam, "", 11)
             pdf.set_text_color(*INK)
             pdf.cell(5, 6, "•")
-            pdf.cell(85, 6, (a.pa or a.en) if lang == "pa" else a.hi)
+            pdf.cell(85, 6, (getattr(a, lang) or a.en) if lang in ("pa", "mr") else a.hi)
             pdf.set_font(pdf.fam, "", 9)
             pdf.set_text_color(*MUTED)
             pdf.cell(0, 6, a.en, new_x="LMARGIN", new_y="NEXT")

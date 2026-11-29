@@ -1,16 +1,19 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import type { PatientLang } from "@/lib/types";
 import { hi, type Strings } from "./hi";
+import { mr } from "./mr";
 import { pa } from "./pa";
 
 /** Haryanvi (hr) patients read the Hindi strings. */
 export function stringsFor(lang: PatientLang): Strings {
-  return lang === "pa" ? pa : hi;
+  return lang === "pa" ? pa : lang === "mr" ? mr : hi;
 }
 
-/** The `lang` attribute and font to use on screen: Haryanvi is written in Devanagari like Hindi. */
-export function htmlLangFor(lang: PatientLang): "hi" | "pa" {
-  return lang === "pa" ? "pa" : "hi";
+/** The `lang` attribute and font to use on screen: Haryanvi is written in Devanagari like Hindi
+ *  (and `hr` would mean Croatian), Marathi is Devanagari too. */
+export type HtmlLang = "hi" | "pa" | "mr";
+export function htmlLangFor(lang: PatientLang): HtmlLang {
+  return lang === "pa" ? "pa" : lang === "mr" ? "mr" : "hi";
 }
 
 interface LanguageValue {
@@ -30,7 +33,7 @@ export function LanguageProvider({
 }
 
 /** The patient's language and how to change it (the signup screen is the only place that does). */
-export function useLanguage(): LanguageValue & { htmlLang: "hi" | "pa" } {
+export function useLanguage(): LanguageValue & { htmlLang: HtmlLang } {
   const { lang, setLang } = useContext(LanguageContext);
   return { lang, setLang, htmlLang: htmlLangFor(lang) };
 }

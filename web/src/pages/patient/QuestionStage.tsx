@@ -15,7 +15,7 @@ import {
 import { Avatar } from "@/components/Avatar";
 import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
 import { Button } from "@/components/ui/button";
-import { useLanguage, useT } from "@/i18n";
+import { htmlLangFor, useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { ConsultQuestion, PatientLang, PatientState, QuestionOption } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -33,14 +33,17 @@ const OPTION_ICONS: Record<string, LucideIcon> = {
 };
 
 function optionLabel(option: QuestionOption, lang: PatientLang): string {
-  return lang === "pa" && option.label_pa ? option.label_pa : option.label_hi;
+  if (lang === "pa" && option.label_pa) return option.label_pa;
+  if (lang === "mr" && option.label_mr) return option.label_mr;
+  return option.label_hi;
 }
 
-/** The doctor's question in the patient's language. Punjabi patients get the Punjabi text when
- *  the server has one; otherwise they get the Hindi text, read with the Hindi voice. */
+/** The doctor's question in the patient's language. Punjabi and Marathi patients get their own text
+ *  when the server has one; otherwise they get the Hindi text, read with the Hindi voice. */
 function questionText(question: ConsultQuestion, lang: PatientLang): { text: string; spokenLang: PatientLang } {
   if (lang === "pa" && question.text_pa) return { text: question.text_pa, spokenLang: "pa" };
-  return { text: question.text_hi, spokenLang: lang === "pa" ? "hi" : lang };
+  if (lang === "mr" && question.text_mr) return { text: question.text_mr, spokenLang: "mr" };
+  return { text: question.text_hi, spokenLang: lang === "pa" || lang === "mr" ? "hi" : lang };
 }
 
 export function QuestionStage({
@@ -99,7 +102,7 @@ export function QuestionStage({
   const doctorName = state.doctor?.name ?? t.question.defaultDoctor;
   // Yes/No and ready-made choice questions get big buttons; the patient can still speak or type.
   const options = question.options;
-  const optionLang: PatientLang = lang === "pa" ? "pa" : "hi";
+  const optionLang: PatientLang = lang === "pa" || lang === "mr" ? lang : "hi";
 
   return (
     <section className="overflow-hidden rounded-[28px] border-2 border-marigold bg-paper shadow-lift" aria-live="assertive">
@@ -115,7 +118,7 @@ export function QuestionStage({
       </div>
 
       <div className="flex flex-col gap-8 px-7 pb-9 pt-7">
-        <h1 lang={spokenLang === "pa" ? "pa" : "hi"} className="font-display text-[36px] leading-snug text-ink sm:text-[44px]">
+        <h1 lang={htmlLangFor(spokenLang)} className="font-display text-[36px] leading-snug text-ink sm:text-[44px]">
           {text}
         </h1>
 
@@ -143,7 +146,7 @@ export function QuestionStage({
                         className="flex min-h-[88px] items-center justify-center gap-3 rounded-2xl border-2 border-line bg-paper px-5 py-4 text-[28px] font-semibold text-ink transition-colors hover:border-stamp/40 hover:bg-stamp-soft/40 active:border-stamp active:bg-stamp-soft"
                       >
                         {Icon && <Icon className="h-8 w-8 shrink-0 text-stamp" aria-hidden="true" />}
-                        <span lang={optionLang}>{optionLabel(o, optionLang)}</span>
+                        <span lang={htmlLangFor(optionLang)}>{optionLabel(o, optionLang)}</span>
                       </button>
                     );
                   })}

@@ -2,7 +2,8 @@
  "_note": "hi is the original; pa was written by an AI (or by scripts/translate_templates.py) and is not yet checked by a Punjabi reader.",
  "verified": {
   "hi": false,
-  "pa": false
+  "pa": false,
+  "mr": false
  },
  "hi": {
   "frequency": {
@@ -125,5 +126,67 @@
   "follow_up": "{n} ਦਿਨ ਬਾਅਦ ਦੁਬਾਰਾ ਦਿਖਾਓ।",
   "unit_days": "{n} ਦਿਨ",
   "unit_weeks": "{n} ਹਫ਼ਤੇ"
+ },
+ "mr": {
+  "frequency": {
+   "od": "दिवसातून एकदा",
+   "bd": "दिवसातून दोनदा, सकाळी आणि रात्री",
+   "tds": "दिवसातून तीनदा",
+   "qid": "दिवसातून चारदा",
+   "at_night": "रात्री झोपण्यापूर्वी",
+   "morning": "सकाळी",
+   "morning_evening": "सकाळी आणि संध्याकाळी"
+  },
+  "pattern": {
+   "times": {
+    "1": "दिवसातून एकदा",
+    "2": "दिवसातून दोनदा",
+    "3": "दिवसातून तीनदा"
+   },
+   "slot": {
+    "morning": "सकाळी",
+    "afternoon": "दुपारी",
+    "night": "रात्री"
+   },
+   "last": {
+    "morning": "सकाळी",
+    "afternoon": "दुपारी",
+    "night": "रात्री"
+   },
+   "and": "आणि"
+  },
+  "timing": {
+   "before_food": "जेवणापूर्वी",
+   "after_food": "जेवणानंतर",
+   "with_food": "जेवताना",
+   "empty_stomach": "रिकाम्या पोटी"
+  },
+  "form": {
+   "tablet": "गोळी",
+   "capsule": "कॅप्सूल",
+   "syrup": "सिरप",
+   "drops": "थेंब",
+   "injection": "इंजेक्शन",
+   "cream": "क्रीम",
+   "ointment": "मलम"
+  },
+  "count": {
+   "1": "एक",
+   "2": "दोन",
+   "3": "तीन",
+   "4": "चार",
+   "half": "अर्धी",
+   "1.5": "दीड",
+   "5ml": "एक चमचा",
+   "10ml": "दोन चमचे"
+  },
+  "duration_days": "{n} दिवसांसाठी",
+  "duration_weeks": "{n} आठवड्यांसाठी",
+  "duration_months": "{n} महिन्यांसाठी",
+  "of": "ची",
+  "follow_up": "{n} दिवसांनी पुन्हा दाखवा.",
+  "unit_days": "{n} दिवस",
+  "unit_weeks": "{n} आठवडे",
+  "stop": "."
  }
 }

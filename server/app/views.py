@@ -56,6 +56,7 @@ def question_out(q: DoctorQuestion) -> ConsultQuestionOut:
         text_en=q.text_en,
         text_hi=q.text_hi,
         text_pa=q.text_pa,
+        text_mr=q.text_mr,
         kind=q.kind,
         options=[QuestionOption(**o) for o in json.loads(q.options_json or "[]")],
         answer_text=q.answer_text,
@@ -76,12 +77,15 @@ def rx_line(item: RxItem) -> RxLineOut:
         timing=item.timing,
         timing_hi=timing_text(item.timing, "hi"),
         timing_pa=timing_text(item.timing, "pa"),
+        timing_mr=timing_text(item.timing, "mr"),
         duration_en=duration_text(item, "en"),
         duration_hi=duration_text(item, "hi"),
         duration_pa=duration_text(item, "pa"),
+        duration_mr=duration_text(item, "mr"),
         slots=dose_slots(item.frequency),
         explain_hi=explain_item(item, "hi"),
         explain_pa=explain_item(item, "pa"),
+        explain_mr=explain_item(item, "mr"),
     )
 
 
@@ -97,9 +101,11 @@ def prescription_out(db: DbSession, rx: Prescription) -> PrescriptionOut:
         follow_up_days=rx.follow_up_days,
         follow_up_hi=follow_up_text(rx.follow_up_days, "hi"),
         follow_up_pa=follow_up_text(rx.follow_up_days, "pa"),
+        follow_up_mr=follow_up_text(rx.follow_up_days, "mr"),
         notes_en=rx.notes_en or "",
         explanation_hi=rx.explanation_hi,
         explanation_pa=rx.explanation_pa or explain_items(items, "pa"),
+        explanation_mr=rx.explanation_mr or explain_items(items, "mr"),
         approved_at=as_utc(rx.approved_at) if rx.approved_at else None,
         doctor=doctor_out(db.get(Doctor, rx.doctor_id) if rx.doctor_id else None),
     )

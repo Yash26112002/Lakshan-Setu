@@ -14,8 +14,8 @@ from tests.test_api import client  # noqa: F401  (pytest fixture)
 
 
 def test_language_mapping_matches_the_brief() -> None:
-    assert [sarvam_code(x) for x in ("hi", "hr", "pa", "en")] == ["hi-IN", "hi-IN", "pa-IN", "en-IN"]
-    assert [reply_language(x) for x in ("hi", "hr", "pa")] == ["hi", "hi", "pa"]
+    assert [sarvam_code(x) for x in ("hi", "hr", "pa", "mr", "en")] == ["hi-IN", "hi-IN", "pa-IN", "mr-IN", "en-IN"]
+    assert [reply_language(x) for x in ("hi", "hr", "pa", "mr")] == ["hi", "hi", "pa", "mr"]
 
 
 @pytest.fixture()
@@ -34,7 +34,7 @@ def test_config_reports_voice_with_a_key(client: TestClient, with_key) -> None: 
 
 
 @pytest.mark.parametrize(
-    ("language", "code"), [("hi", "hi-IN"), ("hr", "hi-IN"), ("pa", "pa-IN")]
+    ("language", "code"), [("hi", "hi-IN"), ("hr", "hi-IN"), ("pa", "pa-IN"), ("mr", "mr-IN")]
 )
 def test_stt_maps_language_and_runs_both_calls_in_parallel(
     client: TestClient, with_key, monkeypatch: pytest.MonkeyPatch, language: str, code: str  # noqa: F811
@@ -94,7 +94,7 @@ def test_tts_maps_language(client: TestClient, with_key, monkeypatch: pytest.Mon
         return b"RIFFwav"
 
     monkeypatch.setattr("app.routers.speech.text_to_speech", fake_tts)
-    for lang, code in (("hi", "hi-IN"), ("hr", "hi-IN"), ("pa", "pa-IN")):
+    for lang, code in (("hi", "hi-IN"), ("hr", "hi-IN"), ("pa", "pa-IN"), ("mr", "mr-IN")):
         r = client.post("/api/tts", json={"text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "lang": lang})
         assert r.status_code == 200 and r.headers["content-type"] == "audio/wav"
         assert seen["code"] == code

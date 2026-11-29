@@ -53,6 +53,7 @@ class Entry:
     ordered: bool
     negatable: bool
     verified: bool
+    exact: bool = False        # no fuzzy matching: only the listed spellings count
 
 
 @dataclass(frozen=True)
@@ -201,6 +202,7 @@ def _index(language: str) -> _Index:
                     ordered=bool(item.get("ordered", False)),
                     negatable=bool(item.get("negatable", True)),
                     verified=bool(item.get("verified", False)),
+                    exact=bool(item.get("exact", False)),
                 )
             )
 
@@ -247,12 +249,14 @@ def _find_hits(tokens: list[str], idx: _Index) -> dict[tuple[int, int], list[_Hi
                 words.setdefault(word, float(score))
         for word, first_score in words.items():
             for ei, si, yi in idx.by_word[word]:
+                if idx.entries[ei].exact and word != tok:
+                    continue
                 syn = idx.entries[ei].slots[si][yi]
                 if pos + len(syn) > n:
                     continue
                 total = first_score
                 for k in range(1, len(syn)):
-                    s = _word_score(tokens[pos + k], syn[k])
+                    s = 100.0 if tokens[pos + k] == syn[k] else (0.0 if idx.entries[ei].exact else _word_score(tokens[pos + k], syn[k]))
                     if not s:
                         total = 0.0
                         break

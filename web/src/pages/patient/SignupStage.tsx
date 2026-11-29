@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Loader2, Mic, Minus, Plus, Square, Volume2 } from "lucide-react";
 import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
+import { liveLanguages } from "@/content/site";
 import { useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { StoredVisit } from "@/lib/auth";
@@ -11,11 +12,12 @@ import { useDictation } from "@/lib/voice/useDictation";
 import type { Speaker } from "./PatientApp";
 
 /** Each language is written in its own script so a patient can find theirs without reading another. */
-const LANGUAGES: Array<{ code: PatientLang; label: string; htmlLang: string }> = [
-  { code: "hi", label: "हिन्दी", htmlLang: "hi" },
-  { code: "hr", label: "हरियाणवी", htmlLang: "hi" },
-  { code: "pa", label: "ਪੰਜਾਬੀ", htmlLang: "pa" },
-];
+/** The list comes from `languages` in content/site.ts (the same list the homepage uses). */
+const LANGUAGES: Array<{ code: PatientLang; label: string; htmlLang: string }> = liveLanguages.map((l) => ({
+  code: l.code as PatientLang,
+  label: l.native,
+  htmlLang: l.htmlLang,
+}));
 
 function LanguageStep({ onPick }: { onPick: (lang: PatientLang) => void }) {
   const { lang } = useLanguage();
@@ -25,8 +27,10 @@ function LanguageStep({ onPick }: { onPick: (lang: PatientLang) => void }) {
         <span lang="hi">भाषा चुनिए</span>
         <span className="mx-3 text-ink-faint" aria-hidden="true">·</span>
         <span lang="pa">ਭਾਸ਼ਾ ਚੁਣੋ</span>
+        <span className="mx-3 text-ink-faint" aria-hidden="true">·</span>
+        <span lang="mr">भाषा निवडा</span>
       </h1>
-      <div className="mt-9 grid gap-4 sm:grid-cols-3">
+      <div className="mt-9 grid gap-4 sm:grid-cols-2">
         {LANGUAGES.map((l) => (
           <button
             key={l.code}

@@ -1,6 +1,6 @@
 """Speech endpoints: /api/stt and /api/tts (need SARVAM_API_KEY).
 
-/api/stt takes a WAV file and a `language` (hi|hr|pa|en), and returns the transcript
+/api/stt takes a WAV file and a `language` (hi|hr|pa|mr|en), and returns the transcript
 plus an English gist. The two Sarvam calls run in parallel.
 /api/tts takes JSON {text, lang} and returns WAV bytes.
 Both return 501 with a plain message when no key is set.
@@ -33,7 +33,7 @@ async def stt(
     if not cfg.voice:
         raise HTTPException(status_code=501, detail=_NO_KEY)
     if language not in SARVAM_CODE:
-        raise HTTPException(status_code=422, detail="language must be hi, hr, pa or en")
+        raise HTTPException(status_code=422, detail="language must be hi, hr, pa, mr or en")
     if file is None:
         raise HTTPException(status_code=422, detail="Attach an audio file")
 

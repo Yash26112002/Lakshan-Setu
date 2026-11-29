@@ -22,6 +22,13 @@ _REPLIES: dict[str, dict[str, str]] = {
         "repeat": "माफ़ कीजिए, फिर से बोलिए।",
         "ack": "ठीक है, और कुछ?",
     },
+    # TODO verify: a Marathi reader should check these.
+    "mr": {
+        "medicine": "औषध डॉक्टरच सांगतील. तुम्ही तुमचा त्रास सांगत राहा.",
+        "finish": "तुमची माहिती डॉक्टरांपर्यंत पोहोचली आहे.",
+        "repeat": "माफ करा, कृपया पुन्हा सांगा.",
+        "ack": "ठीक आहे, आणखी काही?",
+    },
     # TODO verify: a Punjabi reader should check these.
     "pa": {
         "medicine": "ਦਵਾਈ ਡਾਕਟਰ ਸਾਹਿਬ ਹੀ ਦੱਸਣਗੇ। ਤੁਸੀਂ ਆਪਣੀ ਤਕਲੀਫ਼ ਦੱਸਦੇ ਰਹੋ।",

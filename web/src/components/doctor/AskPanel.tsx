@@ -5,6 +5,8 @@ import { LanguageBadge } from "@/components/doctor/LanguageBadge";
 import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { questionIn } from "@/lib/questionText";
+import { rxLang, rxLanguageName } from "@/lib/rxText";
 import type { ConfigResponse, ConsultQuestion, PatientLang, QuestionTemplate } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useDictation } from "@/lib/voice/useDictation";
@@ -67,9 +69,9 @@ export function AskPanel({
 
   // The doctor dictates in English; the server translates it for the patient.
   const dictation = useDictation("en", (t) => setTextEn((prev) => (prev ? `${prev} ${t}` : t)));
-  const openText =
-    patientLanguage === "pa" && openQuestion?.text_pa ? openQuestion.text_pa : openQuestion?.text_hi ?? "";
-  const openLang = patientLanguage === "pa" && openQuestion?.text_pa ? "pa" : "hi";
+  const open = openQuestion ? questionIn(openQuestion, patientLanguage) : { text: "", htmlLang: "hi" as const };
+  const openText = open.text;
+  const openLang = open.htmlLang;
   const busy = ask.isPending || !!openQuestion;
 
   return (
@@ -96,7 +98,7 @@ export function AskPanel({
         </div>
       ) : (
         <p className="flex flex-wrap items-center gap-2 text-[15px] text-ink-muted">
-          Pick a question. It appears on the patient's screen and is read aloud in {patientLanguage === "pa" ? "Punjabi" : "Hindi"}; one at a time.
+          Pick a question. It appears on the patient's screen and is read aloud in {rxLanguageName(rxLang(patientLanguage))}; one at a time.
           <LanguageBadge language={patientLanguage} />
         </p>
       )}

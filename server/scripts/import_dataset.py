@@ -3,8 +3,9 @@
 
     python server/scripts/import_dataset.py --lang pa            # dry run: review files only
     python server/scripts/import_dataset.py --lang hr --manual-rows 96 --write
+    python server/scripts/import_dataset.py --lang mr --write
 
-Reads data/source/<punjabi|haryanvi>_symptoms_english.xlsx (sheet "Symptoms", two columns:
+Reads data/source/<punjabi|haryanvi|marathi>_symptoms_english.xlsx (sheet "Symptoms", two columns:
 text in the patient's language, English). The English column is the source of truth.
 
 Writes, under data/source/:
@@ -38,7 +39,11 @@ SOURCE = _REPO / "data" / "source"
 LEXICON = _REPO / "data" / "lexicon"
 EVAL = _REPO / "data" / "eval"
 
-FILES = {"pa": "punjabi_symptoms_english.xlsx", "hr": "haryanvi_symptoms_english.xlsx"}
+FILES = {
+    "pa": "punjabi_symptoms_english.xlsx",
+    "hr": "haryanvi_symptoms_english.xlsx",
+    "mr": "marathi_symptoms_english.xlsx",
+}
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 GURMUKHI = re.compile(r"[਀-੿]")
 
@@ -300,6 +305,13 @@ STOP_WORDS = frozenset(
 )
 
 
+def _stopwords(lang: str) -> frozenset[str]:
+    """Everyday words of the language (data/lexicon/stopwords): never mined as symptom words."""
+    from app.pipeline.lexicon import stopwords
+
+    return stopwords(lang)
+
+
 def mine_words(lang: str, rows: list[tuple[list[str], list[str]]], min_n: int = 2, min_p: float = 0.8) -> dict[str, list[str]]:
     """keyword -> patient-language words that belong to it.
 
@@ -327,7 +339,7 @@ def mine_words(lang: str, rows: list[tuple[list[str], list[str]]], min_n: int = 
     for t, (p, _neg, k) in best.items():
         if len(t) < 2 or n_tok[t] < min_n or p < min_p or n_tok[t] / total > 0.2:
             continue
-        if t in STOP_WORDS or (lang == "pa" and t.isascii()):
+        if t in STOP_WORDS or t in _stopwords(lang) or (lang in ("pa", "mr") and t.isascii()):
             continue
         if n_both[(t, k)] < min_n:
             continue

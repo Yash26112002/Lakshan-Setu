@@ -36,7 +36,7 @@ def test_every_old_haryanvi_variant_still_matches() -> None:
 
 def test_every_pack_item_points_at_a_real_concept() -> None:
     concepts = load_concepts()
-    for lang in ("hi", "hr", "pa"):
+    for lang in ("hi", "hr", "pa", "mr"):
         for entry in _index(lang).entries:
             assert entry.concept in concepts
     for c in concepts.values():
@@ -213,22 +213,22 @@ def test_candidate_files_are_never_loaded() -> None:
     lexicon._index.cache_clear()
     try:
         lexicon._read_pack = lambda name: (read.append(name), real(name))[1]  # type: ignore[assignment]
-        for lang in ("hi", "hr", "pa"):
+        for lang in ("hi", "hr", "pa", "mr"):
             lexicon._index(lang)
     finally:
         lexicon._read_pack = real  # type: ignore[assignment]
         lexicon._index.cache_clear()
     assert read and not [n for n in read if "candidates" in n]
-    for lang in ("hi", "hr", "pa"):
+    for lang in ("hi", "hr", "pa", "mr"):
         assert all(e.concept in load_concepts() for e in _index(lang).entries)
     # nothing in the loaded files is machine-mined
-    for name in ("hi", "hr", "pa"):
+    for name in ("hi", "hr", "pa", "mr"):
         pack = json.loads((_REPO / "data" / "lexicon" / "packs" / f"{name}.json").read_text("utf-8"))
         assert all(e.get("source") == "manual" for e in pack), name
 
 
 def test_every_loaded_concept_is_used_or_referenced() -> None:
-    used = {e.concept for lang in ("hi", "hr", "pa") for e in _index(lang).entries}
+    used = {e.concept for lang in ("hi", "hr", "pa", "mr") for e in _index(lang).entries}
     concepts = load_concepts()
     referenced = {m for c in concepts.values() if c.id in used for m in c.may_mean}
     assert set(concepts) <= used | referenced, set(concepts) - used - referenced
@@ -240,12 +240,12 @@ def _bad_pack(monkeypatch: pytest.MonkeyPatch, lang: str, item: dict) -> None:
     from app.pipeline import lexicon
 
     real = lexicon._read_pack
-    name = "pa" if lang == "pa" else "hi"
+    name = lang if lang in ("pa", "mr") else "hi"
     monkeypatch.setattr(lexicon, "_read_pack", lambda n: [item] if n == name else real(n))
     lexicon._index.cache_clear()
 
 
-@pytest.mark.parametrize("lang,word", [("pa", "ਗਈ"), ("hi", "गया"), ("hr", "मन्नै")])
+@pytest.mark.parametrize("lang,word", [("pa", "ਗਈ"), ("hi", "गया"), ("hr", "मन्नै"), ("mr", "गेलो")])
 def test_loader_refuses_a_stopword_as_a_single_word_symptom(monkeypatch: pytest.MonkeyPatch, lang: str, word: str) -> None:
     from app.pipeline.lexicon import LexiconError
 
@@ -389,13 +389,14 @@ HARYANVI_ONLY = {"jee_uchatna", "matha_bhannana", "near_fainting"}
 
 
 def test_hindi_haryanvi_and_punjabi_packs_cover_the_same_concepts() -> None:
-    concepts = {lang: {e.concept for e in _index(lang).entries} for lang in ("hi", "hr", "pa")}
+    concepts = {lang: {e.concept for e in _index(lang).entries} for lang in ("hi", "hr", "pa", "mr")}
     assert concepts["hi"] == concepts["pa"], (concepts["hi"] ^ concepts["pa"])
+    assert concepts["hi"] == concepts["mr"], (concepts["hi"] ^ concepts["mr"])
     assert concepts["hr"] - HARYANVI_ONLY == concepts["hi"], (concepts["hr"] - HARYANVI_ONLY) ^ concepts["hi"]
     assert HARYANVI_ONLY <= concepts["hr"]
     for want in ("phlegm", "sneezing", "blood_in_stool", "blurred_vision", "ear_discharge", "gas", "bloating", "acidity"):
         assert want in concepts["hi"]
-    for lang in ("hi", "hr", "pa"):
+    for lang in ("hi", "hr", "pa", "mr"):
         assert all(not e.verified for e in _index(lang).entries)
 
 
@@ -411,3 +412,59 @@ def test_longer_finish_phrases(text: str, finish: bool) -> None:
 
     has_symptom = any(not m.negated for m in match_phrases(text, "pa" if "ਬ" in text else "hi"))
     assert di(text, has_symptom=has_symptom).finish is finish
+
+
+# ── Marathi ───────────────────────────────────────────────────────────────────
+
+MARATHI = [
+    ("मला छातीत खूप दुखत आहे", {"chest_pain": False}, None),
+    ("मला तीन दिवसांपासून डोके खूप दुखत आहे", {"headache": False}, ("3 days", "severe")),
+    ("मला ताप नाही", {"fever": True}, None),
+    ("भूक लागत नाही", {"loss_of_appetite": False}, None),
+    ("लघवी करताना जळजळ होते", {"burning_urination": False}, None),
+    ("पोटात जळजळ नाही पण डोके दुखत आहे", {"headache": False, "stomach_burning": True}, None),
+    ("मला सकाळपासून ताप आहे", {"fever": False}, ("since this morning", None)),
+    ("हातात दुखते", {"limb_pain": False}, None),
+    ("हाडात दुखते", {"bone_pain": False}, None),
+    ("ताप नाही पण खोकला आहे आणि कफ पडतो", {"fever": True, "cough": False, "phlegm": False}, None),
+]
+
+
+@pytest.mark.parametrize("text,expected,details", MARATHI)
+def test_marathi_sentences(text: str, expected: dict, details) -> None:
+    found = _found(text, "mr")
+    assert {c: m.negated for c, m in found.items()} == expected
+    if details:
+        (concept,) = [c for c in expected if not expected[c]][:1] or list(expected)[:1]
+        d = extract_details(text, found[concept].span, "mr")
+        assert (d.duration, d.severity) == details
+
+
+@pytest.mark.parametrize("text", [
+    "मी सकाळपासून आजारी आहे", "माझी आई दवाखान्यात गेली होती", "आम्ही शेतात गेलो होतो", "मी बाहेर गेलो होतो",
+    "मी औषध घेतले आहे", "होत आहेत", "मी चांगले जेवलो", "माझा मुलगा दहावीत शिकतो", "आम्ही बसने आलो आहोत",
+])
+def test_marathi_everyday_sentences_give_no_symptom(text: str) -> None:
+    assert match_phrases(text, "mr") == []
+
+
+def test_marathi_words_are_matched_exactly_not_fuzzily() -> None:
+    # "शिकतो" (studies) is one letter from "शिंकतो" (sneezes): fuzzy matching would call it a symptom.
+    assert match_phrases("माझा मुलगा शिकतो", "mr") == []
+    assert [m.concept_id for m in match_phrases("मला शिंका येतात", "mr")] == ["sneezing"]
+    assert _index("mr").entries and all(e.exact for e in _index("mr").entries)
+
+
+def test_marathi_bus_is_not_a_goodbye_but_a_long_goodbye_is() -> None:
+    from app.pipeline.intents import detect_intents
+
+    assert detect_intents("बस मध्ये मला चक्कर येते", has_symptom=True).finish is False
+    assert detect_intents("बस एवढंच सांगायचं आहे").finish is True
+    assert detect_intents("औषध द्या").medicine_request is True
+    assert detect_intents("पुन्हा सांगा").repeat is True
+
+
+def test_marathi_postposition_attached_dates_and_devanagari_digits() -> None:
+    assert extract_details("कालपासून ताप आहे", None, "mr").duration == "since yesterday"
+    assert extract_details("३ दिवसांपासून ताप आहे", None, "mr").duration == "3 days"
+    assert extract_details("दोन आठवड्यांपासून खोकला आहे", None, "mr").duration == "2 weeks"

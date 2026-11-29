@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Moon, Plus, Send, Sun, Sunrise, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { adviceText, explainText, rxLang } from "@/lib/rxText";
+import { adviceText, explainText, rxLang, rxLanguageName } from "@/lib/rxText";
 import type { AdviceItem, PatientLang, RxItem, RxLine } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -124,7 +124,7 @@ export function PrescribePanel({
   onSent: () => void;
 }) {
   const rl = rxLang(patientLanguage);
-  const langName = rl === "pa" ? "Punjabi" : "Hindi";
+  const langName = rxLanguageName(rl);
   const queryClient = useQueryClient();
   const [items, setItems] = useState<RxItem[]>([emptyItem()]);
   const [advice, setAdvice] = useState<string[]>([]);

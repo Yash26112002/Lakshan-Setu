@@ -73,13 +73,15 @@ async def rx_approve(
     if body.custom_advice_en and body.custom_advice_en.strip():
         from ..providers.translate import translate
         advice_hi = await translate(body.custom_advice_en, "en-IN", "hi-IN") or body.custom_advice_en
-        # A Punjabi patient reads and hears Punjabi; others keep Hindi only.
+        # A Punjabi or Marathi patient reads and hears their own language; others keep Hindi only.
         advice_pa = (await translate(body.custom_advice_en, "en-IN", "pa-IN") or "") if ps.language == "pa" else ""
+        advice_mr = (await translate(body.custom_advice_en, "en-IN", "mr-IN") or "") if ps.language == "mr" else ""
         custom_item = {
             "code": "custom_advice",
             "en": body.custom_advice_en.strip(),
             "hi": advice_hi,
             "pa": advice_pa,
+            "mr": advice_mr,
         }
         advice.append(custom_item)
 
@@ -88,6 +90,7 @@ async def rx_approve(
     rx.items_json = _items_to_json(items)
     rx.explanation_hi = body.explanation_hi or explain_items(items, "hi")
     rx.explanation_pa = body.explanation_pa or explain_items(items, "pa")
+    rx.explanation_mr = body.explanation_mr or explain_items(items, "mr")
     rx.advice_json = json.dumps(advice, ensure_ascii=False)
     rx.follow_up_days = body.follow_up_days
     rx.notes_en = body.notes_en.strip()

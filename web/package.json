@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@fontsource/mukta": "^5.3.0",
+    "@fontsource/mukta-mahee": "^5.3.0",
     "@fontsource/noto-sans-gurmukhi": "^5.3.0",
     "@fontsource/tiro-devanagari-hindi": "^5.3.0",
+    "@fontsource/tiro-devanagari-marathi": "^5.3.0",
+    "@fontsource/tiro-gurmukhi": "^5.3.0",
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-slot": "^1.1.1",
     "@radix-ui/react-tabs": "^1.1.2",

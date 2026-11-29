@@ -1,5 +1,4 @@
 import { Eye, Languages, ShieldCheck } from "lucide-react";
-import { liveLanguages } from "@/content/site";
 import { Container, Section, SectionHead } from "./Section";
 
 const POINTS = [
@@ -11,36 +10,27 @@ const POINTS = [
   {
     Icon: Eye,
     title: "Every translation can be checked.",
-    body: "The patient's own words stay beside each symptom. Phrases not yet checked by a native speaker are marked.",
+    body: "The patient's own words stay beside each symptom, and phrases not yet reviewed by a native speaker are marked.",
   },
   {
     Icon: Languages,
     title: "Made to grow with new languages.",
-    body: "Patients can type or speak. With a Sarvam key, voice input, spoken prompts and translation switch on for every supported language.",
+    body: "Each new language brings its own phrase list and voice. The doctor's screen stays the same clear English page.",
   },
 ];
 
+/** The one dark band on the page. */
 export function Principle() {
   return (
-    <Section tone="stamp">
+    <Section tone="setu">
       <Container>
         <SectionHead onDark title="The doctor decides. The app listens and explains." />
-        <ul className="mt-10 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-          {liveLanguages.map((l) => (
-            <li key={l.code}>
-              <p className="text-[13px] text-white/60">{l.name}</p>
-              <p lang={l.htmlLang} className="mt-0.5 font-display text-[22px] leading-snug text-white/90">
-                {l.principleLine}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {POINTS.map(({ Icon, title, body }) => (
-            <div key={title} className="rounded-2xl border border-white/15 bg-white/5 p-6">
-              <Icon className="h-6 w-6 text-marigold" aria-hidden="true" />
-              <p className="mt-3 text-[17px] font-bold text-white">{title}</p>
-              <p className="mt-1.5 text-[16px] leading-relaxed text-white/85">{body}</p>
+            <div key={title} className="rounded-[20px] border border-white/15 bg-white/[0.06] p-6">
+              <Icon className="h-5 w-5 text-marigold" strokeWidth={1.75} aria-hidden="true" />
+              <h3 className="mt-4 text-[18px] font-bold leading-snug text-white">{title}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-white/80">{body}</p>
             </div>
           ))}
         </div>

@@ -125,3 +125,16 @@
   font-family: "Noto Sans Gurmukhi", "Mukta", ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
 }
+
+/* Homepage only (the root has data-page="home"): the kiosk and doctor screens keep the rules above.
+   Tiro has one weight (400), so these rules reset the weight and the homepage never bolds font-display. */
+[data-page="home"] :lang(pa) {
+  font-family: "Mukta Mahee", "Noto Sans Gurmukhi", sans-serif;
+}
+[data-page="home"] .font-display:lang(pa) {
+  font-family: "Tiro Gurmukhi", "Noto Sans Gurmukhi", serif;
+  font-weight: 400;
+}
+[data-page="home"] .font-display:lang(mr) {
+  font-family: "Tiro Devanagari Marathi", "Tiro Devanagari Hindi", serif;
+}

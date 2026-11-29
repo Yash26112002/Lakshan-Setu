@@ -1,0 +1,1931 @@
+[
+ {
+  "concept": "chest_burning",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "डोळ्यात",
+    "झाल्यापासून"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "cough",
+  "slots": [
+   [
+    "खोकला",
+    "कोरडा",
+    "यासोबतच",
+    "खोकताना",
+    "जाणवणारा",
+    "खोकल्यासोबत",
+    "खोकल्यातून",
+    "आल्यावर",
+    "सुटका",
+    "येणारे",
+    "खोकलाही"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_discomfort",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "पोटात",
+    "पोटदुखी",
+    "पोटाच्या",
+    "वरच्या",
+    "पोटदुखीचा",
+    "पोटातही",
+    "ओटीपोटात",
+    "थोडीशी",
+    "पोटातून",
+    "अशांती",
+    "पोटातील",
+    "पोटादुखी"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pressure",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "घट्टपणा",
+    "घट्ट",
+    "जाणवू",
+    "लागला",
+    "छातीमध्ये"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "phlegm",
+  "slots": [
+   [
+    "कफ",
+    "टाकत",
+    "काढत",
+    "श्लेष्मल",
+    "सामान्यपेक्षा",
+    "श्लेष्मा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "गॅस"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "acidity",
+  "slots": [
+   [
+    "ऍसिड",
+    "रिफ्लक्स",
+    "रिफ्लक्सची",
+    "रिफ्लक्सचा",
+    "रिफ्लक्समुळे",
+    "परत",
+    "असिड",
+    "महिन्यांपासून",
+    "ऍसिडिटीची",
+    "मसालेदार",
+    "वाढवतात",
+    "ऍसिडिटी",
+    "अपचन"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_discomfort",
+  "slots": [
+   [
+    "पोटात",
+    "पोटदुखी",
+    "पोटाच्या",
+    "वरच्या",
+    "पोटदुखीचा",
+    "पोटातही",
+    "ओटीपोटात",
+    "थोडीशी",
+    "पोटातून",
+    "अशांती",
+    "पोटातील",
+    "पोटादुखी"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "पोट",
+    "फुगणे",
+    "फुगल्यासारखे",
+    "फुगण्याची",
+    "फुगल्यासारखं",
+    "फुगल्याची"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "diarrhoea",
+  "slots": [
+   [
+    "जुलाब",
+    "अतिसार",
+    "जुलाबही",
+    "गत"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_discomfort",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "breathlessness",
+  "slots": [
+   [
+    "श्वास",
+    "घेण्यास",
+    "घेताना",
+    "आवाज",
+    "घेणेही",
+    "काहीतरी",
+    "घरघर",
+    "घेणे",
+    "शकत",
+    "घेऊ",
+    "श्वासोच्छ्वास",
+    "खोल",
+    "क्रियेदरम्यान",
+    "श्वासोच्छवासाद्वारे",
+    "घ्यावा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "head_pressure",
+  "slots": [
+   [
+    "डोक्याच्या",
+    "डोक्याला",
+    "पुढील",
+    "दुखापत",
+    "मार",
+    "लागल्यामुळे",
+    "डोक्यात"
+   ],
+   [
+    "घट्टपणा",
+    "घट्ट",
+    "जाणवू",
+    "लागला",
+    "छातीमध्ये"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ताप",
+    "अंश",
+    "फॅरेनहाइटच्या",
+    "दरम्यान",
+    "तापमान",
+    "थंडी",
+    "तापही",
+    "वाजत",
+    "तापण्याची",
+    "शरीराचे",
+    "बदलत",
+    "फॅरेनहाइट"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_discomfort",
+  "slots": [
+   [
+    "कानात",
+    "कानातून",
+    "कान",
+    "ऐकण्यात",
+    "कानाला"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_pain",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "डोकेदुखी",
+    "डोकेदुखीचा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "vomiting",
+  "slots": [
+   [
+    "उलटी",
+    "उलट्या",
+    "द्रव",
+    "उलटीचा",
+    "उलट्यांचा",
+    "उलटीमध्ये"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "loss_of_appetite",
+  "slots": [
+   [
+    "भूक",
+    "भूकही",
+    "लागली",
+    "फार",
+    "मंद",
+    "फारसे"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "पाठीच्या",
+    "कण्यातील",
+    "कंबरेत",
+    "ल्युम्बॅगो"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blood_in_stool",
+  "slots": [
+   [
+    "मलविसर्जनाची",
+    "मल",
+    "पद्धत",
+    "हालचाली",
+    "आतड्यांसंबंधी",
+    "शोचाच्या",
+    "शोचातून",
+    "काळ्या",
+    "रंगाची",
+    "हालचाल",
+    "आतड्यांमधील",
+    "सवयींमध्ये",
+    "शोचाला",
+    "शोचास",
+    "मलविसर्जनामध्ये"
+   ],
+   [
+    "रक्त",
+    "रक्तप्रवाह",
+    "रक्तप्रचुर",
+    "श्वासातून",
+    "रक्ताचे",
+    "दिसले",
+    "डाग",
+    "रक्तविसर्जन",
+    "रक्तस्त्राव",
+    "रक्तप्रकोच",
+    "रक्ताळलेला",
+    "मिसळलेला"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_bleeding",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "रक्त",
+    "रक्तप्रवाह",
+    "रक्तप्रचुर",
+    "श्वासातून",
+    "रक्ताचे",
+    "दिसले",
+    "डाग",
+    "रक्तविसर्जन",
+    "रक्तस्त्राव",
+    "रक्तप्रकोच",
+    "रक्ताळलेला",
+    "मिसळलेला"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nosebleed",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "रक्त",
+    "रक्तप्रवाह",
+    "रक्तप्रचुर",
+    "श्वासातून",
+    "रक्ताचे",
+    "दिसले",
+    "डाग",
+    "रक्तविसर्जन",
+    "रक्तस्त्राव",
+    "रक्तप्रकोच",
+    "रक्ताळलेला",
+    "मिसळलेला"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_swelling",
+  "slots": [
+   [
+    "पोटात",
+    "पोटदुखी",
+    "पोटाच्या",
+    "वरच्या",
+    "पोटदुखीचा",
+    "पोटातही",
+    "ओटीपोटात",
+    "थोडीशी",
+    "पोटातून",
+    "अशांती",
+    "पोटातील",
+    "पोटादुखी"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nasal_block",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "चोकून",
+    "चोंदले",
+    "चोंदल्यासारखे"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nose_discomfort",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blood_in_urine",
+  "slots": [
+   [
+    "लघवी",
+    "करण्याची",
+    "लघवीला"
+   ],
+   [
+    "रक्त",
+    "रक्तप्रवाह",
+    "रक्तप्रचुर",
+    "श्वासातून",
+    "रक्ताचे",
+    "दिसले",
+    "डाग",
+    "रक्तविसर्जन",
+    "रक्तस्त्राव",
+    "रक्तप्रकोच",
+    "रक्ताळलेला",
+    "मिसळलेला"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_bleeding",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "रक्त",
+    "रक्तप्रवाह",
+    "रक्तप्रचुर",
+    "श्वासातून",
+    "रक्ताचे",
+    "दिसले",
+    "डाग",
+    "रक्तविसर्जन",
+    "रक्तस्त्राव",
+    "रक्तप्रकोच",
+    "रक्ताळलेला",
+    "मिसळलेला"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "blurred_vision",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "धूसर",
+    "दुहेरी"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "body_aches",
+  "slots": [
+   [
+    "शरीरात"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "weakness",
+  "slots": [
+   [
+    "थकवा",
+    "थकून"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "altered_bowel_habit",
+  "slots": [
+   [
+    "मलविसर्जनाची",
+    "मल",
+    "पद्धत",
+    "हालचाली",
+    "आतड्यांसंबंधी",
+    "शोचाच्या",
+    "शोचातून",
+    "काळ्या",
+    "रंगाची",
+    "हालचाल",
+    "आतड्यांमधील",
+    "सवयींमध्ये",
+    "शोचाला",
+    "शोचास",
+    "मलविसर्जनामध्ये"
+   ],
+   [
+    "वारंवार",
+    "अनियमित",
+    "बदल",
+    "इच्छा",
+    "जाण्याची",
+    "वारंवारता"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_burning",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "डोळ्यात",
+    "झाल्यापासून"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_burning",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "डोळ्यात",
+    "झाल्यापासून"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_burning",
+  "slots": [
+   [
+    "पोटात",
+    "पोटदुखी",
+    "पोटाच्या",
+    "वरच्या",
+    "पोटदुखीचा",
+    "पोटातही",
+    "ओटीपोटात",
+    "थोडीशी",
+    "पोटातून",
+    "अशांती",
+    "पोटातील",
+    "पोटादुखी"
+   ],
+   [
+    "डोळ्यात",
+    "झाल्यापासून"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "insomnia",
+  "slots": [
+   [
+    "झोप",
+    "व्यवस्थित",
+    "झोपण्याचा",
+    "व्यत्यय",
+    "झोपणेही",
+    "पुरेशी",
+    "संबंधित",
+    "झोपेशी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_change",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "वारंवार",
+    "अनियमित",
+    "बदल",
+    "इच्छा",
+    "जाण्याची",
+    "वारंवारता"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "वाहणे"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "चक्कर",
+    "डोके",
+    "येण्यासारखं",
+    "फिरणे"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "मळमळ",
+    "थोडावेळ",
+    "मळमळल्यासारखे",
+    "वाटले",
+    "मळमळामुळे",
+    "काहीही"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sneezing",
+  "slots": [
+   [
+    "शिंका"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_discharge",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "constipation",
+  "slots": [
+   [
+    "बद्धकोष्ठतेची",
+    "बद्धकोष्ठता",
+    "उद्भवत",
+    "बद्धकोष्ठतेचा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stool_discomfort",
+  "slots": [
+   [
+    "मलविसर्जनाची",
+    "मल",
+    "पद्धत",
+    "हालचाली",
+    "आतड्यांसंबंधी",
+    "शोचाच्या",
+    "शोचातून",
+    "काळ्या",
+    "रंगाची",
+    "हालचाल",
+    "आतड्यांमधील",
+    "सवयींमध्ये",
+    "शोचाला",
+    "शोचास",
+    "मलविसर्जनामध्ये"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "urine_discomfort",
+  "slots": [
+   [
+    "लघवी",
+    "करण्याची",
+    "लघवीला"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stool_discharge",
+  "slots": [
+   [
+    "मलविसर्जनाची",
+    "मल",
+    "पद्धत",
+    "हालचाली",
+    "आतड्यांसंबंधी",
+    "शोचाच्या",
+    "शोचातून",
+    "काळ्या",
+    "रंगाची",
+    "हालचाल",
+    "आतड्यांमधील",
+    "सवयींमध्ये",
+    "शोचाला",
+    "शोचास",
+    "मलविसर्जनामध्ये"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_discharge",
+  "slots": [
+   [
+    "कानात",
+    "कानातून",
+    "कान",
+    "ऐकण्यात",
+    "कानाला"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_discharge",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nose_discharge",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_pain",
+  "slots": [
+   [
+    "कानात",
+    "कानातून",
+    "कान",
+    "ऐकण्यात",
+    "कानाला"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sore_throat",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "sweating",
+  "slots": [
+   [
+    "घाम"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_pain",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_pressure",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "घट्टपणा",
+    "घट्ट",
+    "जाणवू",
+    "लागला",
+    "छातीमध्ये"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "palpitations",
+  "slots": [
+   [
+    "धडधड",
+    "हृदयाची",
+    "हृदयाचे",
+    "ठोके",
+    "धडधडणे",
+    "धडधडल्यासारखे",
+    "वाढल्यासारखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_change",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "वारंवार",
+    "अनियमित",
+    "बदल",
+    "इच्छा",
+    "जाण्याची",
+    "वारंवारता"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "altered_urine",
+  "slots": [
+   [
+    "लघवी",
+    "करण्याची",
+    "लघवीला"
+   ],
+   [
+    "वारंवार",
+    "अनियमित",
+    "बदल",
+    "इच्छा",
+    "जाण्याची",
+    "वारंवारता"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_swelling",
+  "slots": [
+   [
+    "घशात",
+    "गिळताना",
+    "घशातील",
+    "घसा",
+    "अन्न",
+    "घशाच्या",
+    "घशातून",
+    "गिळतानाही",
+    "गिळणे",
+    "घसातून",
+    "घशाला",
+    "घशातही",
+    "खवखवणे",
+    "गिळायला",
+    "गाठ",
+    "खरखरीत"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_discomfort",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "skin_itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nose_itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "throat_itching",
+  "slots": [
+   [
+    "खाज",
+    "डोळ्याला",
+    "सुटल्यासारखे",
+    "सुटत",
+    "सुटणे",
+    "सुटलेले",
+    "ट्विच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nose_swelling",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "nose_pain",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून",
+    "चोंदणे",
+    "बंद",
+    "चोंदण्याची"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "burning_urination",
+  "slots": [
+   [
+    "लघवी",
+    "करण्याची",
+    "लघवीला"
+   ],
+   [
+    "वेदना",
+    "दुखत",
+    "दुखणे",
+    "दुखण्याची",
+    "उजव्या",
+    "त्रासही",
+    "दुखण्यास",
+    "जावत"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_pressure",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "घट्टपणा",
+    "घट्ट",
+    "जाणवू",
+    "लागला",
+    "छातीमध्ये"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "skin_discharge",
+  "slots": [
+   [
+    "त्वचेला",
+    "पुरळ",
+    "त्वचेवर"
+   ],
+   [
+    "पाणी",
+    "डोळ्यांमधून",
+    "पिवळसर"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "stomach_pressure",
+  "slots": [
+   [
+    "पोटात",
+    "पोटदुखी",
+    "पोटाच्या",
+    "वरच्या",
+    "पोटदुखीचा",
+    "पोटातही",
+    "ओटीपोटात",
+    "थोडीशी",
+    "पोटातून",
+    "अशांती",
+    "पोटातील",
+    "पोटादुखी"
+   ],
+   [
+    "घट्टपणा",
+    "घट्ट",
+    "जाणवू",
+    "लागला",
+    "छातीमध्ये"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "skin_discomfort",
+  "slots": [
+   [
+    "त्वचेला",
+    "पुरळ",
+    "त्वचेवर"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "eye_swelling",
+  "slots": [
+   [
+    "डोळ्यांमध्ये",
+    "दृष्टी",
+    "डोळ्यातून",
+    "डोळे",
+    "डोळ्यांना",
+    "अश्रूंमध्ये",
+    "डोळ्यांच्या"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "chest_swelling",
+  "slots": [
+   [
+    "छातीत",
+    "जळजळ",
+    "छातीच्या",
+    "हाडाच्या",
+    "मागे",
+    "दाब",
+    "दाबल्यासारखे",
+    "अगदी",
+    "हाडांच्या",
+    "संवेदनशीलता",
+    "स्तनात",
+    "स्तनांमध्ये",
+    "मध्यभागी",
+    "होणारा",
+    "दुखण्याचा",
+    "स्तनामध्ये",
+    "जवज्वळल्यासारखे"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "ear_swelling",
+  "slots": [
+   [
+    "कानात",
+    "कानातून",
+    "कान",
+    "ऐकण्यात",
+    "कानाला"
+   ],
+   [
+    "सूज",
+    "दोन्ही",
+    "टॉन्सिलमध्ये",
+    "असलेले",
+    "टॉन्सिल"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ },
+ {
+  "concept": "head_discomfort",
+  "slots": [
+   [
+    "डोक्याच्या",
+    "डोक्याला",
+    "पुढील",
+    "दुखापत",
+    "मार",
+    "लागल्यामुळे",
+    "डोक्यात"
+   ],
+   [
+    "अस्वस्थता",
+    "अडचण"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "dataset"
+ }
+]

@@ -27,7 +27,7 @@ class CreateSessionRequest(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     age: int = Field(ge=0, le=120)
     sex: Optional[str] = Field(default=None, pattern="^(M|F|O)$")
-    language: str = Field(default="hi", pattern="^(hi|hr|pa)$")
+    language: str = Field(default="hi", pattern="^(hi|hr|pa|mr)$")
 
 
 class CreateSessionResponse(BaseModel):
@@ -103,6 +103,7 @@ class QuestionOption(BaseModel):
     code: str
     label_hi: str
     label_pa: str = ""
+    label_mr: str = ""
     label_en: str = ""
     icon: str = ""
 
@@ -113,6 +114,7 @@ class QuestionTemplate(BaseModel):
     en: str
     hi: str
     pa: str = ""
+    mr: str = ""
     kind: str
     options: list[QuestionOption] = []
 
@@ -128,6 +130,7 @@ class ConsultQuestionOut(BaseModel):
     text_en: str
     text_hi: str
     text_pa: str = ""
+    text_mr: str = ""
     kind: str
     options: list[QuestionOption]
     answer_text: Optional[str]
@@ -215,7 +218,7 @@ class STTResponse(BaseModel):
 
 class TTSRequest(BaseModel):
     text: str
-    lang: str = Field(default="hi", pattern="^(hi|hr|pa)$")
+    lang: str = Field(default="hi", pattern="^(hi|hr|pa|mr)$")
 
 
 # ── Prescription / Explain-back (P1) ─────────────────────────────────────────
@@ -236,12 +239,14 @@ class AdviceItem(BaseModel):
     en: str
     hi: str
     pa: str = ""
+    mr: str = ""
 
 
 class RxApproveRequest(BaseModel):
     items: list[RxItemSchema]
     explanation_hi: str = ""
     explanation_pa: str = ""
+    explanation_mr: str = ""
     advice_codes: list[str] = []
     custom_advice_en: Optional[str] = None
     follow_up_days: Optional[int] = Field(default=None, ge=1, le=365)
@@ -261,12 +266,15 @@ class RxLineOut(BaseModel):
     timing: str
     timing_hi: str
     timing_pa: str = ""
+    timing_mr: str = ""
     duration_en: str
     duration_hi: str
     duration_pa: str = ""
+    duration_mr: str = ""
     slots: dict[str, bool]
     explain_hi: str
     explain_pa: str = ""
+    explain_mr: str = ""
 
 
 class PrescriptionOut(BaseModel):
@@ -275,9 +283,11 @@ class PrescriptionOut(BaseModel):
     follow_up_days: Optional[int]
     follow_up_hi: str
     follow_up_pa: str = ""
+    follow_up_mr: str = ""
     notes_en: str
     explanation_hi: str
     explanation_pa: str = ""
+    explanation_mr: str = ""
     approved_at: Optional[datetime]
     doctor: Optional[DoctorOut] = None
 

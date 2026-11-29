@@ -11,13 +11,15 @@ export default {
         ink: {
           DEFAULT: "#16204A",
           muted: "#4A5578",
-          faint: "#7D86A6",
+          faint: "#646E92",
         },
         stamp: {
           DEFAULT: "#2B3FA0",
           deep: "#1F2E7A",
           soft: "#E8EBF7",
         },
+        // Logo blue: the one dark band, the "Doctor sees" bar, the browser theme colour.
+        setu: "#04227C",
         canvas: "#F3F5FA",
         paper: "#FFFFFF",
         line: "#DDE2EE",
@@ -59,6 +61,10 @@ export default {
           "0%": { transform: "scale(0.8)", opacity: "0.55" },
           "100%": { transform: "scale(1.9)", opacity: "0" },
         },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
         "soft-pulse": {
           "0%, 100%": { boxShadow: "0 0 0 0 rgba(31, 122, 74, 0.45)" },
           "50%": { boxShadow: "0 0 0 14px rgba(31, 122, 74, 0)" },
@@ -68,6 +74,7 @@ export default {
         marquee: "marquee 70s linear infinite",
         "ring-out": "ring-out 2.6s ease-out infinite",
         "soft-pulse": "soft-pulse 1.8s ease-in-out infinite",
+        "fade-in": "fade-in 150ms ease-out",
       },
     },
   },

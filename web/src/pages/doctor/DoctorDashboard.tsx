@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import type { DoctorStats, QueueEntry } from "@/lib/types";
 import { useDoctor } from "@/lib/useDoctor";
 import { cn } from "@/lib/utils";
+import { htmlLangFor } from "@/i18n";
 
 function greeting(): string {
   const h = new Date().getHours();
@@ -48,7 +49,7 @@ function QueueRow({ e }: { e: QueueEntry }) {
         </div>
         <div className="min-w-0 py-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p lang={e.language === "pa" ? "pa" : "hi"} className="text-[19px] font-bold text-ink">{e.name ?? "Unnamed"}</p>
+            <p lang={htmlLangFor(e.language)} className="text-[19px] font-bold text-ink">{e.name ?? "Unnamed"}</p>
             <span className="text-[15px] text-ink-muted">{demographics(e)}</span>
             <LanguageBadge language={e.language} />
             <StatusPill entry={e} />
@@ -166,7 +167,7 @@ export default function DoctorDashboard() {
                 <li key={e.id}>
                   <Link to={`/doctor/${e.id}`} className="flex items-center gap-4 px-5 py-3 hover:bg-canvas">
                     <span className="tabular w-12 font-bold text-ink-muted">#{e.token_no}</span>
-                    <span lang={e.language === "pa" ? "pa" : "hi"} className="w-44 truncate font-semibold text-ink">{e.name}</span>
+                    <span lang={htmlLangFor(e.language)} className="w-44 truncate font-semibold text-ink">{e.name}</span>
                     <span className="flex-1 truncate text-[15px] text-ink-muted">{e.chief_complaint_en}</span>
                     <StatusPill entry={e} />
                   </Link>

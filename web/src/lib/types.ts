@@ -1,7 +1,7 @@
 // TypeScript types that mirror server/app/schemas.py
 
-/** The language a patient picks at the start: Hindi, Haryanvi or Punjabi. */
-export type PatientLang = "hi" | "hr" | "pa";
+/** The language a patient picks at the start. */
+export type PatientLang = "hi" | "hr" | "pa" | "mr";
 
 export interface ConfigResponse {
   /** A Sarvam key is set on the server: speech and translation work. */
@@ -96,6 +96,8 @@ export interface QuestionOption {
   label_hi: string;
   /** Punjabi label; empty on old rows. */
   label_pa?: string;
+  /** Marathi label; empty on old rows. */
+  label_mr?: string;
   label_en: string;
   icon: string;
 }
@@ -106,6 +108,7 @@ export interface QuestionTemplate {
   en: string;
   hi: string;
   pa: string;
+  mr: string;
   kind: "yes_no" | "choice" | "free";
   options: QuestionOption[];
 }
@@ -116,6 +119,8 @@ export interface ConsultQuestion {
   text_hi: string;
   /** Filled for Punjabi patients; empty means show the Hindi text. */
   text_pa: string;
+  /** Filled for Marathi patients; empty means show the Hindi text. */
+  text_mr: string;
   kind: "yes_no" | "choice" | "free";
   options: QuestionOption[];
   answer_text: string | null;
@@ -131,6 +136,8 @@ export interface AdviceItem {
   hi: string;
   /** Punjabi; empty when the doctor wrote custom advice and there was no translation. */
   pa?: string;
+  /** Marathi; empty when custom advice had no translation. */
+  mr?: string;
 }
 
 export interface RxLine {
@@ -142,12 +149,15 @@ export interface RxLine {
   timing: string;
   timing_hi: string;
   timing_pa: string;
+  timing_mr: string;
   duration_en: string;
   duration_hi: string;
   duration_pa: string;
+  duration_mr: string;
   slots: { morning: boolean; afternoon: boolean; night: boolean };
   explain_hi: string;
   explain_pa: string;
+  explain_mr: string;
 }
 
 export interface Prescription {
@@ -156,9 +166,11 @@ export interface Prescription {
   follow_up_days: number | null;
   follow_up_hi: string;
   follow_up_pa: string;
+  follow_up_mr: string;
   notes_en: string;
   explanation_hi: string;
   explanation_pa: string;
+  explanation_mr: string;
   approved_at: string | null;
   doctor: Doctor | null;
 }
@@ -262,7 +274,7 @@ export interface EvalScore {
   failing: EvalFailure[];
 }
 
-export type EvalLanguage = "hi" | "hr" | "pa";
+export type EvalLanguage = "hi" | "hr" | "pa" | "mr";
 
 /** Ordinary sentences with no symptom: any match is a false symptom. */
 export interface EvalEveryday {

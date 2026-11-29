@@ -1,0 +1,1299 @@
+[
+ {
+  "concept": "chest_pain",
+  "slots": [
+   [
+    "छाती",
+    "छातीत",
+    "छातीला",
+    "छातीच्या",
+    "छातीमध्ये",
+    "छातीतील"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत",
+    "जडपणा",
+    "दडपण",
+    "गॅस",
+    "आवळल्यासारखे"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "chest_burning",
+  "slots": [
+   [
+    "छाती",
+    "छातीत",
+    "छातीला",
+    "छातीच्या",
+    "छातीमध्ये",
+    "छातीतील"
+   ],
+   [
+    "जळजळ",
+    "जळते",
+    "जळतं",
+    "जळत",
+    "जळजळते",
+    "जळतेय",
+    "जळतोय"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "पोट",
+    "पोटात",
+    "पोटाच्या",
+    "पोटाला",
+    "पोटामध्ये"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "abdominal_cramps",
+  "slots": [
+   [
+    "पोट",
+    "पोटात",
+    "पोटाच्या",
+    "पोटाला",
+    "पोटामध्ये"
+   ],
+   [
+    "मुरडा",
+    "मुरडतो",
+    "मुरडते",
+    "पीळ",
+    "आकडी",
+    "पिळवटणे"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "डोके",
+    "डोकं",
+    "डोक्यात",
+    "डोक्याला",
+    "डोक्याच्या"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "headache",
+  "slots": [
+   [
+    "डोकेदुखी",
+    "डोकंदुखी",
+    "डोकदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "eye_pain",
+  "slots": [
+   [
+    "डोळा",
+    "डोळे",
+    "डोळ्यात",
+    "डोळ्यांत",
+    "डोळ्याला",
+    "डोळ्यांना",
+    "डोळ्यांमध्ये"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "ear_pain",
+  "slots": [
+   [
+    "कान",
+    "कानात",
+    "कानाला",
+    "कानांत",
+    "कानाच्या"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "sore_throat",
+  "slots": [
+   [
+    "घसा",
+    "घशात",
+    "घशाला",
+    "घशाच्या"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतंय",
+    "दुखत",
+    "दुखणे",
+    "खवखव",
+    "खवखवते",
+    "खवखवणे",
+    "सूज",
+    "जळजळ",
+    "जळते"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "कंबर",
+    "कंबरेत",
+    "कमरेत",
+    "कंबरेला",
+    "पाठ",
+    "पाठीत",
+    "पाठीला",
+    "पाठीच्या"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत",
+    "मोडली",
+    "अवघडली"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "गुडघा",
+    "गुडघे",
+    "गुडघ्यात",
+    "गुडघ्याला",
+    "गुडघ्यांना",
+    "गुडघ्यांत",
+    "सांधे",
+    "सांध्यात",
+    "सांध्यांना"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "body_aches",
+  "slots": [
+   [
+    "अंग",
+    "अंगात",
+    "अंगाला",
+    "शरीर",
+    "शरीरात",
+    "संपूर्ण",
+    "हात पाय",
+    "हातपाय"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत",
+    "मोडून",
+    "मोडले",
+    "मोडल्यासारखे",
+    "मोडतंय"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "fever",
+  "slots": [
+   [
+    "ताप",
+    "तापाने",
+    "ज्वर"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "cough",
+  "slots": [
+   [
+    "खोकला",
+    "खोकल्याची",
+    "खोकतो",
+    "खोकते",
+    "खोकल्यामुळे",
+    "खोकणे"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "सर्दी",
+    "पडसे",
+    "सर्दीचा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "cold",
+  "slots": [
+   [
+    "नाक",
+    "नाकातून"
+   ],
+   [
+    "वाहते",
+    "वाहणे",
+    "वाहतो",
+    "चोंदणे",
+    "चोंदते",
+    "चोंदले",
+    "बंद"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "vomiting",
+  "slots": [
+   [
+    "उलटी",
+    "उलट्या",
+    "ओकारी",
+    "उलटीची"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "मळमळ",
+    "मळमळते",
+    "मळमळतं",
+    "मळमळणे",
+    "मळमळतो"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "nausea",
+  "slots": [
+   [
+    "जीव",
+    "मन"
+   ],
+   [
+    "मळमळ",
+    "मळमळते",
+    "मळमळतो",
+    "कसंसं"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "diarrhoea",
+  "slots": [
+   [
+    "जुलाब",
+    "हगवण",
+    "पातळ संडास",
+    "पातळ शौच"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "weakness",
+  "slots": [
+   [
+    "अशक्तपणा",
+    "अशक्त",
+    "थकवा",
+    "थकल्यासारखे",
+    "कमजोरी",
+    "कमजोर",
+    "थकलो",
+    "थकले",
+    "थकलेला"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "burning_urination",
+  "slots": [
+   [
+    "लघवी",
+    "लघवीला",
+    "लघवीत",
+    "लघवीच्या",
+    "मूत्र"
+   ],
+   [
+    "जळजळ",
+    "जळते",
+    "जळतं",
+    "जळत",
+    "जळजळते",
+    "जळतेय",
+    "जळतोय",
+    "आग"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "insomnia",
+  "slots": [
+   [
+    "झोप"
+   ],
+   [
+    "नाही",
+    "कमी",
+    "उडाली"
+   ]
+  ],
+  "window": 4,
+  "ordered": true,
+  "negatable": false,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "loss_of_appetite",
+  "slots": [
+   [
+    "भूक"
+   ],
+   [
+    "नाही",
+    "कमी",
+    "मंदावली"
+   ]
+  ],
+  "window": 4,
+  "ordered": true,
+  "negatable": false,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "itching",
+  "slots": [
+   [
+    "खाज",
+    "खाजते",
+    "खाजवणे",
+    "खाजेचा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "sweating",
+  "slots": [
+   [
+    "घाम",
+    "घामाने",
+    "घामाघूम"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "palpitations",
+  "slots": [
+   [
+    "धडधड",
+    "धडधडते",
+    "धडधडणे",
+    "धडधडतं"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "breathlessness",
+  "slots": [
+   [
+    "श्वास",
+    "दम",
+    "धाप"
+   ],
+   [
+    "लागतो",
+    "लागते",
+    "लागणे",
+    "त्रास",
+    "कमी",
+    "अडकतो",
+    "फुलतो",
+    "फुलणे",
+    "घुसमट",
+    "जड"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "चक्कर"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "dizziness",
+  "slots": [
+   [
+    "डोके",
+    "डोकं"
+   ],
+   [
+    "गरगरते",
+    "गरगरतं",
+    "फिरते",
+    "फिरतं",
+    "गरगर"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "jee_ghabrana",
+  "slots": [
+   [
+    "जीव",
+    "मन"
+   ],
+   [
+    "घाबरतो",
+    "घाबरते",
+    "घाबरतं",
+    "घाबरा",
+    "घाबरल्यासारखे",
+    "अस्वस्थ"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "jee_ghabrana",
+  "slots": [
+   [
+    "घबराट",
+    "घाबरल्यासारखे",
+    "अस्वस्थता",
+    "जीव घाबरा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "fainting",
+  "slots": [
+   [
+    "बेशुद्ध",
+    "बेशुद्धी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "fainting",
+  "slots": [
+   [
+    "भोवळ"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "one_sided_weakness",
+  "slots": [
+   [
+    "तोंड",
+    "चेहरा"
+   ],
+   [
+    "वाकडे",
+    "वाकडं",
+    "वाकडा",
+    "तिरपे"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "one_sided_weakness",
+  "slots": [
+   [
+    "एका",
+    "एक"
+   ],
+   [
+    "बाजूला",
+    "बाजू",
+    "बाजूचा"
+   ],
+   [
+    "सुन्न",
+    "अशक्त",
+    "कमजोर",
+    "अशक्तपणा"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "numbness",
+  "slots": [
+   [
+    "हात",
+    "हाताला",
+    "पाय",
+    "पायाला",
+    "हातपाय"
+   ],
+   [
+    "सुन्न",
+    "बधिर",
+    "बधीर",
+    "मुंग्या"
+   ]
+  ],
+  "window": 3,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "limb_pain",
+  "slots": [
+   [
+    "हात",
+    "हाताला",
+    "हातात",
+    "हातांना",
+    "पाय",
+    "पायाला",
+    "पायात",
+    "पायांना",
+    "बाहू",
+    "मांडी"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "bone_pain",
+  "slots": [
+   [
+    "हाड",
+    "हाडात",
+    "हाडांत",
+    "हाडांना",
+    "हाडे"
+   ],
+   [
+    "दुखते",
+    "दुखतो",
+    "दुखतात",
+    "दुखतंय",
+    "दुखतेय",
+    "दुखतोय",
+    "दुखत",
+    "दुखणे",
+    "दुखणं",
+    "दुखू",
+    "वेदना",
+    "वेदनांचा",
+    "कळ",
+    "कळा",
+    "ठणका",
+    "ठणकते",
+    "ठणकतो",
+    "ठणकत"
+   ]
+  ],
+  "window": 6,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "phlegm",
+  "slots": [
+   [
+    "कफ",
+    "बलगम"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "sneezing",
+  "slots": [
+   [
+    "शिंक",
+    "शिंका",
+    "शिंकणे",
+    "शिंकतो",
+    "शिंकते"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "blood_in_stool",
+  "slots": [
+   [
+    "शौच",
+    "शौचातून",
+    "संडास",
+    "संडासातून",
+    "मल",
+    "विष्ठा"
+   ],
+   [
+    "रक्त",
+    "रक्ताचे",
+    "रक्ताने"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "blurred_vision",
+  "slots": [
+   [
+    "डोळे",
+    "डोळ्यांना",
+    "डोळ्यांसमोर",
+    "नजर",
+    "दृष्टी",
+    "दिसणे",
+    "दिसते"
+   ],
+   [
+    "धूसर",
+    "अंधुक",
+    "धुरकट",
+    "धुसर",
+    "धूसरपणा"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "ear_discharge",
+  "slots": [
+   [
+    "कान",
+    "कानातून",
+    "कानात"
+   ],
+   [
+    "पू",
+    "स्त्राव",
+    "वाहते",
+    "वाहतो",
+    "वाहणे",
+    "गळते"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "पोट",
+    "पोटात"
+   ],
+   [
+    "गॅस",
+    "गॅसेस",
+    "वायू"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "gas",
+  "slots": [
+   [
+    "गॅस होणे",
+    "गॅस होतो",
+    "गॅस होते",
+    "गॅस झाला"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "पोट",
+    "पोटात"
+   ],
+   [
+    "फुगते",
+    "फुगणे",
+    "फुगतं",
+    "फुगलं",
+    "फुगल्यासारखे",
+    "फुगल्यासारखं",
+    "अफारा"
+   ]
+  ],
+  "window": 4,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "bloating",
+  "slots": [
+   [
+    "अफारा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "acidity",
+  "slots": [
+   [
+    "अॅसिडिटी",
+    "ॲसिडिटी",
+    "आम्लपित्त",
+    "आंबट ढेकर",
+    "आंबट ढेकरा"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "stomach_burning",
+  "slots": [
+   [
+    "पोट",
+    "पोटात",
+    "पोटाला"
+   ],
+   [
+    "जळजळ",
+    "जळते",
+    "जळतं",
+    "जळत",
+    "जळजळते",
+    "जळतेय",
+    "जळतोय"
+   ]
+  ],
+  "window": 5,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "abdominal_pain",
+  "slots": [
+   [
+    "पोटदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "back_pain",
+  "slots": [
+   [
+    "पाठदुखी",
+    "कंबरदुखी",
+    "कमरदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "joint_pain",
+  "slots": [
+   [
+    "सांधेदुखी",
+    "गुडघेदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "body_aches",
+  "slots": [
+   [
+    "अंगदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ },
+ {
+  "concept": "ear_pain",
+  "slots": [
+   [
+    "कानदुखी"
+   ]
+  ],
+  "window": 1,
+  "ordered": false,
+  "negatable": true,
+  "verified": false,
+  "source": "manual",
+  "exact": true
+ }
+]

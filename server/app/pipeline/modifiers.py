@@ -16,6 +16,7 @@ CHAIN: dict[str, tuple[str, ...]] = {
     "hi": ("hi",),
     "hr": ("hi", "hr"),
     "pa": ("pa",),
+    "mr": ("mr",),
 }
 
 
@@ -90,6 +91,9 @@ def modifier_tokens(language: str) -> frozenset[str]:
     mods = load_modifiers(language)
     out: set[str] = {clean_token(w) for w in mods.get("since", [])}
     out |= set(number_words(language)) | set(unit_words(language))
+    for phrases in mods.get("relative_attached", {}).values():
+        for p in phrases:
+            out.update(_words(p))
     for phrases in mods.get("severity", {}).values():
         for p in phrases:
             out.update(_words(p))

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Mic } from "lucide-react";
-import { heroExamples, htmlLangOf, languageName, liveLanguageList } from "@/content/site";
+import { heroExamples, htmlLangOf, languageName } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function Highlighted({ text, match, animate }: { text: string; match: string; animate: boolean }) {
@@ -25,7 +25,7 @@ export function HeroSlip() {
 
   useEffect(() => {
     if (reduce || paused) return;
-    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 2000);
+    const t = window.setTimeout(() => setIdx((i) => (i + 1) % heroExamples.length), 5000);
     return () => window.clearTimeout(t);
   }, [idx, paused, reduce]);
 
@@ -58,16 +58,12 @@ export function HeroSlip() {
             <Highlighted text={ex.said} match={ex.match} animate={!reduce} />
           </p>
 
-          <p className="mt-4 flex items-center gap-2 text-[15px] text-ink-muted">
+          <p className="mt-4">
             <span className="rounded-full bg-canvas px-2.5 py-0.5 text-[13px] font-semibold text-ink ring-1 ring-line">
               {languageName(ex.language)}
             </span>
-            {!ex.verified && (
-              <span className="rounded border border-amber-200 bg-caution-bg px-1.5 py-0.5 text-[11px] text-caution">
-                pending native check
-              </span>
-            )}
           </p>
+          {!ex.verified && <p className="mt-2 text-[13px] text-ink-faint">Not yet reviewed by a native speaker</p>}
         </div>
 
         {/* The bridge */}
@@ -89,8 +85,8 @@ export function HeroSlip() {
         </div>
       </div>
 
-      <figcaption className="mt-4 flex items-center justify-between gap-4 px-1 text-[14px] text-ink-muted">
-        <span>Phrases from our {liveLanguageList()} lexicons</span>
+      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1 text-[14px] text-ink-muted">
+        <span>Each example is what our matcher really produces. Hover to pause.</span>
         <span className="flex gap-1.5" role="tablist" aria-label="Examples">
           {heroExamples.map((e, i) => (
             <button

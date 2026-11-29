@@ -1,4 +1,5 @@
 import type { PatientLang } from "@/lib/types";
+import { htmlLangFor } from "@/i18n";
 
 interface PatientQuoteProps {
   children: React.ReactNode;
@@ -10,7 +11,7 @@ interface PatientQuoteProps {
 /** The patient's own words, marked with the marigold highlighter. */
 export function PatientQuote({ children, className = "", language }: PatientQuoteProps) {
   return (
-    <span lang={language === "pa" ? "pa" : "hi"} className={`hl font-devanagari text-ink leading-relaxed ${className}`}>
+    <span lang={htmlLangFor(language ?? "hi")} className={`hl font-devanagari text-ink leading-relaxed ${className}`}>
       {children}
     </span>
   );

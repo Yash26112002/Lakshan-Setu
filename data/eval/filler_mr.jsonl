@@ -1,0 +1,10 @@
+{"id": "mr-filler-01", "language": "mr", "sentence": "मला सकाळपासून ताप आहे", "expected": ["fever"], "highlight": "ताप"}
+{"id": "mr-filler-02", "language": "mr", "sentence": "मी कालपासून आजारी आहे आणि डोके दुखत आहे", "expected": ["headache"]}
+{"id": "mr-filler-03", "language": "mr", "sentence": "मी बाहेर गेलो होतो तेव्हापासून पोटात दुखते", "expected": ["abdominal_pain"]}
+{"id": "mr-filler-04", "language": "mr", "sentence": "मी औषध घेतले आहे पण खोकला आहे", "expected": ["cough"], "highlight": "खोकला"}
+{"id": "mr-filler-05", "language": "mr", "sentence": "माझी आई दवाखान्यात गेली होती, मला चक्कर येते", "expected": ["dizziness"], "highlight": "चक्कर"}
+{"id": "mr-filler-06", "language": "mr", "sentence": "हातात दुखते", "expected": ["limb_pain"]}
+{"id": "mr-filler-07", "language": "mr", "sentence": "हाडात दुखते", "expected": ["bone_pain"]}
+{"id": "mr-filler-08", "language": "mr", "sentence": "मी रात्रीपासून आजारी आहे, उलटी होत आहे", "expected": ["vomiting"], "highlight": "उलटी"}
+{"id": "mr-filler-09", "language": "mr", "sentence": "ताप नाही पण डोके दुखत आहे", "expected": ["headache"], "denied": ["fever"]}
+{"id": "mr-filler-10", "language": "mr", "sentence": "मी नीट जेवलो पण पोटात दुखते", "expected": ["abdominal_pain"]}

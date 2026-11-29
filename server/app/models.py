@@ -105,9 +105,10 @@ class DoctorQuestion(SQLModel, table=True):
     text_en: str = ""
     text_hi: str
     text_pa: str = ""           # filled for Punjabi patients
+    text_mr: str = ""           # filled for Marathi patients
     kind: str = "free"          # yes_no | choice | free
     options_json: str = "[]"    # [{code, label_hi, label_en, icon}]
-    answer_text: Optional[str] = None   # what the patient said (Hindi, Haryanvi or Punjabi)
+    answer_text: Optional[str] = None   # what the patient said (Hindi, Haryanvi, Punjabi or Marathi)
     answer_code: Optional[str] = None   # option code when tapped or recognised
     answer_en: Optional[str] = None     # English for the doctor
     asked_at: datetime = Field(default_factory=_utcnow)
@@ -123,6 +124,7 @@ class Prescription(SQLModel, table=True):
     items_json: str = "[]"
     explanation_hi: str = ""
     explanation_pa: str = ""
+    explanation_mr: str = ""
     advice_json: str = "[]"      # [{code, en, hi, pa}]
     follow_up_days: Optional[int] = None
     notes_en: str = ""

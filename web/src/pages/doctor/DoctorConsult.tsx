@@ -8,7 +8,8 @@ import { LanguageBadge } from "@/components/doctor/LanguageBadge";
 import { PrescribePanel } from "@/components/doctor/PrescribePanel";
 import { StatusPill, demographics } from "@/components/doctor/StatusPill";
 import { PatientQuote } from "@/components/PatientQuote";
-import { explainText, rxLang } from "@/lib/rxText";
+import { explainText, rxLang, rxLanguageName } from "@/lib/rxText";
+import { questionIn } from "@/lib/questionText";
 import { SymptomTable } from "@/components/SymptomTable";
 import { TranscriptPanel } from "@/components/TranscriptPanel";
 import { Button } from "@/components/ui/button";
@@ -33,12 +34,12 @@ function Conversation({ questions, language }: { questions: ConsultQuestion[]; l
           <MessageCircleQuestion className="mt-0.5 h-5 w-5 text-stamp" aria-hidden="true" />
           <div>
             <p className="text-[16px] font-semibold text-ink">
-              {q.text_en || <span lang={language === "pa" && q.text_pa ? "pa" : "hi"}>{language === "pa" && q.text_pa ? q.text_pa : q.text_hi}</span>}
+              {q.text_en || <span lang={questionIn(q, language).htmlLang}>{questionIn(q, language).text}</span>}
               <span className="ml-2 text-[13px] font-normal text-ink-faint">{time(q.asked_at)}</span>
             </p>
             {q.text_en && (
-              <p lang={language === "pa" && q.text_pa ? "pa" : "hi"} className="text-[14px] text-ink-muted">
-                {language === "pa" && q.text_pa ? q.text_pa : q.text_hi}
+              <p lang={questionIn(q, language).htmlLang} className="text-[14px] text-ink-muted">
+                {questionIn(q, language).text}
               </p>
             )}
             {q.answered_at ? (
@@ -67,7 +68,7 @@ function SentSummary({ rx, sessionId, language, onNext }: { rx: Prescription; se
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Prescription sent
         </p>
         <p className="mt-1 text-[15px] text-ink-muted">
-          The patient is hearing it in {rl === "pa" ? "Punjabi" : "Hindi"} now and can download the slip.
+          The patient is hearing it in {rxLanguageName(rl)} now and can download the slip.
           {rx.approved_at && ` Sent at ${time(rx.approved_at)}.`}
         </p>
       </div>

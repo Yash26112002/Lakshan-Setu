@@ -1,7 +1,7 @@
 // Everything on the homepage that you will want to edit lives here.
 // Change the text, save, and the page updates.
 //
-// Language codes: "hi" = Hindi, "hr" = Haryanvi, "pa" = Punjabi. They are OUR codes.
+// Language codes: "hi" = Hindi, "hr" = Haryanvi, "pa" = Punjabi, "mr" = Marathi. They are OUR codes.
 // For the HTML `lang` attribute always use the language's `htmlLang` (see `languages` below):
 // lang="hr" would mean Croatian, not Haryanvi.
 // Every Haryanvi and Punjabi line below was written by an AI and has NOT been
@@ -29,10 +29,11 @@ export interface LanguageEntry {
   native: string;
   /** Only "live" languages are shown on the homepage. */
   status: "live" | "soon";
-  /** One line under the hero headline. */
-  tagline: string;
-  /** "The doctor decides. The app listens and explains." in this language (blue band). */
-  principleLine: string;
+  /** Optional. No longer shown on the homepage (the page never repeats one line per language),
+   *  so a new language does not need it. */
+  tagline?: string;
+  /** Optional, same as `tagline`. */
+  principleLine?: string;
 }
 
 /** The ONE list of patient languages. Every language-specific line on the homepage is read from
@@ -57,6 +58,11 @@ export const languages = [
     tagline: "ਤੁਹਾਡੀ ਬੋਲੀ, ਡਾਕਟਰ ਦੀ ਸਮਝ।",
     principleLine: "ਫ਼ੈਸਲਾ ਡਾਕਟਰ ਦਾ। ਸੁਣਨਾ ਤੇ ਸਮਝਾਉਣਾ ਸਾਡਾ।",
   },
+  {
+    code: "mr", htmlLang: "mr", name: "Marathi", native: "मराठी", status: "live",
+    tagline: "तुमची बोली, डॉक्टरांची समज.",
+    principleLine: "निर्णय डॉक्टरांचा. ॲप फक्त ऐकते आणि समजावते.",
+  },
 ] as const satisfies readonly LanguageEntry[];
 
 export type LangCode = (typeof languages)[number]["code"];
@@ -74,8 +80,11 @@ export const liveLanguageList = (): string => {
 };
 
 export const site = {
-  /** Shown in the footer and the team section. */
-  builtFor: "Built for the Wispr × Scaler hackathon, 2026",
+  /** Optional line under the team heading. Hidden when empty. */
+  teamLine: "",
+
+  /** Footer line explaining the name. */
+  meaning: "लक्षण सेतु means a bridge for symptoms.",
 
   /** After uploading the demo to YouTube, paste the video id here
    *  (the part after "v=" in https://www.youtube.com/watch?v=XXXXXXXXXXX). */
@@ -139,60 +148,123 @@ export const heroExamples: Array<{
       said: "पेट में जलन नहीं है लेकिन सिर में दर्द है",
       match: "सिर में दर्द",
       language: "hi",
-      doctor: "Headache. Denies: stomach burning",
+      doctor: "Headache. Denies: burning in the stomach",
       verified: false,
     },
     {
       said: "गोड्डे दुखै सैं अर कमर टूट री सै",
       match: "गोड्डे दुखै",
       language: "hr",
-      doctor: "Joint pain, back pain",
+      doctor: "Joint or knee pain, back pain",
       verified: false,
     },
     {
       said: "ਪਿਸ਼ਾਬ ਕਰਦੇ ਸਮੇਂ ਜਲਣ ਹੁੰਦੀ ਹੈ",
       match: "ਪਿਸ਼ਾਬ ਕਰਦੇ ਸਮੇਂ ਜਲਣ",
       language: "pa",
-      doctor: "Burning urination",
+      doctor: "Burning while passing urine",
+      verified: false,
+    },
+    {
+      said: "मला तीन दिवसांपासून डोके खूप दुखत आहे",
+      match: "डोके खूप दुखत",
+      language: "mr",
+      doctor: "Headache, 3 days, severe",
       verified: false,
     },
   ];
 
-/** The languages section: the same complaint said in each language. A language with no phrase on
- *  a row simply gets no tile on that row. */
-export const languageCompare: Array<{
-  meaning: string;
-  phrases: Partial<Record<LangCode, string>>;
-  doctor: string;
+/** The three problem cards. All homepage phrases live in this file. */
+export const problems: Array<{
+  language: LangCode;
+  said: string;
+  icon: "phrase" | "words" | "medicine";
+  title: string;
+  body: string;
 }> = [
-    {
-      meaning: "My head has hurt for three days",
-      phrases: {
-        hi: "तीन दिन से सिर में दर्द है",
-        hr: "तीन दिन तै सिर में दर्द सै",
-        pa: "ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ",
-      },
-      doctor: "Headache, 3 days",
+  {
+    language: "hi",
+    said: "जी घबरा रहा है",
+    icon: "phrase",
+    title: "One phrase, several meanings",
+    body: "It can mean palpitations, restlessness or nausea. The app keeps the patient's exact words and shows the doctor what else the phrase may mean.",
+  },
+  {
+    language: "hr",
+    said: "गोड्डे दुखै सैं",
+    icon: "words",
+    title: "Everyday words, not textbook ones",
+    body: "Patients say godde for their knees. The app knows the local word, gives the doctor \"Joint or knee pain\", and keeps the patient's word beside it.",
+  },
+  {
+    language: "mr",
+    said: "गोळी कधी घ्यायची?",
+    icon: "medicine",
+    title: "Medicines leave unexplained",
+    body: "The prescription is written in English. The app reads every medicine aloud in the patient's language and gives a slip with morning, afternoon and night marked.",
+  },
+];
+
+/** The Languages section's one example card: one complaint, shown in one language at a time.
+ *  Every `doctor` line is the real output of the matcher for these phrases
+ *  (check with server/scripts/check_homepage_examples.py). A language with no phrase on an example
+ *  simply gets no tab for it. */
+export const languageCompare: Array<{
+  id: string;
+  /** Short English name for the example picker. */
+  label: string;
+  phrases: Partial<Record<LangCode, string>>;
+  /** One line per finding, as the doctor's screen shows it. */
+  doctor: string[];
+  /** Optional "May mean" line under the findings. */
+  mayMean?: string;
+}> = [
+  {
+    id: "fever",
+    label: "Fever and body ache",
+    phrases: {
+      hi: "दो दिन से तेज़ बुखार और बदन में दर्द है",
+      hr: "दो दिन तै तेज़ बुखार सै अर बदन में दर्द सै",
+      pa: "ਦੋ ਦਿਨਾਂ ਤੋਂ ਤੇਜ਼ ਬੁਖ਼ਾਰ ਤੇ ਸਰੀਰ ਵਿੱਚ ਦਰਦ ਹੈ",
+      mr: "दोन दिवसांपासून खूप ताप आणि अंग दुखत आहे",
     },
-    {
-      meaning: "I feel dizzy",
-      phrases: {
-        hi: "मुझे चक्कर आते हैं",
-        hr: "म्हारै चक्कर आवै सै",
-        pa: "ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ",
-      },
-      doctor: "Dizziness (chakkar)",
+    doctor: ["Fever, 2 days, severe", "Body aches, 2 days, severe"],
+  },
+  {
+    id: "headache",
+    label: "Headache",
+    phrases: {
+      hi: "तीन दिन से सिर में दर्द है",
+      hr: "तीन दिन तै सिर में दर्द सै",
+      pa: "ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ",
+      mr: "तीन दिवसांपासून डोके दुखत आहे",
     },
-    {
-      meaning: "I do not have fever",
-      phrases: {
-        hi: "मुझे बुखार नहीं है",
-        hr: "म्हारै बुखार कोनी सै",
-        pa: "ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ",
-      },
-      doctor: "Denies: fever",
+    doctor: ["Headache, 3 days"],
+  },
+  {
+    id: "dizzy",
+    label: "Dizziness",
+    phrases: {
+      hi: "मुझे चक्कर आते हैं",
+      hr: "म्हारै चक्कर आवै सै",
+      pa: "ਮੈਨੂੰ ਚੱਕਰ ਆਉਂਦੇ ਹਨ",
+      mr: "मला चक्कर येतात",
     },
-  ];
+    doctor: ["Dizziness (chakkar)"],
+    mayMean: "May mean: vertigo, near-fainting (blackouts)",
+  },
+  {
+    id: "nofever",
+    label: "No fever",
+    phrases: {
+      hi: "मुझे बुखार नहीं है",
+      hr: "म्हारै बुखार कोनी सै",
+      pa: "ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਨਹੀਂ ਹੈ",
+      mr: "मला ताप नाही",
+    },
+    doctor: ["Denies: fever"],
+  },
+];
 
 /** Illustrative cases for the stories strip: built from our phrase lists, not real patients.
  *  Save the photos in web/public/stories/ with exactly these file names (see HOMEPAGE_CONTENT.md).
@@ -207,6 +279,8 @@ export const stories: Array<{
   photo: string;
   /** What the picture shows, for screen readers. */
   alt: string;
+  /** Label before `doctorSaw` (default "Doctor sees"). */
+  footLabel?: string;
 }> = [
     {
       who: "A 58-year-old woman",
@@ -241,15 +315,15 @@ export const stories: Array<{
       alt: "A woman holds her shoulder while a doctor with a phone in hand listens in a busy waiting room",
     },
     {
-      who: "A 54-year-old farmer",
-      place: "Village dispensary, Haryana",
-      language: "hr",
-      said: "सीने में गैस का दर्द से, पसीना भी आवे",
+      who: "A 64-year-old farmer",
+      place: "Village health sub-centre, Maharashtra",
+      language: "mr",
+      said: "दोन दिवसांपासून खोकला आणि ताप आहे",
       happened:
-        "Both symptoms are written down for the doctor. The app does not judge how serious they are; the doctor does.",
-      doctorSaw: "Chest pain, sweating",
-      photo: "/stories/dispensary-haryana.jpg",
-      alt: "A doctor checks an older man's blood pressure while the man rests a hand on his chest",
+        "A health worker helped him use the kiosk. The doctor, in another village, read both symptoms with his own words beside them.",
+      doctorSaw: "Cough, 2 days. Fever, 2 days",
+      photo: "/stories/subcentre-maharashtra.jpg",
+      alt: "An older man in a white cap rests a hand on his chest and points at a tablet while a woman in a saree listens, in a village health centre",
     },
     {
       who: "A 62-year-old grandmother",
@@ -258,7 +332,8 @@ export const stories: Array<{
       said: "ਦਵਾਈ ਕਦੋਂ ਖਾਣੀ ਹੈ?",
       happened:
         "She hears each medicine read aloud in Punjabi and takes home a slip with morning, afternoon and night marked.",
-      doctorSaw: "Prescription explained and downloaded",
+      footLabel: "She took home",
+      doctorSaw: "A slip in Punjabi and English, with morning, afternoon and night marked",
       photo: "/stories/chc-punjab.jpg",
       alt: "An elderly woman holds a medicine slip while a young man shows her something on his phone",
     },
@@ -268,16 +343,44 @@ export const stories: Array<{
       language: "hi",
       said: "कोई दवाई बता दो",
       happened: "The app gently says the doctor will decide, and tells the doctor she asked.",
-      doctorSaw: "Asked for medicine during intake",
+      doctorSaw: "Asked for medicine at the kiosk",
       photo: "/stories/chc-rajasthan.jpg",
       alt: "An elderly woman looks at a phone while a young doctor waits at his desk",
     },
   ];
 
-/** Two optional photos. An empty `src` hides the picture and the layout stays balanced.
- *  To use one: save it in web/public/scenes/ and set src to "/scenes/kiosk-waiting-room.jpg"
- *  or "/scenes/village-reach.jpg". */
+/** Photos used by the homepage. An empty `src` hides the picture and the layout stays complete.
+ *  Files live in web/public/scenes/. */
 export const sectionPhotos = {
-  kiosk: { src: "", alt: "A village woman speaks to a kiosk in a clinic waiting room" },
-  reach: { src: "", alt: "A health worker holds a phone while a village woman describes her problem" },
+  kiosk: { src: "/scenes/consult.jpeg", alt: "A doctor listens to a patient across a clinic desk, with a tablet beside her notes" },
+  reach: { src: "/scenes/village-reach.jpeg", alt: "An ASHA worker helps an elderly woman use a tablet at a village health centre" },
+  demoPoster: { src: "/scenes/demo-poster.jpg", alt: "The patient kiosk and the doctor's screen side by side during a visit" },
 };
+
+/** Questions people ask. `{LIVE}` is replaced with the live language names when rendered. */
+export const faq: Array<{ q: string; a: string }> = [
+  {
+    q: "Does Lakshan Setu diagnose or prescribe?",
+    a: "No. It writes down what the patient says, gives the doctor a short English summary, and explains the doctor's prescription to the patient. Every medical decision is the doctor's.",
+  },
+  {
+    q: "Which languages does it support?",
+    a: "{LIVE}, today. Haryanvi is understood through our own Haryanvi phrase list on top of Hindi speech recognition. More regional languages are being added.",
+  },
+  {
+    q: "What if a phrase can mean more than one thing?",
+    a: "The doctor sees the patient's exact words, the most likely meaning, and what else it may mean, so they can ask before deciding.",
+  },
+  {
+    q: "Does the patient need to read or type?",
+    a: "No. Every prompt is read aloud, and the patient can speak instead of typing. Typing is there for anyone who prefers it.",
+  },
+  {
+    q: "What happens to the patient's voice recording?",
+    a: "It is sent to Sarvam AI, our speech provider, to be turned into text. Lakshan Setu does not save the recording. The text of the visit is saved so the doctor can read it.",
+  },
+  {
+    q: "Is this a medical device?",
+    a: "No. It is a communication aid for taking a history and explaining prescriptions. It does not replace a doctor's examination. In an emergency, call 108.",
+  },
+];

@@ -1,5 +1,5 @@
 """
-Build a simple sentence for each RxItem in the patient's language (Hindi or Punjabi) using
+Build a simple sentence for each RxItem in the patient's language (Hindi, Punjabi or Marathi) using
 data/rx/rx_templates.json, plus the morning / afternoon / night dose slots the patient screen
 and PDF show. Haryanvi patients get Hindi.
 
@@ -41,7 +41,7 @@ def _all_templates() -> dict:
 
 def _t(lang: str) -> dict:
     """Template section for a patient language. hr (and anything unknown) reads Hindi."""
-    return _all_templates()["pa" if lang == "pa" else "hi"]
+    return _all_templates()[lang if lang in ("pa", "mr") else "hi"]
 
 
 def _slots_of(frequency: str) -> tuple[bool, bool, bool]:
@@ -76,7 +76,7 @@ def frequency_text(frequency: str, lang: str = "hi") -> str:
 
 
 def duration_text(item: RxItem, lang: str = "en") -> str:
-    """Short "3 days" label in English, Hindi or Punjabi."""
+    """Short "3 days" label in English, Hindi, Punjabi or Marathi."""
     if item.duration_days:
         n, kind = item.duration_days, "days"
     elif item.duration_weeks:
@@ -109,7 +109,7 @@ def explain_item(item: RxItem, lang: str = "hi") -> str:
         parts.append(t["duration_days"].replace("{n}", str(item.duration_days)))
     elif item.duration_weeks:
         parts.append(t["duration_weeks"].replace("{n}", str(item.duration_weeks)))
-    return ", ".join(parts) + "।"
+    return ", ".join(parts) + t.get("stop", "।")
 
 
 def explain_items(items: list[RxItem], lang: str = "hi") -> str:

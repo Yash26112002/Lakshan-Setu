@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 from .normalise import normalise
 
-# Written as text, compared token by token after normalisation. Punjabi lines: TODO verify.
+# Written as text, compared token by token after normalisation. Punjabi and Marathi lines: TODO verify.
 _MEDICINE_PHRASES = (
     "दवा बता", "दवा बताओ", "दवा बताइए", "दवाई बता", "दवाई बताओ", "दवाई बताइए",
     "दवा दे", "दवा दो", "दवा दीजिए", "दवाई दे", "दवाई दो", "दवाई दीजिए",
@@ -18,25 +18,31 @@ _MEDICINE_PHRASES = (
     "dawa bata", "dawai de", "dawa de",
     "ਦਵਾਈ ਦੱਸ", "ਦਵਾਈ ਦੱਸੋ", "ਦਵਾਈ ਦੇ", "ਦਵਾਈ ਦਿਓ", "ਦਵਾਈ ਦੇਵੋ",
     "ਗੋਲੀ ਦੇ", "ਗੋਲੀ ਦਿਓ", "ਗੋਲੀ ਦੱਸ", "ਟੀਕਾ",
+    # Marathi
+    "औषध सांगा", "औषध द्या", "औषध लिहा", "गोळी द्या", "गोळी सांगा", "गोळ्या द्या", "काहीतरी औषध द्या", "औषध दे",
 )
 
 # One-word finishers: a whole token, and the utterance is short or the word comes last.
-_FINISH_WORDS = ("बस", "bas", "ਬੱਸ", "ਬਸ")
+_FINISH_WORDS = ("बस", "bas", "ਬੱਸ", "ਬਸ", "बस्स", "बास")
 # Longer finishers: only when the whole utterance is short ("मुझे बुखार हो गया" is a symptom).
-_FINISH_PHRASES = ("हो गया", "इतना ही", "खत्म", "ho gaya", "ਹੋ ਗਿਆ", "ਇੰਨਾ ਹੀ", "ਖਤਮ")
+_FINISH_PHRASES = ("हो गया", "इतना ही", "खत्म", "ho gaya", "ਹੋ ਗਿਆ", "ਇੰਨਾ ਹੀ", "ਖਤਮ",
+                   "एवढंच", "एवढेच", "इतकंच", "इतकेच", "झालं", "झाले", "संपलं")
 # "बस इतना ही बताना है": a longer way to say "that's all", only when no symptom was said.
-_FINISH_LONG = ("बस इतना ही", "बस इतना", "bas itna", "ਬੱਸ ਇੰਨਾ ਹੀ", "ਬਸ ਇੰਨਾ ਹੀ", "ਬੱਸ ਇੰਨਾ", "ਬਸ ਇੰਨਾ")
+_FINISH_LONG = ("बस इतना ही", "बस इतना", "bas itna", "ਬੱਸ ਇੰਨਾ ਹੀ", "ਬਸ ਇੰਨਾ ਹੀ", "ਬੱਸ ਇੰਨਾ", "ਬਸ ਇੰਨਾ",
+                "बस एवढंच", "बस एवढेच", "बस इतकंच", "एवढंच सांगायचं आहे", "एवढेच सांगायचे आहे", "एवढंच सांगायचंय")
 _LONG_UTTERANCE = 6
 _SHORT_UTTERANCE = 4
 # "बस में", "बस से": the bus, not "that's all".
 _POSTPOSITIONS = frozenset(
-    ("में", "से", "को", "का", "की", "के", "पर", "ने", "ਵਿੱਚ", "ਵਿਚ", "ਤੋਂ", "ਦਾ", "ਦੀ", "ਦੇ", "ਨੂੰ", "ਉੱਤੇ")
+    ("में", "से", "को", "का", "की", "के", "पर", "ने", "ਵਿੱਚ", "ਵਿਚ", "ਤੋਂ", "ਦਾ", "ਦੀ", "ਦੇ", "ਨੂੰ", "ਉੱਤੇ",
+     "मध्ये", "ला", "वर", "साठी", "पासून", "तून", "चा", "ची", "चे")
 )
 
 _REPEAT_PHRASES = (
     "फिर से बोलो", "फिर से बोलिए", "दोबारा बोलो", "दोबारा बोलिए",
     "समझ नहीं आया", "samajh nahi aaya",
     "ਫਿਰ ਬੋਲੋ", "ਦੁਬਾਰਾ ਬੋਲੋ", "ਸਮਝ ਨਹੀਂ ਆਇਆ",
+    "पुन्हा सांगा", "परत सांगा", "पुन्हा बोला", "समजले नाही", "समजलं नाही", "समजला नाही",
 )
 
 

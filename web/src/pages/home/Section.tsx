@@ -7,11 +7,11 @@ export function Container({ children, className = "" }: { children: React.ReactN
 const TONES = {
   paper: "bg-paper",
   canvas: "bg-canvas",
-  stamp: "bg-stamp text-white",
+  setu: "bg-setu text-white",
 } as const;
 
 /** Every homepage section uses this, so the vertical spacing is identical everywhere.
- *  Neighbouring sections must not share a tone; the blue (stamp) band appears once. */
+ *  Neighbouring sections must not share a tone; the dark (setu) band appears once. */
 export function Section({
   id,
   tone,
@@ -24,18 +24,22 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-24 py-16 lg:py-20", TONES[tone], className)}>
+    <section id={id} className={cn("scroll-mt-24 py-20 lg:py-28", TONES[tone], className)}>
       {children}
     </section>
   );
 }
 
-/** Heading block. Whatever follows it starts at `mt-10`. */
+/** Heading block. Whatever follows it starts at `mt-12`. */
 export function SectionHead({ title, sub, onDark = false }: { title: string; sub?: string; onDark?: boolean }) {
   return (
     <div className="max-w-[40rem]">
-      <h2 className={cn("font-display text-[32px] leading-[1.15] sm:text-[40px]", onDark ? "text-white" : "text-ink")}>{title}</h2>
-      {sub && <p className={cn("mt-3 text-[17px] sm:text-[18px]", onDark ? "text-white/85" : "text-ink-muted")}>{sub}</p>}
+      <h2 className={cn("font-display text-[32px] leading-[1.12] lg:text-[42px]", onDark ? "text-white" : "text-ink")}>{title}</h2>
+      {sub && (
+        <p className={cn("mt-4 max-w-[36rem] text-[18px] leading-relaxed lg:text-[19px]", onDark ? "text-white/80" : "text-ink-muted")}>
+          {sub}
+        </p>
+      )}
     </div>
   );
 }

@@ -220,5 +220,101 @@
   "label_en": "Stool discharge",
   "system": "gastrointestinal",
   "may_mean": []
+ },
+ {
+  "id": "chest_change",
+  "label_en": "Chest change",
+  "system": "cardiovascular",
+  "may_mean": []
+ },
+ {
+  "id": "constipation",
+  "label_en": "Constipation",
+  "system": "general",
+  "may_mean": []
+ },
+ {
+  "id": "eye_pressure",
+  "label_en": "Eye pressure",
+  "system": "eye",
+  "may_mean": []
+ },
+ {
+  "id": "head_discomfort",
+  "label_en": "Head discomfort",
+  "system": "neurological",
+  "may_mean": []
+ },
+ {
+  "id": "nose_discharge",
+  "label_en": "Nose discharge",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "nose_discomfort",
+  "label_en": "Nose discomfort",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "nose_itching",
+  "label_en": "Nose itching",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "nose_pain",
+  "label_en": "Nose pain",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "nose_swelling",
+  "label_en": "Nose swelling",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "skin_discharge",
+  "label_en": "Skin discharge",
+  "system": "skin",
+  "may_mean": []
+ },
+ {
+  "id": "skin_discomfort",
+  "label_en": "Skin discomfort",
+  "system": "skin",
+  "may_mean": []
+ },
+ {
+  "id": "stool_discomfort",
+  "label_en": "Stool discomfort",
+  "system": "gastrointestinal",
+  "may_mean": []
+ },
+ {
+  "id": "throat_bleeding",
+  "label_en": "Throat bleeding",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_change",
+  "label_en": "Throat change",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "throat_discharge",
+  "label_en": "Throat discharge",
+  "system": "respiratory",
+  "may_mean": []
+ },
+ {
+  "id": "urine_discomfort",
+  "label_en": "Urine discomfort",
+  "system": "urinary",
+  "may_mean": []
  }
 ]

@@ -50,6 +50,14 @@ def _first_label(language: str, key: str, tokens: list[str]) -> Optional[str]:
     return None
 
 
+def _plain_number(tok: str) -> str:
+    """A digit token as plain ASCII digits (also Devanagari digits: "३" -> "3")."""
+    try:
+        return str(int(tok))
+    except ValueError:
+        return tok
+
+
 def extract_duration(text: str, language: str = "hi") -> Optional[str]:
     tokens = _tokens(text)
     since = {clean_token(w) for w in load_modifiers(language).get("since", [])}
@@ -61,13 +69,18 @@ def extract_duration(text: str, language: str = "hi") -> Optional[str]:
             if i >= 0 and i + len(p) < len(tokens) and tokens[i + len(p)] in since:
                 return label
 
+    # Marathi glues "since" to the word ("सकाळपासून"): those forms stand alone.
+    for label, phrases in phrase_groups(language, "relative_attached").items():
+        if any(_find(tokens, p) >= 0 for p in phrases):
+            return label
+
     numbers, units = number_words(language), unit_words(language)
     for i in range(len(tokens) - 1):
         tok, nxt = tokens[i], tokens[i + 1]
         if nxt not in units:
             continue
         if tok.isdigit() or tok in numbers:
-            num = numbers.get(tok, tok)
+            num = numbers.get(tok) or _plain_number(tok)
             singular, plural = units[nxt]
             return f"{num} {singular if num == '1' else plural}"
     return None

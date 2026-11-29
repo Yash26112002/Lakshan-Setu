@@ -170,12 +170,14 @@ async def ask_question(
 
     template_id = None
     text_pa = ""
+    text_mr = ""
     if body.template_id:
         tpl = question_template(body.template_id)
         if not tpl:
             raise HTTPException(status_code=404, detail="Unknown question template")
         template_id, text_en, text_hi, kind, options = tpl["id"], tpl["en"], tpl["hi"], tpl["kind"], tpl["options"]
         text_pa = tpl.get("pa", "")
+        text_mr = tpl.get("mr", "")
     else:
         text_en = (body.text_en or "").strip()
         text_hi = (body.text_hi or "").strip()
@@ -208,6 +210,8 @@ async def ask_question(
     # Punjabi patients read and hear Punjabi: use the template's text, else translate.
     if ps.language == "pa" and not text_pa and text_en:
         text_pa = await translate(text_en, "en-IN", "pa-IN") or ""
+    if ps.language == "mr" and not text_mr and text_en:
+        text_mr = await translate(text_en, "en-IN", "mr-IN") or ""
 
     q = DoctorQuestion(
         session_id=session_id,
@@ -216,6 +220,7 @@ async def ask_question(
         text_en=text_en,
         text_hi=text_hi,
         text_pa=text_pa,
+        text_mr=text_mr,
         kind=kind,
         options_json=json.dumps(options, ensure_ascii=False),
     )

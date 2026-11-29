@@ -11,18 +11,18 @@ const realBio = (bio: string) => (bio.trim() && !bio.trim().startsWith("Replace"
 
 export function Team() {
   return (
-    <Section id="team" tone="paper">
+    <Section id="team" tone="canvas">
       <Container>
-        <SectionHead title="The team" sub={site.builtFor} />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <SectionHead title="The people building it" sub={site.teamLine.trim() || undefined} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {site.founders.map((f) => {
             const bio = realBio(f.bio);
             return (
               <article
                 key={f.name + f.role}
-                className="flex h-full flex-col gap-5 rounded-[22px] border border-line bg-paper p-6 shadow-slip sm:flex-row"
+                className="flex h-full flex-col gap-5 rounded-[20px] border border-line bg-paper p-6 shadow-slip sm:flex-row"
               >
-                <Avatar name={f.name} src={f.photo} className="h-24 w-24 shrink-0 rounded-[22px] text-2xl md:h-28 md:w-28" />
+                <Avatar name={f.name} src={f.photo} className="h-24 w-24 shrink-0 rounded-[14px] text-2xl md:h-28 md:w-28" />
                 <div className="flex flex-1 flex-col">
                   <h3 className="font-display text-[28px] leading-tight text-ink">{f.name}</h3>
                   <p className="mt-1 text-[16px] font-semibold text-stamp">{f.role}</p>

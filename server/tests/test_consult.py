@@ -194,7 +194,7 @@ def test_session_language_is_stored_and_validated(client: TestClient) -> None:
     doc = _doctor_headers(client)
     bad = client.post("/api/sessions", json={"name": "राम", "age": 30, "language": "fr"})
     assert bad.status_code == 422
-    for lang in ("hi", "hr", "pa"):
+    for lang in ("hi", "hr", "pa", "mr"):
         r = client.post("/api/sessions", json={"name": "राम", "age": 30, "language": lang})
         assert r.status_code == 201
         assert r.json()["language"] == lang
@@ -202,7 +202,7 @@ def test_session_language_is_stored_and_validated(client: TestClient) -> None:
         assert client.get(f"/api/sessions/{sid}/state").json()["language"] == lang
         client.post(f"/api/sessions/{sid}/finish")
     queue = client.get("/api/doctor/queue", headers=doc).json()
-    assert sorted(e["language"] for e in queue) == ["hi", "hr", "pa"]
+    assert sorted(e["language"] for e in queue) == ["hi", "hr", "mr", "pa"]
 
 
 def test_punjabi_patient_gets_punjabi_replies_and_question_text(client: TestClient) -> None:
@@ -390,10 +390,109 @@ def test_dose_pattern_wording_for_every_combination() -> None:
         pattern = "-".join(bits)
         slots = dose_slots(pattern)
         assert [slots["morning"], slots["afternoon"], slots["night"]] == [b == "1" for b in bits]
-        for lang in ("hi", "pa"):
+        for lang in ("hi", "pa", "mr"):
             assert bool(frequency_text(pattern, lang)) == ("1" in bits), (pattern, lang)
     assert frequency_text("1-0-0", "hi") == "दिन में एक बार, सुबह"
     assert frequency_text("1-1-1", "hi") == "दिन में तीन बार, सुबह, दोपहर और रात को"
     # Codes saved by older builds still read the same.
     assert frequency_text("tds", "hi") == "दिन में तीन बार"
     assert dose_slots("bd") == {"morning": True, "afternoon": False, "night": True}
+
+
+# ── Marathi end to end ────────────────────────────────────────────────────────
+
+def _marathi_visit_with_rx(client: TestClient, doc: dict) -> int:
+    sid = client.post("/api/sessions", json={"name": "सुनील पाटील", "age": 52, "sex": "M", "language": "mr"}).json()["id"]
+    turn = client.post(f"/api/sessions/{sid}/utterances", json={"text": "मला तीन दिवसांपासून डोके खूप दुखत आहे", "source": "typed"}).json()
+    assert turn["say"] == "ठीक आहे, आणखी काही?"
+    assert [m["label_en"] for m in turn["matches"]] == ["Headache"]
+    fin = client.post(f"/api/sessions/{sid}/finish").json()
+    assert "डॉक्टरांपर्यंत" in fin["say"]
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "since_when"}, headers=doc).json()
+    assert q["text_mr"] == "ही तक्रार कधीपासून आहे?"
+    assert q["options"][1]["label_mr"] == "२-३ दिवसांपासून"
+    state = client.get(f"/api/sessions/{sid}/state").json()
+    assert state["question"]["text_mr"] == q["text_mr"] and state["language"] == "mr"
+    client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"text": "एका आठवड्यापासून"})
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["questions"][0]["answer_code"] == "one_week"
+
+    item = {"medicine": "Paracetamol", "strength": "500 mg", "dose_count": "1", "form": "tablet",
+            "frequency": "1-1-1", "timing": "after_food", "duration_days": 3}
+    preview = client.post("/api/doctor/rx/preview", json={"items": [item]}, headers=doc).json()
+    assert preview[0]["explain_mr"] == "Paracetamol 500 mg ची एक गोळी, दिवसातून तीनदा, सकाळी, दुपारी आणि रात्री, जेवणानंतर, 3 दिवसांसाठी."
+    sent = client.post(
+        f"/api/sessions/{sid}/rx/approve",
+        json={"items": [item], "advice_codes": ["fluids", "rest"], "follow_up_days": 5}, headers=doc,
+    )
+    assert sent.status_code == 200, sent.text
+    return sid
+
+
+def test_marathi_prescription_in_state_and_pdf(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _marathi_visit_with_rx(client, doc)
+    rx = client.get(f"/api/sessions/{sid}/state").json()["prescription"]
+    assert rx["items"][0]["timing_mr"] == "जेवणानंतर"
+    assert rx["items"][0]["duration_mr"] == "3 दिवस"
+    assert [a["mr"] for a in rx["advice"]] == ["पाणी आणि द्रवपदार्थ जास्त प्या.", "आराम करा."]
+    assert rx["follow_up_mr"] == "5 दिवसांनी पुन्हा दाखवा."
+    assert rx["follow_up_hi"] == "5 दिन बाद फिर से दिखाइए।"          # Hindi is unchanged
+    pdf = client.get(f"/api/sessions/{sid}/prescription.pdf")
+    assert pdf.status_code == 200 and pdf.content[:5] == b"%PDF-"
+    text, fonts = _pdf_text_and_fonts(pdf.content)
+    assert any("Mukta" in f for f in fonts) and not any("Gurmukhi" in f for f in fonts)   # Devanagari fonts
+    assert "Paracetamol 500 mg" in text and "Review after 5 days" in text
+
+
+def test_every_template_has_marathi_text_the_fonts_can_draw() -> None:
+    import json
+
+    from fontTools.ttLib import TTFont
+
+    from app.paths import ASSETS_DIR, DATA_DIR
+    from app.pdf import _TEXT
+
+    for q in json.loads((DATA_DIR / "consult" / "questions.json").read_text("utf-8")):
+        assert q["mr"] and q["verified"] is False
+        for o in q.get("options", []):
+            assert o["label_mr"]
+    advice = [a["mr"] for a in json.loads((DATA_DIR / "consult" / "advice.json").read_text("utf-8"))]
+    assert all(advice)
+    rx = json.loads((DATA_DIR / "rx" / "rx_templates.json").read_text("utf-8"))
+    for section, hi_vals in rx["hi"].items():
+        if isinstance(hi_vals, dict):
+            assert set(rx["mr"][section]) == set(hi_vals), section
+        else:
+            assert rx["mr"][section]
+    assert rx["verified"]["mr"] is False
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for v in node.values():
+                yield from strings(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from strings(v)
+
+    cmap = TTFont(ASSETS_DIR / "fonts" / "Mukta_400Regular.ttf").getBestCmap()
+    chars = {c for t in [*strings(rx["mr"]), *advice, *strings(_TEXT["mr"])] for c in t if not c.isspace()}
+    assert not {c for c in chars if ord(c) not in cmap}
+
+
+def test_marathi_yes_no_and_custom_question_without_a_key(client: TestClient) -> None:
+    from app.pipeline.consult import resolve_answer
+
+    assert resolve_answer("yes_no", [], "नाही, ताप नाही") == "no"
+    assert resolve_answer("yes_no", [], "होय") == "yes"
+    doc = _doctor_headers(client)
+    sid = client.post("/api/sessions", json={"name": "सुनील", "age": 40, "language": "mr"}).json()["id"]
+    client.post(f"/api/sessions/{sid}/finish")
+    q = client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "fever"}, headers=doc).json()
+    assert [o["label_mr"] for o in q["options"]] == ["होय", "नाही"]
+    state = client.post(f"/api/sessions/{sid}/questions/{q['id']}/answer", json={"code": "no"}).json()
+    assert state["status"] == "in_consult"
+    hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
+    assert hist["questions"][0]["answer_text"] == "नाही" and hist["questions"][0]["answer_en"] == "No"

@@ -35,7 +35,7 @@ from app.pipeline.lexicon import load_concepts, match_phrases  # noqa: E402
 
 EVAL_DIR = _REPO_ROOT / "data" / "eval"
 OUTPUT_FILE = _REPO_ROOT / "var" / "eval.json"
-LANGUAGES = ("hi", "hr", "pa")
+LANGUAGES = ("hi", "hr", "pa", "mr")
 
 
 def _read(name: str) -> list[dict]:

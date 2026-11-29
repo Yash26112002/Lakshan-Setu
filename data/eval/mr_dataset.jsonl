@@ -1,0 +1,1337 @@
+{"id": "mr-row-2", "language": "mr", "sentence": "छातीच्या हाडाच्या अगदी मागे एक प्रकारची जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-3", "language": "mr", "sentence": "प्रकारचा सतत जाणवणारा खोकला", "expected": ["cough"]}
+{"id": "mr-row-4", "language": "mr", "sentence": "सतत एक प्रकारचा खोकला", "expected": ["cough"]}
+{"id": "mr-row-5", "language": "mr", "sentence": "घशात एक प्रकारची अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-6", "language": "mr", "sentence": "पोटाच्या वरच्या भागामध्ये एक प्रकारची सौम्य वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-7", "language": "mr", "sentence": "पोटात एक प्रकारचा वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-9", "language": "mr", "sentence": "छातीत एक प्रकारचा दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-13", "language": "mr", "sentence": "थोडा कफ", "expected": ["phlegm"]}
+{"id": "mr-row-15", "language": "mr", "sentence": "पोटात खूप वायू", "expected": ["gas"]}
+{"id": "mr-row-16", "language": "mr", "sentence": "विशेषतः रात्री खूप छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-17", "language": "mr", "sentence": "खूप जास्त प्रमाणात स्त्राव (phlegm) बाहेर पडत", "expected": ["phlegm"]}
+{"id": "mr-row-18", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप जास्त कफ", "expected": ["phlegm"]}
+{"id": "mr-row-19", "language": "mr", "sentence": "गेल्या आठवड्यात खूप जास्त प्रमाणात कफ", "expected": ["phlegm"]}
+{"id": "mr-row-22", "language": "mr", "sentence": "छातीत खूप दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-24", "language": "mr", "sentence": "पोटात खूप अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-25", "language": "mr", "sentence": "पोटातही खूप अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-26", "language": "mr", "sentence": "पोटातही खूप समस्या", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-27", "language": "mr", "sentence": "पोटातही खूप त्रास", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-28", "language": "mr", "sentence": "घशात खूप अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-29", "language": "mr", "sentence": "घशाला खूप त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-30", "language": "mr", "sentence": "पोट फुगणे यांमुळे खूप त्रास", "expected": ["bloating"]}
+{"id": "mr-row-31", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ झाल्यामुळे खूप त्रास", "expected": ["chest_burning"]}
+{"id": "mr-row-32", "language": "mr", "sentence": "जुलाबामुळे खूप त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-33", "language": "mr", "sentence": "पोटदुखीमुळे खूप त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-34", "language": "mr", "sentence": "या ऍसिड रिफ्लक्समुळे खूप त्रास", "expected": ["acidity"]}
+{"id": "mr-row-35", "language": "mr", "sentence": "छातीच्या हाडाच्या अगदी मागे खूप त्रास", "expected": ["chest_discomfort"]}
+{"id": "mr-row-38", "language": "mr", "sentence": "श्वासातील थोड्या प्रमाणात रक्त दिसत", "expected": ["breathlessness"]}
+{"id": "mr-row-39", "language": "mr", "sentence": "थोडा प्रमाणात कफ", "expected": ["phlegm"]}
+{"id": "mr-row-40", "language": "mr", "sentence": "थोडा प्रमाणात श्वासोच्छवासाच्या स्त्रावासारखे (phlegm) काहीतरी बाहेर पडते", "expected": ["phlegm"]}
+{"id": "mr-row-41", "language": "mr", "sentence": "थोड्या प्रमाणात पातळ स्त्राव (mucus) बाहेर", "expected": ["phlegm"]}
+{"id": "mr-row-42", "language": "mr", "sentence": "डोक्याभोवती एक घट्ट पकड", "expected": ["head_pressure"]}
+{"id": "mr-row-47", "language": "mr", "sentence": "ऍसिड वर येणे", "expected": ["acidity"]}
+{"id": "mr-row-48", "language": "mr", "sentence": "ऍसिड घशात वर येणे", "expected": ["acidity"]}
+{"id": "mr-row-49", "language": "mr", "sentence": "ऍसिड रिफ्लक्स", "expected": ["acidity"]}
+{"id": "mr-row-50", "language": "mr", "sentence": "ऍसिड रिफ्लक्स (Acid reflux)", "expected": ["acidity"]}
+{"id": "mr-row-51", "language": "mr", "sentence": "ऍसिड रिफ्लक्स (ऍसिड परत येणे)", "expected": ["acidity"]}
+{"id": "mr-row-52", "language": "mr", "sentence": "काही दिवसांपासून ऍसिड रिफ्लक्स (ऍसिड परत येणे)", "expected": ["acidity"]}
+{"id": "mr-row-53", "language": "mr", "sentence": "ऍसिड रिफ्लक्स (पोटातून ऍसिड येणे)", "expected": ["acidity"]}
+{"id": "mr-row-54", "language": "mr", "sentence": "ऍसिड रिफ्लक्स (पोटातून ऍसिड परत येणे)", "expected": ["acidity"]}
+{"id": "mr-row-55", "language": "mr", "sentence": "ऍसिड रिफ्लक्स (पोटातून ऍसिड बाहेर येणे)", "expected": ["acidity"]}
+{"id": "mr-row-56", "language": "mr", "sentence": "काही वेळा ऍसिड रिफ्लक्स", "expected": ["acidity"]}
+{"id": "mr-row-57", "language": "mr", "sentence": "काही दिवसांपासून ऍसिड रिफ्लक्स", "expected": ["acidity"]}
+{"id": "mr-row-58", "language": "mr", "sentence": "ऍसिड रिफ्लक्स काही आठवड्यांपासून सुरू", "expected": ["acidity"]}
+{"id": "mr-row-59", "language": "mr", "sentence": "काही आठवड्यांपासून ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-60", "language": "mr", "sentence": "ऍसिड रिफ्लक्समुळे खूप त्रास", "expected": ["acidity"]}
+{"id": "mr-row-61", "language": "mr", "sentence": "ऍसिड रिफ्लक्स खरोखरच त्रासदायक", "expected": ["acidity"]}
+{"id": "mr-row-62", "language": "mr", "sentence": "रात्री ऍसिड रिफ्लक्सची समस्या खूप गंभीर", "expected": ["acidity"]}
+{"id": "mr-row-63", "language": "mr", "sentence": "असिड रिफ्लक्स बहुतेक वेळा जेवणानंतर", "expected": ["acidity"]}
+{"id": "mr-row-64", "language": "mr", "sentence": "ऍसिड रिफ्लक्स बहुतेक जेवणानंतर", "expected": ["acidity"]}
+{"id": "mr-row-65", "language": "mr", "sentence": "ऍसिड रिफ्लक्स बहुतेक वेळा जेवणानंतर", "expected": ["acidity"]}
+{"id": "mr-row-66", "language": "mr", "sentence": "असिड रिफ्लक्स बहुतेक रात्री", "expected": ["acidity"]}
+{"id": "mr-row-67", "language": "mr", "sentence": "ऍसिड रिफ्लक्स बहुतेक वेळा रात्री", "expected": ["acidity"]}
+{"id": "mr-row-68", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या", "expected": ["acidity"]}
+{"id": "mr-row-69", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या काही महिन्यांपासून", "expected": ["acidity"]}
+{"id": "mr-row-70", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या बऱ्याच काळापासून", "expected": ["acidity"]}
+{"id": "mr-row-71", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या खूप गंभीर", "expected": ["acidity"]}
+{"id": "mr-row-72", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या सुरू झाली", "expected": ["acidity"]}
+{"id": "mr-row-73", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या सुमारे एक महिन्यांपासून सुरू झाली", "expected": ["acidity"]}
+{"id": "mr-row-74", "language": "mr", "sentence": "ऍसिड रिफ्लक्स साधारणपणे रात्री", "expected": ["acidity"]}
+{"id": "mr-row-75", "language": "mr", "sentence": "रात्री झोपण्याचा प्रयत्न करताना ऍसिड रिफ्लक्सची समस्या अधिक गंभीर", "expected": ["acidity"]}
+{"id": "mr-row-76", "language": "mr", "sentence": "ऍसिडिटीची समस्या वाढत", "expected": ["acidity"]}
+{"id": "mr-row-77", "language": "mr", "sentence": "कॉफी किंवा मसालेदार पदार्थ खाल्ल्यानंतर ऍसिडिटीची समस्या अधिक", "expected": ["acidity"]}
+{"id": "mr-row-78", "language": "mr", "sentence": "जवळजवळ छातीत जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-79", "language": "mr", "sentence": "यासोबतच सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-80", "language": "mr", "sentence": "यासोबतच काही वेळा खोकला", "expected": ["cough"]}
+{"id": "mr-row-81", "language": "mr", "sentence": "यासोबतच वारंवार खोकला", "expected": ["cough"]}
+{"id": "mr-row-82", "language": "mr", "sentence": "छातीत दाबल्यासारखेही", "expected": ["chest_pressure"]}
+{"id": "mr-row-83", "language": "mr", "sentence": "गिळायलाही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-84", "language": "mr", "sentence": "अन्न गिळण्यातही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-85", "language": "mr", "sentence": "पोट फुगल्यासारखेही", "expected": ["bloating"]}
+{"id": "mr-row-87", "language": "mr", "sentence": "गेल्या काही दिवसांपासून तापही", "expected": ["fever"]}
+{"id": "mr-row-88", "language": "mr", "sentence": "तापही आला", "expected": ["fever"]}
+{"id": "mr-row-89", "language": "mr", "sentence": "जुलाब देखील झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-90", "language": "mr", "sentence": "जुलाबही झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-91", "language": "mr", "sentence": "काही प्रमाणात जुलाब देखील झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-92", "language": "mr", "sentence": "ऐकण्यातही समस्या", "expected": ["ear_discomfort"]}
+{"id": "mr-row-93", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे देखील दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-94", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे देखील वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-95", "language": "mr", "sentence": "खोकताना रक्ताचे डाग देखील दिसले", "expected": ["cough"]}
+{"id": "mr-row-96", "language": "mr", "sentence": "सौम्य पोटदुखीचा त्रासही", "expected": ["abdominal_pain"]}
+{"id": "mr-row-97", "language": "mr", "sentence": "तीव्र डोकेदुखीचा त्रासही", "expected": ["headache"]}
+{"id": "mr-row-98", "language": "mr", "sentence": "पोटदुखीचा त्रासही", "expected": ["abdominal_pain"]}
+{"id": "mr-row-99", "language": "mr", "sentence": "काही वेळा उलटी देखील झाली", "expected": ["vomiting"]}
+{"id": "mr-row-100", "language": "mr", "sentence": "गेल्या काही दिवसांपासून उलट्या देखील झाल्या", "expected": ["vomiting"]}
+{"id": "mr-row-101", "language": "mr", "sentence": "नेहमी ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-103", "language": "mr", "sentence": "एनोरेक्सिया (Anorexia)", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-105", "language": "mr", "sentence": "भूकही खूप कमी झाली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-106", "language": "mr", "sentence": "भूकही फार कमी लागली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-107", "language": "mr", "sentence": "भूक मंद झाली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-108", "language": "mr", "sentence": "भूक पूर्णपणे कमी झाली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-109", "language": "mr", "sentence": "भूक कमी झाली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-110", "language": "mr", "sentence": "गेल्या काही दिवसांपासून भूक थोडी कमी झाली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-111", "language": "mr", "sentence": "भूक फार कमी लागली", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-112", "language": "mr", "sentence": "भूकही चांगली नाही", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-113", "language": "mr", "sentence": "भूकही चांगली नाही – बहुतेक वेळा जास्त भूक लागत नाही", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-114", "language": "mr", "sentence": "भूक नेहमीपेक्षा कमी", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-116", "language": "mr", "sentence": "इतर वेळी छाती खूप घट्ट", "expected": ["chest_pressure"]}
+{"id": "mr-row-117", "language": "mr", "sentence": "थंडीची भीती", "expected": ["fever"]}
+{"id": "mr-row-122", "language": "mr", "sentence": "पाठीत दुखत", "expected": ["back_pain"]}
+{"id": "mr-row-123", "language": "mr", "sentence": "पाठीच्या दुखण्याची समस्या", "expected": ["back_pain"]}
+{"id": "mr-row-127", "language": "mr", "sentence": "काळ्या रंगाची मल (Stool)", "expected": ["blood_in_stool"]}
+{"id": "mr-row-128", "language": "mr", "sentence": "काळ्या रंगाची विष्ठा", "expected": ["blood_in_stool"]}
+{"id": "mr-row-129", "language": "mr", "sentence": "काळ्या रंगाचे मल (stool) दिसतात", "expected": ["blood_in_stool"]}
+{"id": "mr-row-134", "language": "mr", "sentence": "रक्तविसर्जन (रक्त उलटी) ही समस्या दिवसातून काही वेळा", "expected": ["vomiting"]}
+{"id": "mr-row-136", "language": "mr", "sentence": "डोळ्यातून रक्तस्त्राव", "expected": ["eye_bleeding"]}
+{"id": "mr-row-137", "language": "mr", "sentence": "रक्तप्रवाह नाक मधून", "expected": ["nosebleed"]}
+{"id": "mr-row-145", "language": "mr", "sentence": "पोट फुगणे", "expected": ["bloating"]}
+{"id": "mr-row-146", "language": "mr", "sentence": "ब्लोटिंग (पोट फुगणे)", "expected": ["bloating"]}
+{"id": "mr-row-147", "language": "mr", "sentence": "पोटात सूज येणे", "expected": ["stomach_swelling"]}
+{"id": "mr-row-148", "language": "mr", "sentence": "पोटात सूज", "expected": ["stomach_swelling"]}
+{"id": "mr-row-149", "language": "mr", "sentence": "पोट फुगण्याची समस्या येत-जात", "expected": ["bloating"]}
+{"id": "mr-row-150", "language": "mr", "sentence": "पोट फुगणे हे वारंवार येत-जात", "expected": ["bloating"]}
+{"id": "mr-row-151", "language": "mr", "sentence": "काही दिवसांपासून पोट फुगणे", "expected": ["bloating"]}
+{"id": "mr-row-152", "language": "mr", "sentence": "पोट फुगणे ही समस्या मागील काही दिवसांपासून", "expected": ["bloating"]}
+{"id": "mr-row-153", "language": "mr", "sentence": "पोट फुगणे खूप त्रासदायक", "expected": ["bloating"]}
+{"id": "mr-row-154", "language": "mr", "sentence": "पोट फुगण्याची समस्या अधिक", "expected": ["bloating"]}
+{"id": "mr-row-155", "language": "mr", "sentence": "पोट फुगणे ही समस्या बऱ्याच वेळा", "expected": ["bloating"]}
+{"id": "mr-row-156", "language": "mr", "sentence": "पोट फुगण्याची समस्या", "expected": ["bloating"]}
+{"id": "mr-row-157", "language": "mr", "sentence": "पोट फुगल्याची समस्या", "expected": ["bloating"]}
+{"id": "mr-row-158", "language": "mr", "sentence": "काही दिवसांपासून पोट फुगल्याची समस्या", "expected": ["bloating"]}
+{"id": "mr-row-159", "language": "mr", "sentence": "वेदना सुरू झाल्यानंतर काही दिवसांनी पोट फुगणे सुरू झाले", "expected": ["bloating"]}
+{"id": "mr-row-160", "language": "mr", "sentence": "काही दिवसांपूर्वी पोट फुगण्यास सुरुवात झाली", "expected": ["bloating"]}
+{"id": "mr-row-161", "language": "mr", "sentence": "पोट फुगणे काही दिवसांपूर्वी सुरू झाले", "expected": ["bloating"]}
+{"id": "mr-row-162", "language": "mr", "sentence": "पोट फुगणे काही आठवड्यांपूर्वी सुरू झाले", "expected": ["bloating"]}
+{"id": "mr-row-163", "language": "mr", "sentence": "पोट फुगणे सुमारे एक आठवड्यांपूर्वी सुरू झाले", "expected": ["bloating"]}
+{"id": "mr-row-164", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून पोट फुगण्याची समस्या सुरू झाली", "expected": ["bloating"]}
+{"id": "mr-row-166", "language": "mr", "sentence": "नाक चोंगे असण्याचा त्रास", "expected": ["nasal_block"]}
+{"id": "mr-row-167", "language": "mr", "sentence": "नाक चोंचणे (खंखा)", "expected": ["nasal_block"]}
+{"id": "mr-row-168", "language": "mr", "sentence": "नाक चोंदले", "expected": ["nasal_block"]}
+{"id": "mr-row-169", "language": "mr", "sentence": "नाक चोंदलेले", "expected": ["nasal_block"]}
+{"id": "mr-row-170", "language": "mr", "sentence": "नाक चोकणे", "expected": ["nasal_block"]}
+{"id": "mr-row-171", "language": "mr", "sentence": "नाक चोकलेले", "expected": ["nasal_block"]}
+{"id": "mr-row-172", "language": "mr", "sentence": "नाक चोंदणे", "expected": ["nasal_block"]}
+{"id": "mr-row-173", "language": "mr", "sentence": "काही दिवसांपासून नाक चोंदणे", "expected": ["nasal_block"]}
+{"id": "mr-row-174", "language": "mr", "sentence": "नाक चोंचण्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-175", "language": "mr", "sentence": "नाक चोंदण्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-176", "language": "mr", "sentence": "नाक चोंदल्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-180", "language": "mr", "sentence": "रक्तप्रवाह श्वासातून", "expected": ["breathlessness"]}
+{"id": "mr-row-181", "language": "mr", "sentence": "श्वासातून रक्त येणे", "expected": ["cough"]}
+{"id": "mr-row-182", "language": "mr", "sentence": "रक्तप्रवाह श्वासातून येणे (Hemoptysis)", "expected": ["breathlessness"]}
+{"id": "mr-row-183", "language": "mr", "sentence": "श्वासोच्छवानातून रक्त", "expected": ["breathlessness"]}
+{"id": "mr-row-184", "language": "mr", "sentence": "रक्तप्रवाह श्वासाद्वारे होणे (Hemoptysis)", "expected": ["breathlessness"]}
+{"id": "mr-row-185", "language": "mr", "sentence": "रक्तविसर्जन प्रत्येक खोकल्यासोबत होत नाही", "expected": ["cough"]}
+{"id": "mr-row-187", "language": "mr", "sentence": "थुंकीमध्ये रक्त येणे असे त्रास", "expected": ["phlegm"]}
+{"id": "mr-row-188", "language": "mr", "sentence": "शौचातून रक्त", "expected": ["blood_in_stool"]}
+{"id": "mr-row-189", "language": "mr", "sentence": "अश्रूंमध्ये रक्त येणे", "expected": ["eye_bleeding"]}
+{"id": "mr-row-190", "language": "mr", "sentence": "डोळ्यांतील अश्रूंमध्ये रक्ताचे प्रमाण", "expected": ["eye_bleeding"]}
+{"id": "mr-row-191", "language": "mr", "sentence": "रक्तस्त्राव (हेमॅटुरिया)", "expected": ["blood_in_urine"]}
+{"id": "mr-row-194", "language": "mr", "sentence": "शौचातून मळ आणि रक्त दिसतं", "expected": ["blood_in_stool"]}
+{"id": "mr-row-196", "language": "mr", "sentence": "अश्रूंमध्ये रक्ताचे डाग", "expected": ["eye_bleeding"]}
+{"id": "mr-row-197", "language": "mr", "sentence": "मग खोकलेल्या श्वासात रक्ताचे डाग दिसतात", "expected": ["cough"]}
+{"id": "mr-row-198", "language": "mr", "sentence": "श्वासोच्छवासाच्या वेळी रक्त", "expected": ["breathlessness"]}
+{"id": "mr-row-199", "language": "mr", "sentence": "रक्तप्रचुर श्वास", "expected": ["breathlessness"]}
+{"id": "mr-row-200", "language": "mr", "sentence": "रक्ताळलेला खोकला", "expected": ["cough"]}
+{"id": "mr-row-201", "language": "mr", "sentence": "रक्तप्रचुर खोकला (रक्त मिसळलेला खोकला)", "expected": ["cough"]}
+{"id": "mr-row-205", "language": "mr", "sentence": "रक्ताळलेला घसा", "expected": ["throat_bleeding"]}
+{"id": "mr-row-208", "language": "mr", "sentence": "धूसर", "expected": ["blurred_vision"]}
+{"id": "mr-row-209", "language": "mr", "sentence": "दृष्टी अस्पष्ट", "expected": ["blurred_vision"]}
+{"id": "mr-row-210", "language": "mr", "sentence": "धुसर दृष्टी", "expected": ["blurred_vision"]}
+{"id": "mr-row-211", "language": "mr", "sentence": "दृष्टी धूसर", "expected": ["blurred_vision"]}
+{"id": "mr-row-212", "language": "mr", "sentence": "शरीरदुखी", "expected": ["body_aches"]}
+{"id": "mr-row-213", "language": "mr", "sentence": "शरीर दुखत", "expected": ["body_aches"]}
+{"id": "mr-row-215", "language": "mr", "sentence": "शरीरात वेदना", "expected": ["body_aches"]}
+{"id": "mr-row-216", "language": "mr", "sentence": "शरीराचे तापमान 100 ते 102 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-217", "language": "mr", "sentence": "शरीराचे तापमान 101 ते 103 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-219", "language": "mr", "sentence": "श्वासोच्छवासाच्या आवाजामुळे त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-220", "language": "mr", "sentence": "थकवा या गोष्टी त्रास देत", "expected": ["weakness"]}
+{"id": "mr-row-223", "language": "mr", "sentence": "मलविसर्जनाची पद्धत अधिक अनियमित झाली", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-224", "language": "mr", "sentence": "मलविसर्जनाची पद्धत थोडी अनियमित झाली", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-225", "language": "mr", "sentence": "मलविसर्जनाची पद्धत नेहमीच्या तुलनेत बदलली", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-227", "language": "mr", "sentence": "मलविसर्जनाची पद्धत थोडी अनियमित", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-228", "language": "mr", "sentence": "मलविसर्जनाची पद्धत नेहमीपेक्षा थोडी अनियमित", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-229", "language": "mr", "sentence": "आतड्यांसंबंधी हालचाली देखील थोड्या अनियमित झाल्या", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-230", "language": "mr", "sentence": "आतड्यांसंबंधी हालचाली थोड्या अनियमित झाल्या", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-231", "language": "mr", "sentence": "मलविसर्जन क्रिया थोडी अनियमित झाली", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-232", "language": "mr", "sentence": "आतड्यांसंबंधी हालचाली थोड्या जास्त झाल्या", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-233", "language": "mr", "sentence": "आतड्यांमधील हालचाल नेहमीपेक्षा जास्त अनियमित", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-234", "language": "mr", "sentence": "आतड्यांसंबंधी हालचाली थोड्या अनियमित", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-235", "language": "mr", "sentence": "आतड्यांमधील हालचाल नेहमीपेक्षा थोडी जास्त", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-236", "language": "mr", "sentence": "स्तनात दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-237", "language": "mr", "sentence": "स्तनांमध्ये वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-238", "language": "mr", "sentence": "स्तनात दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-239", "language": "mr", "sentence": "स्तनात वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-240", "language": "mr", "sentence": "स्तनामध्ये वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-241", "language": "mr", "sentence": "काही दिवसांपासून स्तनात दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-242", "language": "mr", "sentence": "काही दिवसांपासून स्तनात वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-243", "language": "mr", "sentence": "स्तनांमध्ये संवेदनशीलता", "expected": ["chest_pain"]}
+{"id": "mr-row-244", "language": "mr", "sentence": "स्तनामध्ये संवेदनशीलता", "expected": ["chest_pain"]}
+{"id": "mr-row-245", "language": "mr", "sentence": "स्तनांना संवेदनशीलता (दुर्मिळ)", "expected": ["chest_pain"]}
+{"id": "mr-row-246", "language": "mr", "sentence": "श्वास घेणे कठीण जात", "expected": ["breathlessness"]}
+{"id": "mr-row-247", "language": "mr", "sentence": "श्वासोच्छवासाच्या समस्या", "expected": ["breathlessness"]}
+{"id": "mr-row-248", "language": "mr", "sentence": "श्वासोच्छवासाच्या समस्या अधिक तीव्र", "expected": ["breathlessness"]}
+{"id": "mr-row-249", "language": "mr", "sentence": "श्वासोच्छवासाचे आवाज दिवसभर", "expected": ["breathlessness"]}
+{"id": "mr-row-250", "language": "mr", "sentence": "धाप लागणे", "expected": ["breathlessness"]}
+{"id": "mr-row-253", "language": "mr", "sentence": "श्वासोच्छवासाच्या क्रियेदरम्यान घशातून काहीतरी बाहेर काढणे", "expected": ["breathlessness"]}
+{"id": "mr-row-254", "language": "mr", "sentence": "श्वासोच्छवासाद्वारे काहीतरी बाहेर काढणे", "expected": ["breathlessness"]}
+{"id": "mr-row-255", "language": "mr", "sentence": "खूप जास्त प्रमाणात कफ टाकत", "expected": ["phlegm"]}
+{"id": "mr-row-256", "language": "mr", "sentence": "दिवसातून साधारणपणे काही वेळा मध्यम प्रमाणात कफ टाकत", "expected": ["phlegm"]}
+{"id": "mr-row-257", "language": "mr", "sentence": "कफ येणे", "expected": ["phlegm"]}
+{"id": "mr-row-258", "language": "mr", "sentence": "कफ येणे (खोकल्यातून कफ बाहेर पडणे)", "expected": ["cough"]}
+{"id": "mr-row-259", "language": "mr", "sentence": "दिवसातून अनेक वेळा श्वासोच्छवासाचा स्त्राव", "expected": ["phlegm"]}
+{"id": "mr-row-260", "language": "mr", "sentence": "श्वासोच्छवासाद्वारे कफ बाहेर काढत", "expected": ["phlegm"]}
+{"id": "mr-row-267", "language": "mr", "sentence": "घशाच्या मागच्या भागात जळजळ", "expected": ["throat_burning"]}
+{"id": "mr-row-268", "language": "mr", "sentence": "छातीच्या हाडांच्या मागच्या बाजूला जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-269", "language": "mr", "sentence": "छातीच्या हाडांच्या मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-270", "language": "mr", "sentence": "छातीच्या हाडांच्या मागे जळजळ होणे", "expected": ["chest_burning"]}
+{"id": "mr-row-271", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-272", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-273", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे होणारी जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-274", "language": "mr", "sentence": "काही दिवसांपासून छातीच्या हाडाच्या मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-275", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीच्या हाडाच्या मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-280", "language": "mr", "sentence": "जळजळ छातीच्या हाडांच्या मागून", "expected": ["chest_burning"]}
+{"id": "mr-row-281", "language": "mr", "sentence": "छातीत जवज्वळ", "expected": ["chest_burning"]}
+{"id": "mr-row-282", "language": "mr", "sentence": "डोळ्यात जळजळ", "expected": ["eye_burning"]}
+{"id": "mr-row-283", "language": "mr", "sentence": "डोळ्यांमध्ये जळजळ", "expected": ["eye_burning"]}
+{"id": "mr-row-284", "language": "mr", "sentence": "डोळ्यांमध्ये जळजळ होण्याची समस्या", "expected": ["eye_burning"]}
+{"id": "mr-row-285", "language": "mr", "sentence": "छातीच्या मध्यात जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-286", "language": "mr", "sentence": "घशात जळजळ", "expected": ["throat_burning"]}
+{"id": "mr-row-290", "language": "mr", "sentence": "जळजळ ही छातीच्या हाडाच्या अगदी मागच्या बाजूला", "expected": ["chest_burning"]}
+{"id": "mr-row-293", "language": "mr", "sentence": "जळजळ मुख्यतः छातीच्या हाडाच्या मागच्या बाजूला", "expected": ["chest_burning"]}
+{"id": "mr-row-294", "language": "mr", "sentence": "मुख्यतः घशात जळजळ", "expected": ["throat_burning"]}
+{"id": "mr-row-299", "language": "mr", "sentence": "छातीच्या हाडाच्या अगदी मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-303", "language": "mr", "sentence": "छातीच्या हाडांच्या मागे जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-304", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-305", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-306", "language": "mr", "sentence": "छातीत जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-307", "language": "mr", "sentence": "छातीत जवज्वळल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-308", "language": "mr", "sentence": "जेवणानंतर छातीत जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-309", "language": "mr", "sentence": "डोळ्यात जळजळ झाल्यासारखे", "expected": ["eye_burning"]}
+{"id": "mr-row-310", "language": "mr", "sentence": "घशात जळजळ झाल्यासारखे", "expected": ["throat_burning"]}
+{"id": "mr-row-311", "language": "mr", "sentence": "पोटाच्या वरच्या भागात जळजळ झाल्यासारखे", "expected": ["stomach_burning"]}
+{"id": "mr-row-312", "language": "mr", "sentence": "छातीच्या हाडाच्या अगदी मागे जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-318", "language": "mr", "sentence": "श्वास घेऊ शकत नाही", "expected": ["breathlessness"]}
+{"id": "mr-row-319", "language": "mr", "sentence": "पुरेसा श्वास घेऊ शकत नाही", "expected": ["breathlessness"]}
+{"id": "mr-row-320", "language": "mr", "sentence": "पूर्णपणे श्वास घेऊ शकत नाही", "expected": ["breathlessness"]}
+{"id": "mr-row-321", "language": "mr", "sentence": "श्वास रोखताही येत नाही", "expected": ["breathlessness"]}
+{"id": "mr-row-322", "language": "mr", "sentence": "रात्री झोप येत नाही", "expected": ["insomnia"]}
+{"id": "mr-row-323", "language": "mr", "sentence": "खोल श्वास घेऊ शकत नाही", "expected": ["breathlessness"]}
+{"id": "mr-row-326", "language": "mr", "sentence": "काही विशिष्ट पदार्थ ऍसिडिटी वाढवतात", "expected": ["acidity"]}
+{"id": "mr-row-329", "language": "mr", "sentence": "शौचाच्या सवयींमध्ये बदल", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-330", "language": "mr", "sentence": "आतड्यांसंबंधी हालचालींमध्येही बदल", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-331", "language": "mr", "sentence": "आवाजात बदल", "expected": ["throat_change"]}
+{"id": "mr-row-333", "language": "mr", "sentence": "छातीत दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-334", "language": "mr", "sentence": "काही दिवसांपासून छातीत दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-335", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-336", "language": "mr", "sentence": "छातीत दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-337", "language": "mr", "sentence": "छातीत दुखत आहे / छातीत जवज्वळल्यासारखे", "expected": ["chest_pain"]}
+{"id": "mr-row-338", "language": "mr", "sentence": "छातीत दुखत आहे / छातीत दाबल्यासारखे", "expected": ["chest_pain"]}
+{"id": "mr-row-339", "language": "mr", "sentence": "छातीत दुखत आहे / छातीत दाब", "expected": ["chest_pain"]}
+{"id": "mr-row-340", "language": "mr", "sentence": "छातीत दुखणे आणि श्वास घेण्यास त्रास होणे", "expected": ["breathlessness"]}
+{"id": "mr-row-341", "language": "mr", "sentence": "काही दिवसांपासून छातीत दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-342", "language": "mr", "sentence": "छातीत काही दिवसांपासून वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-343", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-344", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत दुखणे अधिक गंभीर", "expected": ["chest_pain"]}
+{"id": "mr-row-345", "language": "mr", "sentence": "छातीत दुखण्याची समस्या नवीन", "expected": ["chest_pain"]}
+{"id": "mr-row-346", "language": "mr", "sentence": "छातीत दुखण्याचा त्रास अनियमित", "expected": ["chest_pain"]}
+{"id": "mr-row-347", "language": "mr", "sentence": "छातीत दुखण्याचा त्रास अधिक अनियमित", "expected": ["chest_pain"]}
+{"id": "mr-row-348", "language": "mr", "sentence": "छातीत दुखण्याचा त्रास प्रामुख्याने रात्री", "expected": ["chest_pain"]}
+{"id": "mr-row-349", "language": "mr", "sentence": "छातीत दुखणे किंवा श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-350", "language": "mr", "sentence": "छातीत दुखणे किंवा दाबल्यासारखे", "expected": ["chest_pain"]}
+{"id": "mr-row-351", "language": "mr", "sentence": "काही दिवसांपासून छातीत दुखण्याचा किंवा दाबल्यासारखे वाटणे", "expected": ["chest_pain"]}
+{"id": "mr-row-352", "language": "mr", "sentence": "छातीत दुखत आहे किंवा छातीत दाबल्यासारखे", "expected": ["chest_pain"]}
+{"id": "mr-row-353", "language": "mr", "sentence": "छातीत दुखणे किंवा दाब येणे", "expected": ["chest_pain"]}
+{"id": "mr-row-354", "language": "mr", "sentence": "छातीत दुखण्याची समस्या", "expected": ["chest_pain"]}
+{"id": "mr-row-355", "language": "mr", "sentence": "छातीत दुखणे साधारणपणे एक आठवड्यापूर्वी सुरू झाले", "expected": ["chest_pain"]}
+{"id": "mr-row-356", "language": "mr", "sentence": "छातीत दुखण्यास सुमारे एक आठवड्यापूर्वी सुरुवात झाली", "expected": ["chest_pain"]}
+{"id": "mr-row-357", "language": "mr", "sentence": "छातीत घट्टपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-358", "language": "mr", "sentence": "काही दिवसांपासून छातीत घट्टपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-359", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत घट्टपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-360", "language": "mr", "sentence": "काही दिवसांपूर्वी छातीत घट्टपणा जाणवू लागला", "expected": ["chest_pressure"]}
+{"id": "mr-row-361", "language": "mr", "sentence": "काही आठवड्यांपूर्वी छातीत घट्टपणा जाणवू लागला", "expected": ["chest_pressure"]}
+{"id": "mr-row-362", "language": "mr", "sentence": "श्वास घेताना छातीत घट्टपणा", "expected": ["breathlessness"]}
+{"id": "mr-row-363", "language": "mr", "sentence": "थंडी", "expected": ["fever"]}
+{"id": "mr-row-364", "language": "mr", "sentence": "थंडी वाजणे", "expected": ["fever"]}
+{"id": "mr-row-365", "language": "mr", "sentence": "थंडी आणि ताप", "expected": ["fever"]}
+{"id": "mr-row-367", "language": "mr", "sentence": "सर्दी", "expected": ["cold"]}
+{"id": "mr-row-368", "language": "mr", "sentence": "खोकल्यासोबत बाहेर पडतो", "expected": ["cough"]}
+{"id": "mr-row-369", "language": "mr", "sentence": "पूर्णपणे थकून टाकतात", "expected": ["weakness"]}
+{"id": "mr-row-378", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या सतत", "expected": ["acidity"]}
+{"id": "mr-row-380", "language": "mr", "sentence": "पोट फुगण्याची समस्या सतत", "expected": ["bloating"]}
+{"id": "mr-row-381", "language": "mr", "sentence": "सतत नाक चोंदण्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-383", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत छातीत दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-384", "language": "mr", "sentence": "सतत थंडी वाजत", "expected": ["fever"]}
+{"id": "mr-row-385", "language": "mr", "sentence": "खोकला सतत", "expected": ["cough"]}
+{"id": "mr-row-386", "language": "mr", "sentence": "सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-387", "language": "mr", "sentence": "काही दिवसांपासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-388", "language": "mr", "sentence": "काही आठवड्यांपासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-389", "language": "mr", "sentence": "गेल्या ३ दिवसांपासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-390", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-391", "language": "mr", "sentence": "सतत खोकला येण्याची समस्या", "expected": ["cough"]}
+{"id": "mr-row-392", "language": "mr", "sentence": "मागील आठवड्यापासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-393", "language": "mr", "sentence": "कालपासून सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-394", "language": "mr", "sentence": "दिवसाभर सतत खोकला", "expected": ["cough"]}
+{"id": "mr-row-395", "language": "mr", "sentence": "सतत खोकला येणे", "expected": ["cough"]}
+{"id": "mr-row-396", "language": "mr", "sentence": "पोटात सतत जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-397", "language": "mr", "sentence": "सतत चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-398", "language": "mr", "sentence": "सतत थकवा", "expected": ["weakness"]}
+{"id": "mr-row-399", "language": "mr", "sentence": "सतत नाक चोंदल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-400", "language": "mr", "sentence": "छातीत सतत दाबल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-401", "language": "mr", "sentence": "सतत ताप", "expected": ["fever"]}
+{"id": "mr-row-402", "language": "mr", "sentence": "डोकेदुखी काही दिवसांपासून सतत", "expected": ["headache"]}
+{"id": "mr-row-403", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-404", "language": "mr", "sentence": "सतत छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-405", "language": "mr", "sentence": "काही दिवसांपासून सतत छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-413", "language": "mr", "sentence": "सतत मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-414", "language": "mr", "sentence": "आजपासून सतत मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-415", "language": "mr", "sentence": "दिवसभर सतत मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-417", "language": "mr", "sentence": "डोक्याच्या उजव्या बाजूला सतत दुखत", "expected": ["headache"]}
+{"id": "mr-row-418", "language": "mr", "sentence": "सतत कफ", "expected": ["phlegm"]}
+{"id": "mr-row-419", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत कफ", "expected": ["phlegm"]}
+{"id": "mr-row-420", "language": "mr", "sentence": "सतत नाक वाहण्याची समस्या", "expected": ["cold"]}
+{"id": "mr-row-421", "language": "mr", "sentence": "सतत खूप थकवा", "expected": ["weakness"]}
+{"id": "mr-row-422", "language": "mr", "sentence": "सतत शिंका", "expected": ["sneezing"]}
+{"id": "mr-row-423", "language": "mr", "sentence": "सतत शिंका येणे", "expected": ["sneezing"]}
+{"id": "mr-row-424", "language": "mr", "sentence": "सतत पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-425", "language": "mr", "sentence": "काही दिवसांपासून पोटात सतत दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-426", "language": "mr", "sentence": "सतत त्रासदायक खोकला", "expected": ["cough"]}
+{"id": "mr-row-427", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत त्रासदायक खोकला", "expected": ["cough"]}
+{"id": "mr-row-429", "language": "mr", "sentence": "सतत उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-430", "language": "mr", "sentence": "घशातून सतत पाणी येणे", "expected": ["throat_discharge"]}
+{"id": "mr-row-431", "language": "mr", "sentence": "सतत नाक चोंखणे", "expected": ["nasal_block"]}
+{"id": "mr-row-432", "language": "mr", "sentence": "सतत नाक चोंदणे", "expected": ["nasal_block"]}
+{"id": "mr-row-433", "language": "mr", "sentence": "सतत झोप घ्यावीशी वाटणे", "expected": ["insomnia"]}
+{"id": "mr-row-435", "language": "mr", "sentence": "सतत पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-436", "language": "mr", "sentence": "सतत थकल्यासारखे", "expected": ["weakness"]}
+{"id": "mr-row-437", "language": "mr", "sentence": "सतत थकून जात", "expected": ["weakness"]}
+{"id": "mr-row-439", "language": "mr", "sentence": "नाक सतत वाहणे", "expected": ["cold"]}
+{"id": "mr-row-440", "language": "mr", "sentence": "सतत नाक वाहणे", "expected": ["cold"]}
+{"id": "mr-row-441", "language": "mr", "sentence": "पोट फुगल्यामुळे सतत अस्वस्थ", "expected": ["bloating"]}
+{"id": "mr-row-443", "language": "mr", "sentence": "बद्धकोष्ठता", "expected": ["constipation"]}
+{"id": "mr-row-444", "language": "mr", "sentence": "बद्धकोष्ठतेची समस्या", "expected": ["constipation"]}
+{"id": "mr-row-445", "language": "mr", "sentence": "बद्धकोष्ठतेची समस्या दिवसातून अनेक वेळा उद्भवत", "expected": ["constipation"]}
+{"id": "mr-row-446", "language": "mr", "sentence": "बद्धकोष्ठतेची समस्या काही तासांनंतर वारंवार उद्भवत", "expected": ["constipation"]}
+{"id": "mr-row-447", "language": "mr", "sentence": "खोकला", "expected": ["cough"]}
+{"id": "mr-row-448", "language": "mr", "sentence": "खोकला आणि जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-449", "language": "mr", "sentence": "खोकला काही वेळा", "expected": ["cough"]}
+{"id": "mr-row-450", "language": "mr", "sentence": "खोकला दिवसभर येत-जात", "expected": ["cough"]}
+{"id": "mr-row-451", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे खोकला", "expected": ["cough"]}
+{"id": "mr-row-452", "language": "mr", "sentence": "काही दिवसांपासून खोकला", "expected": ["cough"]}
+{"id": "mr-row-453", "language": "mr", "sentence": "खोकला सुमारे ३ आठवड्यांपासून सुरू", "expected": ["cough"]}
+{"id": "mr-row-454", "language": "mr", "sentence": "साधारणपणे एक आठवड्यापासून खोकला", "expected": ["cough"]}
+{"id": "mr-row-455", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खोकला", "expected": ["cough"]}
+{"id": "mr-row-456", "language": "mr", "sentence": "खोकला प्रामुख्याने कोरडा", "expected": ["cough"]}
+{"id": "mr-row-457", "language": "mr", "sentence": "खोकला साधारणपणे कोरडा", "expected": ["cough"]}
+{"id": "mr-row-458", "language": "mr", "sentence": "काही दिवसांपूर्वी खोकला सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-459", "language": "mr", "sentence": "खोकला सुमारे ५ दिवसांपूर्वी सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-460", "language": "mr", "sentence": "अंदाजे एक आठवड्यांपूर्वी खोकला सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-461", "language": "mr", "sentence": "खोकला साधारण एक आठवड्यांपूर्वी सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-462", "language": "mr", "sentence": "खोकला साधारणपणे एक आठवड्यापूर्वी सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-463", "language": "mr", "sentence": "खोकला सुमारे एक आठवड्यांपूर्वी सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-464", "language": "mr", "sentence": "खोकला ऍसिड रिफ्लक्सच्या जवळपासच्या वेळेस सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-465", "language": "mr", "sentence": "खोकला कालपासून सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-466", "language": "mr", "sentence": "खोकला (Expectoration)", "expected": ["cough"]}
+{"id": "mr-row-467", "language": "mr", "sentence": "खूप खोकला", "expected": ["cough"]}
+{"id": "mr-row-468", "language": "mr", "sentence": "काही दिवसांपासून खूप खोकला", "expected": ["cough"]}
+{"id": "mr-row-469", "language": "mr", "sentence": "दिवसातून अनेक वेळा खोकला", "expected": ["cough"]}
+{"id": "mr-row-470", "language": "mr", "sentence": "दर तासाला अनेक वेळा खोकला", "expected": ["cough"]}
+{"id": "mr-row-471", "language": "mr", "sentence": "रक्तप्रचुर खोकला", "expected": ["cough"]}
+{"id": "mr-row-472", "language": "mr", "sentence": "रक्तप्रवाह (श्वासातून रक्त येणे)", "expected": ["cough"]}
+{"id": "mr-row-473", "language": "mr", "sentence": "खोकला आल्यावर रक्तप्रवाह (hemoptysis)", "expected": ["cough"]}
+{"id": "mr-row-474", "language": "mr", "sentence": "रक्तप्रचुर खोकला (Hemoptysis)", "expected": ["cough"]}
+{"id": "mr-row-475", "language": "mr", "sentence": "रक्तप्रवाह (Hemoptysis)", "expected": ["cough"]}
+{"id": "mr-row-476", "language": "mr", "sentence": "रक्तप्रवाह (hemoptysis)", "expected": ["cough"]}
+{"id": "mr-row-477", "language": "mr", "sentence": "रक्तप्रवाह दिवसातून काही वेळा", "expected": ["cough"]}
+{"id": "mr-row-483", "language": "mr", "sentence": "दररोज डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-484", "language": "mr", "sentence": "भूक मंदावणे", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-491", "language": "mr", "sentence": "अतिसार", "expected": ["diarrhoea"]}
+{"id": "mr-row-492", "language": "mr", "sentence": "अतिसार (Diarrhea)", "expected": ["diarrhoea"]}
+{"id": "mr-row-493", "language": "mr", "sentence": "जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-494", "language": "mr", "sentence": "जुलाब (Diarrhea)", "expected": ["diarrhoea"]}
+{"id": "mr-row-495", "language": "mr", "sentence": "जुलाब (diarrhea)", "expected": ["diarrhoea"]}
+{"id": "mr-row-496", "language": "mr", "sentence": "जुलाब होणे", "expected": ["diarrhoea"]}
+{"id": "mr-row-497", "language": "mr", "sentence": "डायरिया (पोटदुखी)", "expected": ["diarrhoea"]}
+{"id": "mr-row-498", "language": "mr", "sentence": "दररोज ३-४ वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-499", "language": "mr", "sentence": "यावर दिवसातून ३-४ वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-500", "language": "mr", "sentence": "दररोज ४-५ वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-501", "language": "mr", "sentence": "त्याच वेळी जुलाब देखील सुरू झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-502", "language": "mr", "sentence": "काही दिवसांपासून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-503", "language": "mr", "sentence": "काही दिवसांपासून जुलाब (Diarrhea)", "expected": ["diarrhoea"]}
+{"id": "mr-row-504", "language": "mr", "sentence": "पोटात काही दिवसांपासून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-505", "language": "mr", "sentence": "गेल्या २ दिवसांपासून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-506", "language": "mr", "sentence": "गत ३ दिवसांपासून अतिसार सुरू", "expected": ["diarrhoea"]}
+{"id": "mr-row-507", "language": "mr", "sentence": "गेल्या काही दिवसांपासून अतिसार", "expected": ["diarrhoea"]}
+{"id": "mr-row-508", "language": "mr", "sentence": "गेल्या काही दिवसांपासून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-509", "language": "mr", "sentence": "मागील काही दिवसांपासून अतिसार", "expected": ["diarrhoea"]}
+{"id": "mr-row-510", "language": "mr", "sentence": "मागील काही दिवसांपासून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-511", "language": "mr", "sentence": "दररोज अनेक वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-512", "language": "mr", "sentence": "दिवसातून अनेक वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-513", "language": "mr", "sentence": "गेल्या काही दिवसांपासून दररोज अनेक वेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-514", "language": "mr", "sentence": "कालपासून जुलाब सुरू", "expected": ["diarrhoea"]}
+{"id": "mr-row-515", "language": "mr", "sentence": "गत काही दिवसांपासून अतिसार सुरू झाला", "expected": ["diarrhoea"]}
+{"id": "mr-row-516", "language": "mr", "sentence": "त्यानंतर काही दिवसांनी जुलाब सुरू झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-521", "language": "mr", "sentence": "झोपणे कठीण", "expected": ["insomnia"]}
+{"id": "mr-row-522", "language": "mr", "sentence": "श्वास घेण्यास अडचण", "expected": ["breathlessness"]}
+{"id": "mr-row-523", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे", "expected": ["breathlessness"]}
+{"id": "mr-row-524", "language": "mr", "sentence": "श्वास घ्यायला त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-525", "language": "mr", "sentence": "श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-526", "language": "mr", "sentence": "श्वास घेण्यासही त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-527", "language": "mr", "sentence": "श्वास घ्यायलाही त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-528", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे ही समस्या दिवसाच्या कोणत्याही वेळी", "expected": ["breathlessness"]}
+{"id": "mr-row-529", "language": "mr", "sentence": "श्वास घेण्यास त्रास येणे हे लाटांमध्ये", "expected": ["breathlessness"]}
+{"id": "mr-row-530", "language": "mr", "sentence": "काही दिवसांपासून श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-531", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे हे काही आठवड्यांपासून सुरू", "expected": ["breathlessness"]}
+{"id": "mr-row-532", "language": "mr", "sentence": "गेल्या काही दिवसांपासून श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-533", "language": "mr", "sentence": "गेल्या काही आठवडोंपासून श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-534", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे हे अधिक अनियमित", "expected": ["breathlessness"]}
+{"id": "mr-row-535", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे हे मुख्यतः शारीरिक हालचाली करताना", "expected": ["breathlessness"]}
+{"id": "mr-row-536", "language": "mr", "sentence": "श्वास घेण्यास त्रास सुरू झाला", "expected": ["breathlessness"]}
+{"id": "mr-row-537", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे सुरू झाले", "expected": ["breathlessness"]}
+{"id": "mr-row-538", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे सुमारे एक आठवड्यापूर्वी सुरू झाले", "expected": ["breathlessness"]}
+{"id": "mr-row-539", "language": "mr", "sentence": "रात्री झोप घेताना श्वास घेण्यास त्रास होणे", "expected": ["breathlessness"]}
+{"id": "mr-row-541", "language": "mr", "sentence": "गिळतानाही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-542", "language": "mr", "sentence": "अन्न गिळतानाही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-543", "language": "mr", "sentence": "जेवण गिळतानाही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-544", "language": "mr", "sentence": "शौचाला त्रास", "expected": ["stool_discomfort"]}
+{"id": "mr-row-545", "language": "mr", "sentence": "शौचास त्रास", "expected": ["stool_discomfort"]}
+{"id": "mr-row-546", "language": "mr", "sentence": "रात्री झोपायला त्रास", "expected": ["insomnia"]}
+{"id": "mr-row-547", "language": "mr", "sentence": "रात्री झोपायलाही त्रास", "expected": ["insomnia"]}
+{"id": "mr-row-548", "language": "mr", "sentence": "गिळण्यात त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-549", "language": "mr", "sentence": "गिळण्यास त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-550", "language": "mr", "sentence": "गिळताना त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-551", "language": "mr", "sentence": "गिळताना त्रास होणे", "expected": ["throat_discomfort"]}
+{"id": "mr-row-552", "language": "mr", "sentence": "गिळायला त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-553", "language": "mr", "sentence": "अन्न गिळताना त्रास होणे", "expected": ["throat_discomfort"]}
+{"id": "mr-row-554", "language": "mr", "sentence": "काही दिवसांपासून गिळताना त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-555", "language": "mr", "sentence": "खोल श्वास घेणे कठीण", "expected": ["breathlessness"]}
+{"id": "mr-row-556", "language": "mr", "sentence": "लघवी करताना त्रास", "expected": ["urine_discomfort"]}
+{"id": "mr-row-557", "language": "mr", "sentence": "श्वास घेताना त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-558", "language": "mr", "sentence": "शौचाच्या वेळेस त्रास", "expected": ["stool_discomfort"]}
+{"id": "mr-row-562", "language": "mr", "sentence": "डिप्लोपिया", "expected": ["blurred_vision"]}
+{"id": "mr-row-563", "language": "mr", "sentence": "शौचातून स्त्राव आणि रक्त दिसतात", "expected": ["stool_discharge"]}
+{"id": "mr-row-564", "language": "mr", "sentence": "कानातून स्त्राव येणे", "expected": ["ear_discharge"]}
+{"id": "mr-row-565", "language": "mr", "sentence": "कानातून स्त्राव", "expected": ["ear_discharge"]}
+{"id": "mr-row-566", "language": "mr", "sentence": "कानातून स्त्राव (discharge)", "expected": ["ear_discharge"]}
+{"id": "mr-row-567", "language": "mr", "sentence": "काही दिवसांपासून कानातून स्त्राव", "expected": ["ear_discharge"]}
+{"id": "mr-row-568", "language": "mr", "sentence": "डोळ्यातून स्त्राव", "expected": ["eye_discharge"]}
+{"id": "mr-row-569", "language": "mr", "sentence": "डोळ्यातून स्त्राव (discharge)", "expected": ["eye_discharge"]}
+{"id": "mr-row-570", "language": "mr", "sentence": "डोळ्यातून स्त्राव येणे", "expected": ["eye_discharge"]}
+{"id": "mr-row-571", "language": "mr", "sentence": "डोळ्यांमधून स्त्राव", "expected": ["eye_discharge"]}
+{"id": "mr-row-572", "language": "mr", "sentence": "डोळ्यांमधून स्त्राव येणे", "expected": ["eye_discharge"]}
+{"id": "mr-row-573", "language": "mr", "sentence": "नाकातून स्त्राव येणे", "expected": ["nose_discharge"]}
+{"id": "mr-row-577", "language": "mr", "sentence": "घशाच्या मागच्या भागात अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-579", "language": "mr", "sentence": "फॅरिंक्समध्ये (घशात) असणारी अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-580", "language": "mr", "sentence": "घशात अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-581", "language": "mr", "sentence": "घशातील (Pharynx) अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-582", "language": "mr", "sentence": "घशाच्या भागात अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-583", "language": "mr", "sentence": "मुख्यतः घशाच्या मागच्या भागात अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-587", "language": "mr", "sentence": "गिळताना येणारी अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-589", "language": "mr", "sentence": "झोपेत व्यत्यय", "expected": ["insomnia"]}
+{"id": "mr-row-590", "language": "mr", "sentence": "चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-591", "language": "mr", "sentence": "चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-592", "language": "mr", "sentence": "चक्कर येणे आणि थकवा", "expected": ["dizziness"]}
+{"id": "mr-row-593", "language": "mr", "sentence": "चक्कर येणे लाटांसारखे", "expected": ["dizziness"]}
+{"id": "mr-row-594", "language": "mr", "sentence": "डोके फिरल्यामुळे चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-595", "language": "mr", "sentence": "काही दिवसांपासून चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-596", "language": "mr", "sentence": "काही दिवसांपासून चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-597", "language": "mr", "sentence": "चक्कर येणे ही समस्या काही दिवसांपासून सुरू", "expected": ["dizziness"]}
+{"id": "mr-row-598", "language": "mr", "sentence": "गेल्या काही दिवसांपासून चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-599", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-600", "language": "mr", "sentence": "चक्कर येणे हे काही वेळा तीव्र", "expected": ["dizziness"]}
+{"id": "mr-row-601", "language": "mr", "sentence": "चक्कर येणे ही समस्या अधिक वेळा", "expected": ["dizziness"]}
+{"id": "mr-row-602", "language": "mr", "sentence": "चक्कर येणे बहुतेक वेळा जेव्हा उभा होते किंवा फिरते तेव्हा", "expected": ["dizziness"]}
+{"id": "mr-row-603", "language": "mr", "sentence": "डिजझी", "expected": ["dizziness"]}
+{"id": "mr-row-604", "language": "mr", "sentence": "दुहेरी दृष्टी", "expected": ["blurred_vision"]}
+{"id": "mr-row-605", "language": "mr", "sentence": "दुहेरी दृष्टी (Diplopia)", "expected": ["blurred_vision"]}
+{"id": "mr-row-607", "language": "mr", "sentence": "खोकला कोरडा", "expected": ["cough"]}
+{"id": "mr-row-611", "language": "mr", "sentence": "कान दुखत", "expected": ["ear_pain"]}
+{"id": "mr-row-612", "language": "mr", "sentence": "कानात दुखत", "expected": ["ear_pain"]}
+{"id": "mr-row-613", "language": "mr", "sentence": "कान खाज सुटत", "expected": ["ear_itching"]}
+{"id": "mr-row-614", "language": "mr", "sentence": "कानात दुखणे", "expected": ["ear_pain"]}
+{"id": "mr-row-615", "language": "mr", "sentence": "कानात वेदना", "expected": ["ear_pain"]}
+{"id": "mr-row-616", "language": "mr", "sentence": "कानातील वेदना", "expected": ["ear_pain"]}
+{"id": "mr-row-617", "language": "mr", "sentence": "काही दिवसांपासून कानात दुखणे", "expected": ["ear_pain"]}
+{"id": "mr-row-618", "language": "mr", "sentence": "कानात दुखण्याची समस्या", "expected": ["ear_pain"]}
+{"id": "mr-row-624", "language": "mr", "sentence": "विशेषतः गिळताना खूप त्रासदायक", "expected": ["throat_discomfort"]}
+{"id": "mr-row-627", "language": "mr", "sentence": "श्वास घेणेही कठीण झाले", "expected": ["breathlessness"]}
+{"id": "mr-row-628", "language": "mr", "sentence": "गेल्या काही दिवसांपासून श्वास घेणेही कठीण झाले", "expected": ["breathlessness"]}
+{"id": "mr-row-629", "language": "mr", "sentence": "गेल्या काही दिवसांपासून श्वास घेणेही खूप कठीण झाले", "expected": ["breathlessness"]}
+{"id": "mr-row-630", "language": "mr", "sentence": "श्वास घेणेही कठीण", "expected": ["breathlessness"]}
+{"id": "mr-row-631", "language": "mr", "sentence": "श्वास घेणेही कठीण जात", "expected": ["breathlessness"]}
+{"id": "mr-row-632", "language": "mr", "sentence": "श्वास घेणेही त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-633", "language": "mr", "sentence": "अगदी पायऱ्या चढणे देखील श्वास घेण्यास त्रासदायक ठरते", "expected": ["breathlessness"]}
+{"id": "mr-row-635", "language": "mr", "sentence": "खाणे किंवा झोपणेही कठीण झाले", "expected": ["insomnia"]}
+{"id": "mr-row-636", "language": "mr", "sentence": "रात्री झोपणेही कठीण झाले", "expected": ["insomnia"]}
+{"id": "mr-row-637", "language": "mr", "sentence": "झोप घेणेही कठीण", "expected": ["insomnia"]}
+{"id": "mr-row-638", "language": "mr", "sentence": "बोलणे किंवा स्वतःच्या लाळेला गिळणे देखील खूप त्रासदायक", "expected": ["sore_throat"]}
+{"id": "mr-row-639", "language": "mr", "sentence": "पोटात जास्त गॅस", "expected": ["gas"]}
+{"id": "mr-row-640", "language": "mr", "sentence": "जास्त प्रमाणात स्त्राव (phlegm)", "expected": ["phlegm"]}
+{"id": "mr-row-641", "language": "mr", "sentence": "जास्त घाम", "expected": ["sweating"]}
+{"id": "mr-row-644", "language": "mr", "sentence": "एक्सपेक्टोरेशन (घसातून स्त्राव बाहेर काढणे)", "expected": ["phlegm"]}
+{"id": "mr-row-647", "language": "mr", "sentence": "डोळ्यांमधून स्त्राव (Eye discharge)", "expected": ["eye_discharge"]}
+{"id": "mr-row-648", "language": "mr", "sentence": "डोळ्यातून स्त्राव (Eye discharge)", "expected": ["eye_discharge"]}
+{"id": "mr-row-649", "language": "mr", "sentence": "डोळ्यांमध्ये वेदना", "expected": ["eye_pain"]}
+{"id": "mr-row-650", "language": "mr", "sentence": "डोळे दुखत", "expected": ["eye_pain"]}
+{"id": "mr-row-651", "language": "mr", "sentence": "डोळे खाज सुटत", "expected": ["eye_itching"]}
+{"id": "mr-row-657", "language": "mr", "sentence": "थकवा", "expected": ["weakness"]}
+{"id": "mr-row-658", "language": "mr", "sentence": "काही दिवसांपासून थकवा", "expected": ["weakness"]}
+{"id": "mr-row-659", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून थकवा", "expected": ["weakness"]}
+{"id": "mr-row-660", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून थकवा वाढत", "expected": ["weakness"]}
+{"id": "mr-row-661", "language": "mr", "sentence": "थकवा ही एक नवीन गोष्ट", "expected": ["weakness"]}
+{"id": "mr-row-662", "language": "mr", "sentence": "थकवा देखील नवीन", "expected": ["weakness"]}
+{"id": "mr-row-663", "language": "mr", "sentence": "थकवा ही समस्या सतत", "expected": ["weakness"]}
+{"id": "mr-row-664", "language": "mr", "sentence": "थकवा खूपच असह्य", "expected": ["weakness"]}
+{"id": "mr-row-665", "language": "mr", "sentence": "थकवा सुमारे एक आठवड्यांपासून सुरू झाला", "expected": ["weakness"]}
+{"id": "mr-row-666", "language": "mr", "sentence": "जेवणानंतर पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-667", "language": "mr", "sentence": "गेल्या काही दिवसांपासून पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-668", "language": "mr", "sentence": "बहुतेक वेळा पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-669", "language": "mr", "sentence": "थंडी वाजत", "expected": ["fever"]}
+{"id": "mr-row-670", "language": "mr", "sentence": "चक्कर आल्यासारखे", "expected": ["dizziness"]}
+{"id": "mr-row-672", "language": "mr", "sentence": "उलट्या झाल्यासारखे", "expected": ["vomiting"]}
+{"id": "mr-row-674", "language": "mr", "sentence": "मळमळ झाल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-675", "language": "mr", "sentence": "मळमळणे", "expected": ["nausea"]}
+{"id": "mr-row-676", "language": "mr", "sentence": "काही दिवसांपासून मळमळ झाल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-677", "language": "mr", "sentence": "थोडावेळ मळमळ झाल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-678", "language": "mr", "sentence": "दिवसभर अधूनमधून मळमळल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-679", "language": "mr", "sentence": "घशात गाठ किंवा दाबल्यासारखे", "expected": ["throat_pressure"]}
+{"id": "mr-row-683", "language": "mr", "sentence": "छातीत दाबल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-684", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत दाबल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-685", "language": "mr", "sentence": "छातीत दाबल्यासारखे किंवा मध्यभागी दाबल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-686", "language": "mr", "sentence": "छातीत दाबल्यासारखे किंवा घट्ट झाल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-687", "language": "mr", "sentence": "छातीत दाबल्यासारखे किंवा घट्टपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-688", "language": "mr", "sentence": "छातीत दाब जाणवणे", "expected": ["chest_pressure"]}
+{"id": "mr-row-689", "language": "mr", "sentence": "छातीमध्ये दाब जाणवणे", "expected": ["chest_pressure"]}
+{"id": "mr-row-690", "language": "mr", "sentence": "जेवणानंतर थोडं पोट फुगल्यासारखं", "expected": ["bloating"]}
+{"id": "mr-row-691", "language": "mr", "sentence": "थोडं मळमळल्यासारखं", "expected": ["nausea"]}
+{"id": "mr-row-692", "language": "mr", "sentence": "काही प्रमाणात मळमळ झाल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-695", "language": "mr", "sentence": "खूप पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-696", "language": "mr", "sentence": "जास्त पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-697", "language": "mr", "sentence": "जेवणानंतर जास्त पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-698", "language": "mr", "sentence": "काही दिवसांपासून खूप पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-699", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-700", "language": "mr", "sentence": "गेल्या काही आठवडोंपासून खूप पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-704", "language": "mr", "sentence": "पोट फुगल्यासारखी", "expected": ["bloating"]}
+{"id": "mr-row-705", "language": "mr", "sentence": "पोट फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-706", "language": "mr", "sentence": "फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-707", "language": "mr", "sentence": "पोटात फुगल्यासारखे", "expected": ["bloating"]}
+{"id": "mr-row-709", "language": "mr", "sentence": "खाज सुटल्यासारखा", "expected": ["itching"]}
+{"id": "mr-row-710", "language": "mr", "sentence": "खाज सुटल्यासारखी", "expected": ["itching"]}
+{"id": "mr-row-711", "language": "mr", "sentence": "खाज सुटल्यासारखे", "expected": ["itching"]}
+{"id": "mr-row-712", "language": "mr", "sentence": "नाक चोंचल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-713", "language": "mr", "sentence": "नाक चोंदल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-714", "language": "mr", "sentence": "नाक चोकल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-715", "language": "mr", "sentence": "छातीत खूप दाबल्यासारखे", "expected": ["chest_pressure"]}
+{"id": "mr-row-716", "language": "mr", "sentence": "हृदयाची धडधड वाढल्यासारखी", "expected": ["palpitations"]}
+{"id": "mr-row-717", "language": "mr", "sentence": "हृदयाची धडधड वाढल्यासारखे", "expected": ["palpitations"]}
+{"id": "mr-row-718", "language": "mr", "sentence": "हृदयाची धडधड वाढल्यासारखी (Palpitations)", "expected": ["palpitations"]}
+{"id": "mr-row-721", "language": "mr", "sentence": "छातीत जळल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-722", "language": "mr", "sentence": "छातीच्या मध्यात जळजळ होत असल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-723", "language": "mr", "sentence": "कानातून स्त्राव (discharge) झाल्यासारखे", "expected": ["ear_discharge"]}
+{"id": "mr-row-724", "language": "mr", "sentence": "चक्कर येण्यासारखं", "expected": ["dizziness"]}
+{"id": "mr-row-726", "language": "mr", "sentence": "भूक न लागल्यासारखे", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-729", "language": "mr", "sentence": "नाक चोकून गेल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-730", "language": "mr", "sentence": "नाक बंद झाल्यासारखे", "expected": ["nasal_block"]}
+{"id": "mr-row-736", "language": "mr", "sentence": "छातीत जळजळ किंवा ऍसिड रिफ्लक्स झाल्याचे जाणवले", "expected": ["acidity"]}
+{"id": "mr-row-737", "language": "mr", "sentence": "थोड्या वेळासाठी मळमळ झाली", "expected": ["nausea"]}
+{"id": "mr-row-738", "language": "mr", "sentence": "थोडावेळ मळमळ झाली", "expected": ["nausea"]}
+{"id": "mr-row-739", "language": "mr", "sentence": "थोडावेळ मळमळ झाल्यासारखे वाटले", "expected": ["nausea"]}
+{"id": "mr-row-740", "language": "mr", "sentence": "ताप", "expected": ["fever"]}
+{"id": "mr-row-741", "language": "mr", "sentence": "ताप संसर्ग", "expected": ["fever"]}
+{"id": "mr-row-742", "language": "mr", "sentence": "ताप देखील येत-जात", "expected": ["fever"]}
+{"id": "mr-row-743", "language": "mr", "sentence": "ताप आणि थंडी", "expected": ["fever"]}
+{"id": "mr-row-744", "language": "mr", "sentence": "तापही", "expected": ["fever"]}
+{"id": "mr-row-745", "language": "mr", "sentence": "ताप 101 ते 103 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-746", "language": "mr", "sentence": "त्यानंतर काही दिवसांनी ताप आला", "expected": ["fever"]}
+{"id": "mr-row-747", "language": "mr", "sentence": "ताप येत-जात", "expected": ["fever"]}
+{"id": "mr-row-748", "language": "mr", "sentence": "ताप 100 ते 102 अंश फॅरेनहाइटच्या दरम्यान बदलत", "expected": ["fever"]}
+{"id": "mr-row-749", "language": "mr", "sentence": "ताप 100-101 अंश फॅरेनहाइटच्या दरम्यान बदलत", "expected": ["fever"]}
+{"id": "mr-row-750", "language": "mr", "sentence": "काही दिवसांपासून ताप", "expected": ["fever"]}
+{"id": "mr-row-751", "language": "mr", "sentence": "तापण्याची समस्या काही दिवसांपासून सुरू झाली", "expected": ["fever"]}
+{"id": "mr-row-752", "language": "mr", "sentence": "गेल्या काही दिवसांपासून ताप", "expected": ["fever"]}
+{"id": "mr-row-753", "language": "mr", "sentence": "ताप देखील सतत", "expected": ["fever"]}
+{"id": "mr-row-754", "language": "mr", "sentence": "सुमारे 100 अंश फॅरेनहाइट ताप", "expected": ["fever"]}
+{"id": "mr-row-755", "language": "mr", "sentence": "ताप किंवा थंडी", "expected": ["fever"]}
+{"id": "mr-row-756", "language": "mr", "sentence": "तापमान जुलाब सुरू झाल्यानंतर काही दिवसांनी सुरू झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-757", "language": "mr", "sentence": "तापण्याची समस्या काही दिवसांपूर्वी सुरू झाली", "expected": ["fever"]}
+{"id": "mr-row-758", "language": "mr", "sentence": "ताप सुमारे ३ दिवसांपूर्वी सुरू झाला", "expected": ["fever"]}
+{"id": "mr-row-759", "language": "mr", "sentence": "तापण्याची समस्या कालपासून सुरू झाली", "expected": ["fever"]}
+{"id": "mr-row-760", "language": "mr", "sentence": "तापण्याची समस्या काल दुपारपासून सुरू झाली", "expected": ["fever"]}
+{"id": "mr-row-761", "language": "mr", "sentence": "ताप, थंडी किंवा ओटीपोटात दुखत", "expected": ["fever"]}
+{"id": "mr-row-765", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची समस्या वारंवार", "expected": ["acidity"]}
+{"id": "mr-row-766", "language": "mr", "sentence": "वारंवार ऍसिड रिफ्लक्स", "expected": ["acidity"]}
+{"id": "mr-row-767", "language": "mr", "sentence": "गेल्या काही दिवसांपासून शौचाची वारंवार", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-768", "language": "mr", "sentence": "वारंवार खोकला", "expected": ["cough"]}
+{"id": "mr-row-769", "language": "mr", "sentence": "यासोबत वारंवार खोकला", "expected": ["cough"]}
+{"id": "mr-row-770", "language": "mr", "sentence": "गेल्या काही दिवसांपासून वारंवार खोकला", "expected": ["cough"]}
+{"id": "mr-row-771", "language": "mr", "sentence": "दिवसभर वारंवार खोकला", "expected": ["cough"]}
+{"id": "mr-row-772", "language": "mr", "sentence": "वारंवार जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-773", "language": "mr", "sentence": "श्वास घेण्यास त्रास होणे हे वारंवार", "expected": ["breathlessness"]}
+{"id": "mr-row-774", "language": "mr", "sentence": "अनेकदा छातीत जळजळ", "expected": ["chest_change"]}
+{"id": "mr-row-776", "language": "mr", "sentence": "अनेकदा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-777", "language": "mr", "sentence": "खूप वेळा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-778", "language": "mr", "sentence": "वारंवार शौचाला जाण्याची इच्छा", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-779", "language": "mr", "sentence": "वारंवार लघवी करण्याची इच्छा", "expected": ["altered_urine"]}
+{"id": "mr-row-780", "language": "mr", "sentence": "वारंवार लघवी करण्याची इच्छा होणे", "expected": ["altered_urine"]}
+{"id": "mr-row-781", "language": "mr", "sentence": "वारंवार लघवीला जाण्याची इच्छा", "expected": ["altered_urine"]}
+{"id": "mr-row-782", "language": "mr", "sentence": "वारंवार लघवी करण्याची समस्या", "expected": ["altered_urine"]}
+{"id": "mr-row-783", "language": "mr", "sentence": "वारंवार लघवी येणे", "expected": ["altered_urine"]}
+{"id": "mr-row-784", "language": "mr", "sentence": "वारंवार लघवीला जाण्याची समस्या", "expected": ["altered_urine"]}
+{"id": "mr-row-785", "language": "mr", "sentence": "अनेकदा उलट्या होणे", "expected": ["vomiting"]}
+{"id": "mr-row-786", "language": "mr", "sentence": "वारंवार उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-790", "language": "mr", "sentence": "गॅस येणे", "expected": ["gas"]}
+{"id": "mr-row-791", "language": "mr", "sentence": "पोटात गॅस", "expected": ["gas"]}
+{"id": "mr-row-792", "language": "mr", "sentence": "गॅसचा त्रास", "expected": ["gas"]}
+{"id": "mr-row-793", "language": "mr", "sentence": "फक्त पायऱ्या चढतानाच खूप थकून जातो", "expected": ["weakness"]}
+{"id": "mr-row-796", "language": "mr", "sentence": "काही दिवसांपूर्वी ताप आला", "expected": ["fever"]}
+{"id": "mr-row-797", "language": "mr", "sentence": "दोन्ही बाजूंच्या टॉन्सिलमध्ये (घशातील गाठ) पहिली श्रेणीची सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-798", "language": "mr", "sentence": "श्वास घेण्यास खूप त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-799", "language": "mr", "sentence": "गिळताना खूप त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-800", "language": "mr", "sentence": "अन्न गिळताना खूप त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-804", "language": "mr", "sentence": "काल ताप आला", "expected": ["fever"]}
+{"id": "mr-row-805", "language": "mr", "sentence": "सौम्य प्रमाणात पोटदुखीचा त्रास झाला", "expected": ["abdominal_pain"]}
+{"id": "mr-row-806", "language": "mr", "sentence": "जुलाब झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-807", "language": "mr", "sentence": "गेल्या आठवड्यात काही वेळा जुलाब झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-808", "language": "mr", "sentence": "काही प्रमाणात जुलाब झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-813", "language": "mr", "sentence": "श्वास घेण्यासाठी खूप प्रयत्न करावे लागत", "expected": ["breathlessness"]}
+{"id": "mr-row-814", "language": "mr", "sentence": "अधिक खोल श्वास घ्यावा लागतो", "expected": ["breathlessness"]}
+{"id": "mr-row-816", "language": "mr", "sentence": "वारंवार लघवीला जावे लागत", "expected": ["altered_urine"]}
+{"id": "mr-row-817", "language": "mr", "sentence": "जास्त प्रमाणात श्वासोच्छ्वास घ्यावा लागत", "expected": ["breathlessness"]}
+{"id": "mr-row-819", "language": "mr", "sentence": "'हेझी' (Hazy)", "expected": ["blurred_vision"]}
+{"id": "mr-row-820", "language": "mr", "sentence": "हाझी", "expected": ["blurred_vision"]}
+{"id": "mr-row-823", "language": "mr", "sentence": "डोके फिरणे", "expected": ["dizziness"]}
+{"id": "mr-row-825", "language": "mr", "sentence": "डोके फिरणे ही एक प्रकारची 'हलकी चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-828", "language": "mr", "sentence": "डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-829", "language": "mr", "sentence": "डोकेदुखी आणि चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-830", "language": "mr", "sentence": "डोकेदुखीचा त्रासही", "expected": ["headache"]}
+{"id": "mr-row-831", "language": "mr", "sentence": "डोकेदुखी दिवसभर येत-जात", "expected": ["headache"]}
+{"id": "mr-row-832", "language": "mr", "sentence": "डोकेदुखी दिवसभर येत-जावत", "expected": ["headache"]}
+{"id": "mr-row-833", "language": "mr", "sentence": "काही दिवसांपासून डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-834", "language": "mr", "sentence": "डोकेदुखी काही दिवसांपासून सुरू", "expected": ["headache"]}
+{"id": "mr-row-835", "language": "mr", "sentence": "डोक्याच्या पुढील भागात डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-836", "language": "mr", "sentence": "डोकेदुखी ही एक प्रकारची सौम्य", "expected": ["headache"]}
+{"id": "mr-row-837", "language": "mr", "sentence": "डोकेदुखी ही एक सौम्य", "expected": ["headache"]}
+{"id": "mr-row-838", "language": "mr", "sentence": "डोकेदुखी साधारणपणे सतत", "expected": ["headache"]}
+{"id": "mr-row-839", "language": "mr", "sentence": "डोकेदुखी खूप तीव्र", "expected": ["headache"]}
+{"id": "mr-row-840", "language": "mr", "sentence": "डोकेदुखी खूप गंभीर", "expected": ["headache"]}
+{"id": "mr-row-841", "language": "mr", "sentence": "डोकेदुखी प्रामुख्याने डोळ्यांच्या मागच्या बाजूला", "expected": ["eye_pain"]}
+{"id": "mr-row-842", "language": "mr", "sentence": "डोकेदुखी प्रामुख्याने डोक्याच्या पुढील भागामध्ये", "expected": ["headache"]}
+{"id": "mr-row-843", "language": "mr", "sentence": "डोकेदुखीचा त्रास मुख्यत्वे डोक्याच्या पुढील भागात", "expected": ["headache"]}
+{"id": "mr-row-844", "language": "mr", "sentence": "डोकेदुखी किंवा चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-845", "language": "mr", "sentence": "डोकेदुखी सकाळपासून सुरू", "expected": ["headache"]}
+{"id": "mr-row-846", "language": "mr", "sentence": "डोकेदुखी सुमारे एक आठवड्यांपूर्वी सुरू झाल्या", "expected": ["headache"]}
+{"id": "mr-row-847", "language": "mr", "sentence": "डोकेदुखी साधारणपणे उजव्या बाजूला", "expected": ["headache"]}
+{"id": "mr-row-851", "language": "mr", "sentence": "श्रवणशक्ती कमी होण्याची समस्या", "expected": ["ear_discomfort"]}
+{"id": "mr-row-853", "language": "mr", "sentence": "ऐकण्यात समस्या", "expected": ["ear_discomfort"]}
+{"id": "mr-row-855", "language": "mr", "sentence": "छातीत जळजळ होणे", "expected": ["acidity"]}
+{"id": "mr-row-856", "language": "mr", "sentence": "छातीत जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-857", "language": "mr", "sentence": "३ आठवड्यांपूर्वी छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-858", "language": "mr", "sentence": "जेवणानंतर छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-859", "language": "mr", "sentence": "ऍसिड रिफ्लक्समुळे छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-860", "language": "mr", "sentence": "विशेषत: जेवणानंतर छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-861", "language": "mr", "sentence": "विशेषतः जेवणानंतर छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-862", "language": "mr", "sentence": "विशेषतः रात्री झोपण्याचा प्रयत्न करताना छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-863", "language": "mr", "sentence": "काही दिवसांपासून छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-864", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-865", "language": "mr", "sentence": "छातीत जळजळ जेवणा नंतर अधिक तीव्र होत आहे असे", "expected": ["acidity"]}
+{"id": "mr-row-866", "language": "mr", "sentence": "छातीत होणारी जळजळ खूप त्रासदायक", "expected": ["chest_discomfort"]}
+{"id": "mr-row-867", "language": "mr", "sentence": "छातीत दुखण्यापेक्षा कमी प्रमाणात छातीत जळजळ", "expected": ["chest_pain"]}
+{"id": "mr-row-868", "language": "mr", "sentence": "जेवणानंतर झोपल्याने छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-869", "language": "mr", "sentence": "छातीत जळजळ सहसा जेवणानंतर", "expected": ["acidity"]}
+{"id": "mr-row-870", "language": "mr", "sentence": "सहसा जेवणानंतर थोड्या वेळाने छातीत जळजळ सुरू", "expected": ["acidity"]}
+{"id": "mr-row-871", "language": "mr", "sentence": "छातीत जडपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-872", "language": "mr", "sentence": "हेमेटेमिसिस (रक्तविसर्जन)", "expected": ["vomiting"]}
+{"id": "mr-row-875", "language": "mr", "sentence": "रक्तप्रकोच (श्वासातून रक्त येणे)", "expected": ["breathlessness"]}
+{"id": "mr-row-876", "language": "mr", "sentence": "रक्तप्रकोपणे (श्वासातून रक्त येणे)", "expected": ["breathlessness"]}
+{"id": "mr-row-877", "language": "mr", "sentence": "रक्तप्रकोच (श्वासोच्छवासातून रक्त येणे)", "expected": ["breathlessness"]}
+{"id": "mr-row-878", "language": "mr", "sentence": "रक्तप्रवाह (श्वासोच्छवासातून रक्त येणे)", "expected": ["breathlessness"]}
+{"id": "mr-row-879", "language": "mr", "sentence": "रक्तप्रकोच", "expected": ["cough"]}
+{"id": "mr-row-880", "language": "mr", "sentence": "रक्तप्रचुर स्वर", "expected": ["cough"]}
+{"id": "mr-row-881", "language": "mr", "sentence": "हेमोप्टिसिस", "expected": ["cough"]}
+{"id": "mr-row-900", "language": "mr", "sentence": "उच्च ताप", "expected": ["fever"]}
+{"id": "mr-row-901", "language": "mr", "sentence": "खूप ताप", "expected": ["fever"]}
+{"id": "mr-row-907", "language": "mr", "sentence": "हृदयाची धडधड वाढणे", "expected": ["palpitations"]}
+{"id": "mr-row-908", "language": "mr", "sentence": "अपचन", "expected": ["acidity"]}
+{"id": "mr-row-909", "language": "mr", "sentence": "अपचन (Bloating)", "expected": ["bloating"]}
+{"id": "mr-row-911", "language": "mr", "sentence": "'इन्स्पिरेटरी ट्राय-कन्केव्ह' चिन्ह", "expected": ["breathlessness"]}
+{"id": "mr-row-912", "language": "mr", "sentence": "विषम (ताप)", "expected": ["fever"]}
+{"id": "mr-row-913", "language": "mr", "sentence": "अनियमित हृदयाचे ठोके", "expected": ["palpitations"]}
+{"id": "mr-row-914", "language": "mr", "sentence": "अनियमित हृदयाची धडधड", "expected": ["palpitations"]}
+{"id": "mr-row-915", "language": "mr", "sentence": "अनियमित हृदयाचे ठोके (Palpitations)", "expected": ["palpitations"]}
+{"id": "mr-row-916", "language": "mr", "sentence": "काही दिवसांपासून अनियमित हृदयाची धडधड", "expected": ["palpitations"]}
+{"id": "mr-row-924", "language": "mr", "sentence": "खोकताना येणाऱ्या श्लेष्मल पदार्थांमध्ये ते मिसळलेले", "expected": ["cough"]}
+{"id": "mr-row-925", "language": "mr", "sentence": "खाज", "expected": ["itching"]}
+{"id": "mr-row-926", "language": "mr", "sentence": "खाज येणे", "expected": ["itching"]}
+{"id": "mr-row-927", "language": "mr", "sentence": "खाज सुटणे", "expected": ["itching"]}
+{"id": "mr-row-928", "language": "mr", "sentence": "डोळ्यांमध्ये खाज आणि अस्वस्थता", "expected": ["eye_discomfort"]}
+{"id": "mr-row-929", "language": "mr", "sentence": "ठिकाणी खाज", "expected": ["itching"]}
+{"id": "mr-row-930", "language": "mr", "sentence": "काही दिवसांपासून खाज", "expected": ["itching"]}
+{"id": "mr-row-931", "language": "mr", "sentence": "कानात खाज", "expected": ["ear_itching"]}
+{"id": "mr-row-932", "language": "mr", "sentence": "कानात खाज येणे", "expected": ["ear_itching"]}
+{"id": "mr-row-933", "language": "mr", "sentence": "कानांमध्ये खाज येण्याची समस्या", "expected": ["ear_itching"]}
+{"id": "mr-row-934", "language": "mr", "sentence": "डोळ्यांमध्ये खाज", "expected": ["eye_itching"]}
+{"id": "mr-row-935", "language": "mr", "sentence": "डोळ्यांमध्ये खाज येणे", "expected": ["eye_itching"]}
+{"id": "mr-row-936", "language": "mr", "sentence": "डोळ्याला खाज सुटणे", "expected": ["eye_itching"]}
+{"id": "mr-row-937", "language": "mr", "sentence": "त्वचेवर खाज येणे", "expected": ["skin_itching"]}
+{"id": "mr-row-938", "language": "mr", "sentence": "डोळ्यांमध्ये खाज येणे किंवा अस्वस्थता", "expected": ["eye_discomfort"]}
+{"id": "mr-row-939", "language": "mr", "sentence": "खाज सुटलेले", "expected": ["itching"]}
+{"id": "mr-row-940", "language": "mr", "sentence": "त्वचेला खाज येणे आणि अस्वस्थ", "expected": ["skin_itching"]}
+{"id": "mr-row-941", "language": "mr", "sentence": "कान खाज", "expected": ["ear_itching"]}
+{"id": "mr-row-942", "language": "mr", "sentence": "कानाला खाज", "expected": ["ear_itching"]}
+{"id": "mr-row-943", "language": "mr", "sentence": "डोळ्याला खाज", "expected": ["eye_itching"]}
+{"id": "mr-row-944", "language": "mr", "sentence": "डोळ्याला खाज येणे", "expected": ["eye_itching"]}
+{"id": "mr-row-945", "language": "mr", "sentence": "काही दिवसांपासून डोळ्याला खाज", "expected": ["eye_itching"]}
+{"id": "mr-row-946", "language": "mr", "sentence": "खाज येणे (Itchy eyes)", "expected": ["eye_itching"]}
+{"id": "mr-row-947", "language": "mr", "sentence": "डोळे खाज", "expected": ["eye_itching"]}
+{"id": "mr-row-948", "language": "mr", "sentence": "डोळे खाज सुटलेले", "expected": ["eye_itching"]}
+{"id": "mr-row-949", "language": "mr", "sentence": "डोळ्यांना खाज", "expected": ["eye_itching"]}
+{"id": "mr-row-950", "language": "mr", "sentence": "डोळ्यांना खाज येणे", "expected": ["eye_itching"]}
+{"id": "mr-row-951", "language": "mr", "sentence": "डोळे खाजण्याची समस्या", "expected": ["eye_discomfort"]}
+{"id": "mr-row-952", "language": "mr", "sentence": "नाक खाज सुटण्याची समस्या", "expected": ["nose_itching"]}
+{"id": "mr-row-953", "language": "mr", "sentence": "नाक खाजवाय", "expected": ["nose_itching"]}
+{"id": "mr-row-954", "language": "mr", "sentence": "नाकाला खाज", "expected": ["nose_itching"]}
+{"id": "mr-row-955", "language": "mr", "sentence": "त्वचेला खाज", "expected": ["skin_itching"]}
+{"id": "mr-row-956", "language": "mr", "sentence": "घशात खाज", "expected": ["throat_itching"]}
+{"id": "mr-row-957", "language": "mr", "sentence": "सांध्यांमध्ये वेदना", "expected": ["joint_pain"]}
+{"id": "mr-row-958", "language": "mr", "sentence": "अगदी छातीत जळजळ झाल्यासारखे", "expected": ["chest_burning"]}
+{"id": "mr-row-960", "language": "mr", "sentence": "छातीत जळजळ करण्यासारखी", "expected": ["chest_burning"]}
+{"id": "mr-row-965", "language": "mr", "sentence": "मल पातळ", "expected": ["diarrhoea"]}
+{"id": "mr-row-966", "language": "mr", "sentence": "भूक न लागणे", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-967", "language": "mr", "sentence": "भूक न लागणे (Anorexia)", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-968", "language": "mr", "sentence": "भूक न लागण्याची समस्या", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-970", "language": "mr", "sentence": "दृष्टी कमी होणे", "expected": ["blurred_vision"]}
+{"id": "mr-row-983", "language": "mr", "sentence": "ओटीपोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-984", "language": "mr", "sentence": "ओटीपोटात दुखणे", "expected": ["abdominal_pain"]}
+{"id": "mr-row-985", "language": "mr", "sentence": "ओटीपोटात दुखणे आणि जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-986", "language": "mr", "sentence": "ओटीपोटात दुखणे किंवा अस्वस्थता", "expected": ["abdominal_pain"]}
+{"id": "mr-row-987", "language": "mr", "sentence": "कंबरेत दुखत", "expected": ["back_pain"]}
+{"id": "mr-row-988", "language": "mr", "sentence": "लंबरगॉ (पाठीच्या कण्यातील वेदना)", "expected": ["back_pain"]}
+{"id": "mr-row-989", "language": "mr", "sentence": "लंबॅगो", "expected": ["back_pain"]}
+{"id": "mr-row-990", "language": "mr", "sentence": "ल्युम्बॅगो (पाठीच्या कण्यातील वेदना)", "expected": ["back_pain"]}
+{"id": "mr-row-991", "language": "mr", "sentence": "प्रामुख्याने कोरडा खोकला", "expected": ["cough"]}
+{"id": "mr-row-993", "language": "mr", "sentence": "प्रामुख्याने खोकला", "expected": ["cough"]}
+{"id": "mr-row-994", "language": "mr", "sentence": "छातीत जळजळ वाढवतात", "expected": ["acidity"]}
+{"id": "mr-row-995", "language": "mr", "sentence": "श्वास रोखून धरणे कठीण करते", "expected": ["breathlessness"]}
+{"id": "mr-row-997", "language": "mr", "sentence": "मानसिक थकवा", "expected": ["weakness"]}
+{"id": "mr-row-1000", "language": "mr", "sentence": "सौम्य ताप", "expected": ["fever"]}
+{"id": "mr-row-1003", "language": "mr", "sentence": "सौम्य पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1004", "language": "mr", "sentence": "सौम्य प्रमाणात पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1005", "language": "mr", "sentence": "जेवणानंतर सौम्य पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1006", "language": "mr", "sentence": "विशेषतः जेवणानंतर सौम्य प्रमाणात पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1007", "language": "mr", "sentence": "काही दिवसांपासून सौम्य पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1008", "language": "mr", "sentence": "दोन्ही टॉन्सिल (घशाच्या मागच्या बाजूला असलेले स्नायू) मध्ये सौम्य प्रमाणात सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1009", "language": "mr", "sentence": "दोन्ही टॉन्सिल (घशाच्या मागच्या भागा) मध्ये सौम्य प्रमाणात सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1010", "language": "mr", "sentence": "दोन्ही टॉन्सिलमध्ये (जीभच्या मागच्या बाजूला असलेले स्नायू) सौम्य प्रमाणात सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1011", "language": "mr", "sentence": "दोन्ही टॉन्सिलमध्ये सौम्य प्रमाणात सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1018", "language": "mr", "sentence": "घशातील किरकोळ त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1019", "language": "mr", "sentence": "ताप मध्यम स्वरूपाचा", "expected": ["fever"]}
+{"id": "mr-row-1022", "language": "mr", "sentence": "नेहमीपेक्षा जास्त खोकला", "expected": ["cough"]}
+{"id": "mr-row-1023", "language": "mr", "sentence": "मलविसर्जनाची वारंवारता नेहमीपेक्षा जास्त", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-1024", "language": "mr", "sentence": "नेहमीपेक्षा जास्त छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1028", "language": "mr", "sentence": "अधिक एखाद्या चक्कर येण्यासारखे", "expected": ["dizziness"]}
+{"id": "mr-row-1029", "language": "mr", "sentence": "अधिक म्हणजे थोडं चक्कर येण्यासारखं", "expected": ["dizziness"]}
+{"id": "mr-row-1030", "language": "mr", "sentence": "जेवणानंतर मळमळ जास्त", "expected": ["nausea"]}
+{"id": "mr-row-1031", "language": "mr", "sentence": "सकाळी सकाळी मळमळ जास्त", "expected": ["nausea"]}
+{"id": "mr-row-1032", "language": "mr", "sentence": "सकाळी मळमळ जास्त", "expected": ["nausea"]}
+{"id": "mr-row-1035", "language": "mr", "sentence": "अधिक एक प्रकारचा चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-1036", "language": "mr", "sentence": "अधिक एक प्रकारची खाज किंवा अस्वस्थता", "expected": ["itching"]}
+{"id": "mr-row-1038", "language": "mr", "sentence": "सामान्यपेक्षा जास्त प्रमाणात कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1039", "language": "mr", "sentence": "सामान्यपेक्षा जास्त प्रमाणात श्वासोच्छवासाच्या स्त्रावाचा त्रास", "expected": ["phlegm"]}
+{"id": "mr-row-1040", "language": "mr", "sentence": "नेहमीपेक्षा जास्त थकवा", "expected": ["weakness"]}
+{"id": "mr-row-1041", "language": "mr", "sentence": "नेहमीपेक्षा जास्त उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1042", "language": "mr", "sentence": "मुख्यतः कोरडे खोकला", "expected": ["cough"]}
+{"id": "mr-row-1043", "language": "mr", "sentence": "बहुतेक पोटात सूज येणे", "expected": ["stomach_swelling"]}
+{"id": "mr-row-1045", "language": "mr", "sentence": "बहुतेक वेळा फक्त जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1046", "language": "mr", "sentence": "बहुतेक पोटाच्या वरच्या भागात वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1047", "language": "mr", "sentence": "बहुतेक वेळा फक्त पातळ द्रव उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1048", "language": "mr", "sentence": "श्लेष्मा (mucus) चा स्त्राव", "expected": ["phlegm"]}
+{"id": "mr-row-1049", "language": "mr", "sentence": "स्नायूंची कमजोरी", "expected": ["weakness"]}
+{"id": "mr-row-1050", "language": "mr", "sentence": "स्नायू खूप थकून गेले", "expected": ["weakness"]}
+{"id": "mr-row-1052", "language": "mr", "sentence": "नाक चोंदणे (नाकून पाणी येणे)", "expected": ["cold"]}
+{"id": "mr-row-1055", "language": "mr", "sentence": "नाकातील श्लेष्मल स्त्राव", "expected": ["phlegm"]}
+{"id": "mr-row-1056", "language": "mr", "sentence": "मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1057", "language": "mr", "sentence": "मळमळ येणे", "expected": ["nausea"]}
+{"id": "mr-row-1058", "language": "mr", "sentence": "या इतर लक्षणांसोबत मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1059", "language": "mr", "sentence": "मळमळ आणि उलटी", "expected": ["nausea"]}
+{"id": "mr-row-1060", "language": "mr", "sentence": "मळमळही", "expected": ["nausea"]}
+{"id": "mr-row-1061", "language": "mr", "sentence": "मळमळ दिवसभर येत-जात", "expected": ["nausea"]}
+{"id": "mr-row-1062", "language": "mr", "sentence": "मळमळ ही दिवसभर येत-जात", "expected": ["nausea"]}
+{"id": "mr-row-1063", "language": "mr", "sentence": "सकाळी-सकाळी मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1064", "language": "mr", "sentence": "काही दिवसांपासून मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1065", "language": "mr", "sentence": "थोडावेळ मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1066", "language": "mr", "sentence": "जेवणानंतर थोडावेळ मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1067", "language": "mr", "sentence": "मळमळ गेल्या १-२ दिवसांपासून सुरू", "expected": ["nausea"]}
+{"id": "mr-row-1068", "language": "mr", "sentence": "गेल्या काही दिवसांपासून मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1069", "language": "mr", "sentence": "मळमळामुळे जेवण करणे किंवा काहीही गिळणे खूप कठीण झाले", "expected": ["nausea"]}
+{"id": "mr-row-1070", "language": "mr", "sentence": "मळमळामुळे काहीही गिळणे खूप कठीण झाले", "expected": ["nausea"]}
+{"id": "mr-row-1071", "language": "mr", "sentence": "मळमळ देखील सतत", "expected": ["nausea"]}
+{"id": "mr-row-1072", "language": "mr", "sentence": "बहुतेक वेळा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1073", "language": "mr", "sentence": "मळमळ बहुतेक सकाळी", "expected": ["nausea"]}
+{"id": "mr-row-1074", "language": "mr", "sentence": "मळमळण्याची समस्या", "expected": ["nausea"]}
+{"id": "mr-row-1075", "language": "mr", "sentence": "काही दिवसांपूर्वी मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1076", "language": "mr", "sentence": "काही दिवसांपूर्वी मळमळ सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1077", "language": "mr", "sentence": "सुमारे ३ दिवसांपूर्वी मळमळ सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1078", "language": "mr", "sentence": "मळमळ सुमारे एक आठवड्यापूर्वी सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1079", "language": "mr", "sentence": "सुमारे एक आठवड्यांपूर्वी मळमळ सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1080", "language": "mr", "sentence": "मळमळ साधारणपणे एका आठवड्यानंतर सुरू झाले", "expected": ["nausea"]}
+{"id": "mr-row-1081", "language": "mr", "sentence": "काही दिवसांपूर्वीच मळमळ सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1082", "language": "mr", "sentence": "मळमळ काल रात्रीपासून सुरू झाली", "expected": ["nausea"]}
+{"id": "mr-row-1083", "language": "mr", "sentence": "वेदना सुरू झाल्यानंतर लगेचच मळमळ सुरू", "expected": ["nausea"]}
+{"id": "mr-row-1084", "language": "mr", "sentence": "मळमळ अजूनही कायम", "expected": ["nausea"]}
+{"id": "mr-row-1085", "language": "mr", "sentence": "दिवसभर मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1086", "language": "mr", "sentence": "मळमळ सारखे", "expected": ["nausea"]}
+{"id": "mr-row-1098", "language": "mr", "sentence": "श्वासोच्छवासाच्या मार्गातून कफ बाहेर काढण्याची आवश्यकता", "expected": ["phlegm"]}
+{"id": "mr-row-1099", "language": "mr", "sentence": "रात्री घाम", "expected": ["sweating"]}
+{"id": "mr-row-1100", "language": "mr", "sentence": "रात्री घाम येणे", "expected": ["sweating"]}
+{"id": "mr-row-1101", "language": "mr", "sentence": "गेल्या काही दिवसांपासून अजिबात भूक लागत नाही", "denied": ["loss_of_appetite"]}
+{"id": "mr-row-1102", "language": "mr", "sentence": "या त्रासदायक खोकल्यांपासून सुटका मिळत नाही", "denied": ["cough"]}
+{"id": "mr-row-1103", "language": "mr", "sentence": "या सततच्या खोकल्यातून सुटका मिळत नाही", "denied": ["cough"]}
+{"id": "mr-row-1105", "language": "mr", "sentence": "श्वास घेताना आवाज", "expected": ["breathlessness"]}
+{"id": "mr-row-1106", "language": "mr", "sentence": "श्वास घेताना आवाज येणे (Wheezing)", "expected": ["breathlessness"]}
+{"id": "mr-row-1107", "language": "mr", "sentence": "झोपताना आवाज", "expected": ["insomnia"]}
+{"id": "mr-row-1108", "language": "mr", "sentence": "रात्री श्वास घेताना आवाज", "expected": ["breathlessness"]}
+{"id": "mr-row-1109", "language": "mr", "sentence": "नाकातून सूज आली", "expected": ["nose_swelling"]}
+{"id": "mr-row-1110", "language": "mr", "sentence": "नाक बंद झाले", "expected": ["nasal_block"]}
+{"id": "mr-row-1111", "language": "mr", "sentence": "काही दिवसांपासून नाक चोंदले", "expected": ["nasal_block"]}
+{"id": "mr-row-1113", "language": "mr", "sentence": "नाक चोकून येणे", "expected": ["nasal_block"]}
+{"id": "mr-row-1114", "language": "mr", "sentence": "नाक चोकून आले", "expected": ["nasal_block"]}
+{"id": "mr-row-1115", "language": "mr", "sentence": "नाक दुखत", "expected": ["nose_pain"]}
+{"id": "mr-row-1116", "language": "mr", "sentence": "नाक खाज सुटते", "expected": ["nose_itching"]}
+{"id": "mr-row-1117", "language": "mr", "sentence": "नाक रक्त", "expected": ["nosebleed"]}
+{"id": "mr-row-1118", "language": "mr", "sentence": "नाक रक्त येणे", "expected": ["nosebleed"]}
+{"id": "mr-row-1119", "language": "mr", "sentence": "नाकातून रक्त येणे", "expected": ["nosebleed"]}
+{"id": "mr-row-1124", "language": "mr", "sentence": "पुरेशी झोप न मिळणे", "denied": ["insomnia"]}
+{"id": "mr-row-1125", "language": "mr", "sentence": "पुरेशी झोप मिळत नाही", "denied": ["insomnia"]}
+{"id": "mr-row-1126", "language": "mr", "sentence": "झोप पूर्णपणे बसत नाही", "denied": ["insomnia"]}
+{"id": "mr-row-1127", "language": "mr", "sentence": "फारसे भूक लागत नाही", "denied": ["loss_of_appetite"]}
+{"id": "mr-row-1128", "language": "mr", "sentence": "गेल्या काही दिवसांपासून फारसे भूक लागत नाही", "denied": ["loss_of_appetite"]}
+{"id": "mr-row-1129", "language": "mr", "sentence": "झोप व्यवस्थित न होणे", "denied": ["insomnia"]}
+{"id": "mr-row-1130", "language": "mr", "sentence": "झोप व्यवस्थित येत नाही", "denied": ["insomnia"]}
+{"id": "mr-row-1131", "language": "mr", "sentence": "रात्री झोप व्यवस्थित होत नाही", "denied": ["insomnia"]}
+{"id": "mr-row-1132", "language": "mr", "sentence": "रात्री व्यवस्थित झोप येत नाही", "denied": ["insomnia"]}
+{"id": "mr-row-1134", "language": "mr", "sentence": "काल सकाळी श्वासातून रक्त दिसले", "expected": ["breathlessness"]}
+{"id": "mr-row-1135", "language": "mr", "sentence": "शौचाच्या सवयींमध्ये बदल जाणवले", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-1141", "language": "mr", "sentence": "हात किंवा पायांमध्ये सुन्नपणा", "expected": ["limb_numb"]}
+{"id": "mr-row-1142", "language": "mr", "sentence": "अधूनमधून पोट फुगणे", "expected": ["bloating"]}
+{"id": "mr-row-1143", "language": "mr", "sentence": "अधूनमधून जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1144", "language": "mr", "sentence": "अधूनमधून चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-1145", "language": "mr", "sentence": "अधूनमधून तापही", "expected": ["fever"]}
+{"id": "mr-row-1146", "language": "mr", "sentence": "मागील काही दिवसांपासून अधूनमधून ताप", "expected": ["fever"]}
+{"id": "mr-row-1147", "language": "mr", "sentence": "अधूनमधून छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1148", "language": "mr", "sentence": "अधूनमधून सौम्य ताप", "expected": ["fever"]}
+{"id": "mr-row-1149", "language": "mr", "sentence": "अधूनमधून सौम्य डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1150", "language": "mr", "sentence": "अधूनमधून मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1151", "language": "mr", "sentence": "गेल्या काही दिवसांपासून अधूनमधून मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1152", "language": "mr", "sentence": "अधूनमधून उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1153", "language": "mr", "sentence": "क्वचित प्रसंगी उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1154", "language": "mr", "sentence": "क्वचित प्रसंगी उलट्यांचा त्रास", "expected": ["vomiting"]}
+{"id": "mr-row-1155", "language": "mr", "sentence": "क्वचित प्रसंगी अन्न गिळताना त्रास जाणवणे", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1156", "language": "mr", "sentence": "अधूनमधून मळमळ झाल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-1159", "language": "mr", "sentence": "बऱ्याच वेळा श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1160", "language": "mr", "sentence": "बऱ्याच वेळा श्वास घेताना त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1161", "language": "mr", "sentence": "अनेकदा घशात जळजळ झाल्यामुळे जाग", "expected": ["throat_burning"]}
+{"id": "mr-row-1162", "language": "mr", "sentence": "तेलकट किंवा मसालेदार पदार्थ छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1166", "language": "mr", "sentence": "फक्त जेव्हा खोकतो तेव्हा थोडं-थोडं", "expected": ["cough"]}
+{"id": "mr-row-1168", "language": "mr", "sentence": "फक्त सौम्य खोकला", "expected": ["cough"]}
+{"id": "mr-row-1169", "language": "mr", "sentence": "फक्त ऍसिड रिफ्लक्स", "expected": ["acidity"]}
+{"id": "mr-row-1171", "language": "mr", "sentence": "फक्त छातीच्या हाडाच्या मागे जळजळ", "expected": ["chest_burning"]}
+{"id": "mr-row-1172", "language": "mr", "sentence": "फक्त छातीत दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-1173", "language": "mr", "sentence": "फक्त खोकला", "expected": ["cough"]}
+{"id": "mr-row-1174", "language": "mr", "sentence": "फक्त अतिसार", "expected": ["diarrhoea"]}
+{"id": "mr-row-1175", "language": "mr", "sentence": "फक्त श्वास घेण्यास त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1176", "language": "mr", "sentence": "फक्त चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-1177", "language": "mr", "sentence": "फक्त थकवा", "expected": ["weakness"]}
+{"id": "mr-row-1178", "language": "mr", "sentence": "फक्त खाज सुटल्यासारखे", "expected": ["itching"]}
+{"id": "mr-row-1179", "language": "mr", "sentence": "फक्त ताप", "expected": ["fever"]}
+{"id": "mr-row-1180", "language": "mr", "sentence": "फक्त डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-1181", "language": "mr", "sentence": "फक्त छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1184", "language": "mr", "sentence": "फक्त मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1186", "language": "mr", "sentence": "फक्त थोडासा चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-1187", "language": "mr", "sentence": "फक्त घसा दुखणे", "expected": ["sore_throat"]}
+{"id": "mr-row-1188", "language": "mr", "sentence": "फक्त पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1189", "language": "mr", "sentence": "फक्त पोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1191", "language": "mr", "sentence": "फक्त ही सतत जाणवणारी डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-1192", "language": "mr", "sentence": "फक्त घशात अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1193", "language": "mr", "sentence": "फक्त घशातील अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1194", "language": "mr", "sentence": "फक्त घशातील वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1202", "language": "mr", "sentence": "डोक्याला मारल्यासारखे दुखणे", "expected": ["headache"]}
+{"id": "mr-row-1204", "language": "mr", "sentence": "छातीच्या हाडांच्या मागे वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1205", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1206", "language": "mr", "sentence": "छातीच्या हाडाच्या मागील बाजूस वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1207", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1208", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे होणारा वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1209", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे होणारी वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1210", "language": "mr", "sentence": "छातीच्या हाडांच्या मागच्या बाजूला होणारा वेदना दिवसभर येत-जावत", "expected": ["chest_pain"]}
+{"id": "mr-row-1211", "language": "mr", "sentence": "काही दिवसांपासून छातीच्या हाडाच्या मागे वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1212", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला काही दिवसांपासून वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1213", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीच्या हाडाच्या मागे वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1214", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला होणारा वेदना काही दिवसांपासून त्रास देत", "expected": ["chest_pain"]}
+{"id": "mr-row-1215", "language": "mr", "sentence": "छातीच्या हाडाच्या मागच्या बाजूला होणारा वेदना वाढत", "expected": ["chest_pain"]}
+{"id": "mr-row-1217", "language": "mr", "sentence": "डोक्याला मार लागल्यामुळे वेदना", "expected": ["headache"]}
+{"id": "mr-row-1218", "language": "mr", "sentence": "डोक्याला दुखापत झाल्यामुळे वेदना", "expected": ["headache"]}
+{"id": "mr-row-1220", "language": "mr", "sentence": "घशापर्यंतही वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1221", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जाणवणारे दुखणे", "expected": ["chest_pain"]}
+{"id": "mr-row-1222", "language": "mr", "sentence": "डोक्याला दुखापत झाल्यास होणाऱ्या वेदना", "expected": ["headache"]}
+{"id": "mr-row-1223", "language": "mr", "sentence": "स्तनाच्या स्तनांमध्ये दुख", "expected": ["chest_pain"]}
+{"id": "mr-row-1227", "language": "mr", "sentence": "हातमध्ये वेदना", "expected": ["joint_pain"]}
+{"id": "mr-row-1228", "language": "mr", "sentence": "हातामध्ये वेदना", "expected": ["joint_pain"]}
+{"id": "mr-row-1229", "language": "mr", "sentence": "डोक्यात वेदना", "expected": ["headache"]}
+{"id": "mr-row-1230", "language": "mr", "sentence": "कंबरेत वेदना", "expected": ["back_pain"]}
+{"id": "mr-row-1231", "language": "mr", "sentence": "दुखणे छातीच्या मध्यभागी", "expected": ["chest_pain"]}
+{"id": "mr-row-1232", "language": "mr", "sentence": "वेदना छातीच्या मध्यभागी", "expected": ["chest_pain"]}
+{"id": "mr-row-1234", "language": "mr", "sentence": "उजव्या कानात दुखणे", "expected": ["ear_pain"]}
+{"id": "mr-row-1235", "language": "mr", "sentence": "घशाच्या भागात वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1236", "language": "mr", "sentence": "घशातही वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1237", "language": "mr", "sentence": "पोटाच्या वरच्या भागात वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1245", "language": "mr", "sentence": "दुखणे मळमळ सोबतच जवळपास सतत", "expected": ["nausea"]}
+{"id": "mr-row-1253", "language": "mr", "sentence": "वेदना प्रामुख्याने पोटाच्या वरच्या भागात", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1255", "language": "mr", "sentence": "दुखणे छातीच्या हाडाच्या अगदी मागच्या बाजूला", "expected": ["chest_pain"]}
+{"id": "mr-row-1256", "language": "mr", "sentence": "वेदना छातीच्या हाडाच्या अगदी मागे", "expected": ["chest_pain"]}
+{"id": "mr-row-1260", "language": "mr", "sentence": "साधारणपणे पोटाच्या वरच्या भागात दुखणे", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1261", "language": "mr", "sentence": "गिळताना वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1262", "language": "mr", "sentence": "लघवी करताना वेदना", "expected": ["burning_urination"]}
+{"id": "mr-row-1268", "language": "mr", "sentence": "वेदनादायक लघवी", "expected": ["burning_urination"]}
+{"id": "mr-row-1269", "language": "mr", "sentence": "धडधड", "expected": ["palpitations"]}
+{"id": "mr-row-1270", "language": "mr", "sentence": "धडधडणे", "expected": ["palpitations"]}
+{"id": "mr-row-1271", "language": "mr", "sentence": "धडधडणे (Palpitations)", "expected": ["palpitations"]}
+{"id": "mr-row-1272", "language": "mr", "sentence": "धडधडल्यासारखे (Palpitations)", "expected": ["palpitations"]}
+{"id": "mr-row-1273", "language": "mr", "sentence": "धडधडल्यासारखे", "expected": ["palpitations"]}
+{"id": "mr-row-1274", "language": "mr", "sentence": "हृदयाची धडधड", "expected": ["palpitations"]}
+{"id": "mr-row-1275", "language": "mr", "sentence": "धडधडणे (हृदयाची अनियमित धडधड)", "expected": ["palpitations"]}
+{"id": "mr-row-1276", "language": "mr", "sentence": "छातीत धडधड", "expected": ["palpitations"]}
+{"id": "mr-row-1277", "language": "mr", "sentence": "धडधडल्यासारखे किंवा अनियमित हृदयाचे ठोके", "expected": ["palpitations"]}
+{"id": "mr-row-1280", "language": "mr", "sentence": "कमी प्रमाणात लघवी होण्याचा त्रास", "expected": ["altered_urine"]}
+{"id": "mr-row-1283", "language": "mr", "sentence": "सतत जाणवणारा खोकला", "expected": ["cough"]}
+{"id": "mr-row-1284", "language": "mr", "sentence": "सतत येणारा खोकला", "expected": ["cough"]}
+{"id": "mr-row-1285", "language": "mr", "sentence": "सतत येणारे खोकला", "expected": ["cough"]}
+{"id": "mr-row-1286", "language": "mr", "sentence": "सतत होणारे खोकला", "expected": ["cough"]}
+{"id": "mr-row-1287", "language": "mr", "sentence": "सतत येणारे खोकलाही", "expected": ["cough"]}
+{"id": "mr-row-1290", "language": "mr", "sentence": "कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1291", "language": "mr", "sentence": "कफ बाहेर येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1292", "language": "mr", "sentence": "घसातून कफ बाहेर येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1293", "language": "mr", "sentence": "श्वासोच्छवासाच्या वेळी कफ बाहेर येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1294", "language": "mr", "sentence": "श्वासोच्छवासातून कफ बाहेर येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1295", "language": "mr", "sentence": "श्वासोच्छवासातून बाहेर पडणारा स्त्राव (phlegm) फिकट रंगाचा किंवा पांढऱ्या रंगाचा", "expected": ["phlegm"]}
+{"id": "mr-row-1296", "language": "mr", "sentence": "खोकला मारून बाहेर काढत असलेला स्त्राव जाड", "expected": ["cough"]}
+{"id": "mr-row-1297", "language": "mr", "sentence": "घसातून कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1298", "language": "mr", "sentence": "छातीत कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1299", "language": "mr", "sentence": "श्वासोच्छवासाच्या वेळी कफ येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1302", "language": "mr", "sentence": "भूक मंद", "expected": ["loss_of_appetite"]}
+{"id": "mr-row-1307", "language": "mr", "sentence": "छातीत दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-1308", "language": "mr", "sentence": "छातीमध्ये दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-1309", "language": "mr", "sentence": "छातीत होणारा दाबामुळे कधीकधी श्वास घेणे थोडे कठीण", "expected": ["breathlessness"]}
+{"id": "mr-row-1310", "language": "mr", "sentence": "छातीच्या मध्यभागी दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-1311", "language": "mr", "sentence": "दाब छातीच्या मध्यभागी", "expected": ["chest_pressure"]}
+{"id": "mr-row-1312", "language": "mr", "sentence": "हालपरिस्थितीत डोळ्यांवर दाब", "expected": ["eye_pressure"]}
+{"id": "mr-row-1314", "language": "mr", "sentence": "छातीत दाब किंवा घट्टपणा", "expected": ["chest_pressure"]}
+{"id": "mr-row-1315", "language": "mr", "sentence": "नाक बंद असल्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-1316", "language": "mr", "sentence": "नाक बंद झाल्याची समस्या", "expected": ["nose_discomfort"]}
+{"id": "mr-row-1317", "language": "mr", "sentence": "चक्कर येण्याची समस्या", "expected": ["dizziness"]}
+{"id": "mr-row-1318", "language": "mr", "sentence": "दृष्टी कमी होण्याची समस्या", "expected": ["eye_discomfort"]}
+{"id": "mr-row-1320", "language": "mr", "sentence": "उत्पादनक खोकला", "expected": ["cough"]}
+{"id": "mr-row-1321", "language": "mr", "sentence": "खोकला प्रभावी", "expected": ["cough"]}
+{"id": "mr-row-1325", "language": "mr", "sentence": "पुरळ (Suppuration)", "expected": ["skin_discharge"]}
+{"id": "mr-row-1326", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1330", "language": "mr", "sentence": "पुरळ (त्वचेवर लालसरपणा किंवा खाज येणे)", "expected": ["skin_itching"]}
+{"id": "mr-row-1338", "language": "mr", "sentence": "शौचातून रक्तस्त्राव", "expected": ["blood_in_stool"]}
+{"id": "mr-row-1358", "language": "mr", "sentence": "उजव्या कानात दुखत", "expected": ["ear_pain"]}
+{"id": "mr-row-1359", "language": "mr", "sentence": "उजव्या कानाला दुखत", "expected": ["ear_pain"]}
+{"id": "mr-row-1363", "language": "mr", "sentence": "नाक वाहणे", "expected": ["cold"]}
+{"id": "mr-row-1364", "language": "mr", "sentence": "नाकातून पाणी येणे", "expected": ["cold"]}
+{"id": "mr-row-1365", "language": "mr", "sentence": "मागील आठवड्यात खोकल्यामध्ये रक्त दिसले", "expected": ["cough"]}
+{"id": "mr-row-1366", "language": "mr", "sentence": "खोकताना रक्ताचे डाग दिसले", "expected": ["cough"]}
+{"id": "mr-row-1368", "language": "mr", "sentence": "घसा खवखवणे किंवा खाज सुटल्यासारखे", "expected": ["throat_itching"]}
+{"id": "mr-row-1373", "language": "mr", "sentence": "घसा खवखवणे (phlegm)", "expected": ["phlegm"]}
+{"id": "mr-row-1378", "language": "mr", "sentence": "घशात खवखव किंवा अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1384", "language": "mr", "sentence": "तापमानाला संवेदनशीलता", "expected": ["fever"]}
+{"id": "mr-row-1385", "language": "mr", "sentence": "शरीरात खूप दुखत", "expected": ["body_aches"]}
+{"id": "mr-row-1386", "language": "mr", "sentence": "छातीत तीव्र वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1387", "language": "mr", "sentence": "खूप थंडी वाजत", "expected": ["fever"]}
+{"id": "mr-row-1388", "language": "mr", "sentence": "खूप प्रमाणात जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1389", "language": "mr", "sentence": "डोळ्यांमध्ये तीव्र अस्वस्थता", "expected": ["eye_discomfort"]}
+{"id": "mr-row-1390", "language": "mr", "sentence": "कानात तीव्र वेदना", "expected": ["ear_pain"]}
+{"id": "mr-row-1391", "language": "mr", "sentence": "खूप थकवा", "expected": ["weakness"]}
+{"id": "mr-row-1392", "language": "mr", "sentence": "खूप तीव्र डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1393", "language": "mr", "sentence": "पोटातून येणारा तीव्र दाह", "expected": ["stomach_burning"]}
+{"id": "mr-row-1394", "language": "mr", "sentence": "खूप मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1395", "language": "mr", "sentence": "जेवणानंतर खूप मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1396", "language": "mr", "sentence": "काही दिवसांपासून खूपच मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1397", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1399", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे तीव्र वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1400", "language": "mr", "sentence": "पोटच्या मध्यात तीव्र वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1401", "language": "mr", "sentence": "खूप पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1402", "language": "mr", "sentence": "गेल्या काही दिवसांपासून घशात खूप जास्त सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1412", "language": "mr", "sentence": "झोपेतही व्यत्यय", "expected": ["insomnia"]}
+{"id": "mr-row-1413", "language": "mr", "sentence": "झोप पूर्णपणे अवघड झाली", "expected": ["insomnia"]}
+{"id": "mr-row-1414", "language": "mr", "sentence": "झोपेशी संबंधित समस्या", "expected": ["insomnia"]}
+{"id": "mr-row-1415", "language": "mr", "sentence": "शौचाच्या सवयींमध्येही थोडा बदल", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-1416", "language": "mr", "sentence": "छातीत थोडी अस्वस्थता", "expected": ["chest_discomfort"]}
+{"id": "mr-row-1417", "language": "mr", "sentence": "छातीत थोडा त्रास", "expected": ["chest_discomfort"]}
+{"id": "mr-row-1418", "language": "mr", "sentence": "थोडा थंडी वाजत", "expected": ["fever"]}
+{"id": "mr-row-1419", "language": "mr", "sentence": "थोडा खोकला", "expected": ["cough"]}
+{"id": "mr-row-1420", "language": "mr", "sentence": "श्वास घेण्यास थोडी अडचण", "expected": ["breathlessness"]}
+{"id": "mr-row-1421", "language": "mr", "sentence": "गिळतानाही थोडा त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1422", "language": "mr", "sentence": "घशात थोडी अडचण किंवा अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1423", "language": "mr", "sentence": "गिळताना थोडा त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1424", "language": "mr", "sentence": "गिळताना थोडी अडचण", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1425", "language": "mr", "sentence": "गिळायला थोडी त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1426", "language": "mr", "sentence": "अन्न गिळताना थोडी अडचण", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1428", "language": "mr", "sentence": "घशात थोडी अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1429", "language": "mr", "sentence": "घशातही थोडी अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1430", "language": "mr", "sentence": "पोटाच्या वरच्या भागात थोडी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1431", "language": "mr", "sentence": "पोटाच्या वरच्या भागात थोडीशी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1432", "language": "mr", "sentence": "जेवणानंतर पोटाच्या वरच्या भागात थोडी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1433", "language": "mr", "sentence": "थोडा थकवा", "expected": ["weakness"]}
+{"id": "mr-row-1434", "language": "mr", "sentence": "थोडा ताप", "expected": ["fever"]}
+{"id": "mr-row-1435", "language": "mr", "sentence": "मलविसर्जनामध्ये थोडा अनियमितता", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-1436", "language": "mr", "sentence": "मलविसर्जनामध्ये थोडा अनियमितपणा", "expected": ["altered_bowel_habit"]}
+{"id": "mr-row-1437", "language": "mr", "sentence": "थोडं मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1438", "language": "mr", "sentence": "थोडा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1439", "language": "mr", "sentence": "थोडासा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1440", "language": "mr", "sentence": "गिळताना थोडी वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1441", "language": "mr", "sentence": "काही दिवसांपासून गिळताना थोडी समस्या", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1442", "language": "mr", "sentence": "गिळताना थोडी समस्या", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1443", "language": "mr", "sentence": "थोडी पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1444", "language": "mr", "sentence": "पोटात थोडी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1445", "language": "mr", "sentence": "पोटाला थोडीशी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1446", "language": "mr", "sentence": "खाल्ल्यानंतर पोटात थोडीशी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1447", "language": "mr", "sentence": "जेवणानंतर पोटात थोडी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1448", "language": "mr", "sentence": "जेवणानंतर पोटात थोडीशी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1449", "language": "mr", "sentence": "काही दिवसांपासून पोटात थोडीशी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1450", "language": "mr", "sentence": "गेल्या काही दिवसांपासून पोटात थोडी अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1451", "language": "mr", "sentence": "पोटात थोडीशी वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1452", "language": "mr", "sentence": "पोटातही थोडी समस्या", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1453", "language": "mr", "sentence": "पोटात थोडा त्रास", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1454", "language": "mr", "sentence": "घशात थोडा त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1455", "language": "mr", "sentence": "पोटात थोडा ताण", "expected": ["stomach_pressure"]}
+{"id": "mr-row-1456", "language": "mr", "sentence": "पोटात थोडी अशांती", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1457", "language": "mr", "sentence": "थोडा उलटीचा त्रास", "expected": ["vomiting"]}
+{"id": "mr-row-1458", "language": "mr", "sentence": "विशेषतः सकाळी थोडा उलटीचा त्रास", "expected": ["vomiting"]}
+{"id": "mr-row-1459", "language": "mr", "sentence": "विशेषतः जेवणानंतर थोडं पोट फुगल्यासारखं", "expected": ["bloating"]}
+{"id": "mr-row-1460", "language": "mr", "sentence": "थोडं पोट फुगल्यासारखं", "expected": ["bloating"]}
+{"id": "mr-row-1461", "language": "mr", "sentence": "थोडं चक्कर येण्यासारखं", "expected": ["dizziness"]}
+{"id": "mr-row-1463", "language": "mr", "sentence": "शिंका", "expected": ["sneezing"]}
+{"id": "mr-row-1464", "language": "mr", "sentence": "शिंका येणे", "expected": ["sneezing"]}
+{"id": "mr-row-1465", "language": "mr", "sentence": "शिंका येण्याची समस्या", "expected": ["sneezing"]}
+{"id": "mr-row-1468", "language": "mr", "sentence": "काही ऍसिडिटी (heartburn)", "expected": ["acidity"]}
+{"id": "mr-row-1471", "language": "mr", "sentence": "शरीरात काही दुखत", "expected": ["body_aches"]}
+{"id": "mr-row-1472", "language": "mr", "sentence": "स्तनांमध्ये काही संवेदनशीलता", "expected": ["chest_pain"]}
+{"id": "mr-row-1474", "language": "mr", "sentence": "पोटाच्या वरच्या भागात काही प्रमाणात जळजळ", "expected": ["stomach_burning"]}
+{"id": "mr-row-1477", "language": "mr", "sentence": "काही प्रमाणात खोकला", "expected": ["cough"]}
+{"id": "mr-row-1479", "language": "mr", "sentence": "काही प्रमाणात जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1480", "language": "mr", "sentence": "त्यात काही प्रमाणात जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1481", "language": "mr", "sentence": "श्वास घेण्यास काही त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1482", "language": "mr", "sentence": "गिळताना काही त्रास किंवा वेदना", "expected": ["sore_throat"]}
+{"id": "mr-row-1483", "language": "mr", "sentence": "श्वास घेताना काही त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1485", "language": "mr", "sentence": "कानातून काही स्त्राव (discharge)", "expected": ["ear_discharge"]}
+{"id": "mr-row-1486", "language": "mr", "sentence": "डोळ्यांमधून काही स्त्राव", "expected": ["eye_discharge"]}
+{"id": "mr-row-1487", "language": "mr", "sentence": "घशातून काही प्रमाणात स्त्राव", "expected": ["throat_discharge"]}
+{"id": "mr-row-1488", "language": "mr", "sentence": "पोटाच्या वरच्या भागात काही प्रमाणात अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1489", "language": "mr", "sentence": "ऐकण्यात काही समस्या", "expected": ["ear_discomfort"]}
+{"id": "mr-row-1490", "language": "mr", "sentence": "काही प्रमाणात छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1491", "language": "mr", "sentence": "काही छातीवर वजन", "expected": ["chest_pressure"]}
+{"id": "mr-row-1492", "language": "mr", "sentence": "स्तनांमध्ये काही प्रकारची संवेदनशीलता", "expected": ["chest_pain"]}
+{"id": "mr-row-1493", "language": "mr", "sentence": "घशात काही प्रकारची अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1494", "language": "mr", "sentence": "कानात काही दुखत", "expected": ["ear_pain"]}
+{"id": "mr-row-1495", "language": "mr", "sentence": "डोक्यात काही वेदना", "expected": ["headache"]}
+{"id": "mr-row-1497", "language": "mr", "sentence": "काही प्रमाणात कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1498", "language": "mr", "sentence": "काही छातीत दाब", "expected": ["chest_pressure"]}
+{"id": "mr-row-1499", "language": "mr", "sentence": "गिळताना काही समस्या", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1500", "language": "mr", "sentence": "लघवीवर नियंत्रण ठेवण्यात काही समस्या", "expected": ["urine_discomfort"]}
+{"id": "mr-row-1501", "language": "mr", "sentence": "श्वासोच्छवासाच्या क्रियेदरम्यान काही समस्या", "expected": ["breathlessness"]}
+{"id": "mr-row-1502", "language": "mr", "sentence": "शौचाच्या वेळेस काही समस्या", "expected": ["stool_discomfort"]}
+{"id": "mr-row-1506", "language": "mr", "sentence": "त्वचेला काही त्रास", "expected": ["skin_discomfort"]}
+{"id": "mr-row-1507", "language": "mr", "sentence": "झोपेशी संबंधित काही समस्या", "expected": ["insomnia"]}
+{"id": "mr-row-1508", "language": "mr", "sentence": "काही प्रमाणात पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1509", "language": "mr", "sentence": "पोटातही काही समस्या", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1511", "language": "mr", "sentence": "घशात काही त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1512", "language": "mr", "sentence": "त्यात थोडी पांढरी श्लेष्मा मिसळलेली", "expected": ["phlegm"]}
+{"id": "mr-row-1514", "language": "mr", "sentence": "श्वासोच्छ्वास करताना घशातून काहीतरी बाहेर पडणे", "expected": ["breathlessness"]}
+{"id": "mr-row-1515", "language": "mr", "sentence": "श्वासोच्छ्वास करताना घशातून काहीतरी बाहेर येणे", "expected": ["breathlessness"]}
+{"id": "mr-row-1521", "language": "mr", "sentence": "काही वेळा श्वास घेणे कठीण जात", "expected": ["breathlessness"]}
+{"id": "mr-row-1522", "language": "mr", "sentence": "काही वेळा रात्री झोप येत नाही", "expected": ["insomnia"]}
+{"id": "mr-row-1523", "language": "mr", "sentence": "काही वेळा यामुळे रात्री झोप येत नाही", "expected": ["insomnia"]}
+{"id": "mr-row-1524", "language": "mr", "sentence": "कधी बद्धकोष्ठता", "expected": ["constipation"]}
+{"id": "mr-row-1525", "language": "mr", "sentence": "काही वेळा बद्धकोष्ठतेचा त्रास", "expected": ["constipation"]}
+{"id": "mr-row-1526", "language": "mr", "sentence": "कधी अतिसार", "expected": ["diarrhoea"]}
+{"id": "mr-row-1527", "language": "mr", "sentence": "काहीवेळा जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1528", "language": "mr", "sentence": "काही वेळा जुलाबही झाले", "expected": ["diarrhoea"]}
+{"id": "mr-row-1529", "language": "mr", "sentence": "काही वेळा गिळताना त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1530", "language": "mr", "sentence": "काहीवेळा गिळताना त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1531", "language": "mr", "sentence": "काही वेळा अन्न गिळताना त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1532", "language": "mr", "sentence": "असेही कधीकधी वाटते की अन्न किंवा पोटातील ऍसिड घशात परत", "expected": ["acidity"]}
+{"id": "mr-row-1534", "language": "mr", "sentence": "काही वेळा मळमळल्यासारखे", "expected": ["nausea"]}
+{"id": "mr-row-1535", "language": "mr", "sentence": "काही वेळा मळमळ झाल्याची भावना आली", "expected": ["nausea"]}
+{"id": "mr-row-1536", "language": "mr", "sentence": "काही वेळा थोडावेळ मळमळल्यासारखे वाटले", "expected": ["nausea"]}
+{"id": "mr-row-1537", "language": "mr", "sentence": "काही वेळा खूप तीव्र पोटदुखीचा त्रास झाला", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1538", "language": "mr", "sentence": "काहीवेळा छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1543", "language": "mr", "sentence": "कधी पातळ मल", "expected": ["diarrhoea"]}
+{"id": "mr-row-1545", "language": "mr", "sentence": "काहीवेळा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1547", "language": "mr", "sentence": "काही वेळा गिळताना थोडी अडचण", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1548", "language": "mr", "sentence": "काहीवेळा अन्न गिळताना थोडी अडचण", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1549", "language": "mr", "sentence": "काही वेळा थोडं चक्कर येणे", "expected": ["dizziness"]}
+{"id": "mr-row-1550", "language": "mr", "sentence": "काही वेळा थोडं मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1551", "language": "mr", "sentence": "काही वेळा थोडा मळमळ", "expected": ["nausea"]}
+{"id": "mr-row-1552", "language": "mr", "sentence": "काही वेळा पोटात थोडी अशांती", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1553", "language": "mr", "sentence": "काहीवेळा यामुळे गिळताना थोडी अडचण", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1555", "language": "mr", "sentence": "जुलाब थोडे पातळ", "expected": ["diarrhoea"]}
+{"id": "mr-row-1557", "language": "mr", "sentence": "घसा दुखणे किंवा खरखरीत", "expected": ["sore_throat"]}
+{"id": "mr-row-1558", "language": "mr", "sentence": "घसा दुखणे", "expected": ["sore_throat"]}
+{"id": "mr-row-1559", "language": "mr", "sentence": "घसादुखी", "expected": ["sore_throat"]}
+{"id": "mr-row-1560", "language": "mr", "sentence": "काही दिवसांपासून घसा दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1561", "language": "mr", "sentence": "गेल्या काही दिवसांपासून घसा दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1562", "language": "mr", "sentence": "घसा दुखणे हे एक सामान्य प्रकारची अस्वस्थता", "expected": ["sore_throat"]}
+{"id": "mr-row-1563", "language": "mr", "sentence": "घसा खवखवणे", "expected": ["sore_throat"]}
+{"id": "mr-row-1568", "language": "mr", "sentence": "ऍसिड रिफ्लक्समुळे तोंडात आंबट वास", "expected": ["acidity"]}
+{"id": "mr-row-1574", "language": "mr", "sentence": "रक्तप्रवाहातून थुंकी येणे", "expected": ["phlegm"]}
+{"id": "mr-row-1579", "language": "mr", "sentence": "आज सकाळी रक्तप्रचुर खोकला सुरू झाला", "expected": ["cough"]}
+{"id": "mr-row-1580", "language": "mr", "sentence": "पोटादुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1581", "language": "mr", "sentence": "पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1582", "language": "mr", "sentence": "पोटदुखी आणि जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1583", "language": "mr", "sentence": "पोटादुखी आणि जुलाब", "expected": ["diarrhoea"]}
+{"id": "mr-row-1584", "language": "mr", "sentence": "पोटदुखी येत-जात", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1585", "language": "mr", "sentence": "काही दिवसांपासून पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1586", "language": "mr", "sentence": "काही आठवड्यांपासून पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1587", "language": "mr", "sentence": "सुमारे आठवड्यापासून पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1588", "language": "mr", "sentence": "त्याच भागात पोटदुखी", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1589", "language": "mr", "sentence": "पोटदुखी पोटाच्या वरच्या भागात", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1590", "language": "mr", "sentence": "पोटदुखी ही समस्या सतत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1591", "language": "mr", "sentence": "पोटदुखी ही एक प्रकारची सौम्य", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1592", "language": "mr", "sentence": "पोटदुखी ही एक सौम्य", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1593", "language": "mr", "sentence": "पोटदुखी बऱ्याचवेळा सतत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1594", "language": "mr", "sentence": "पोटदुखी खूप तीव्र", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1595", "language": "mr", "sentence": "पोटदुखी मुख्यतः पोटाच्या वरच्या भागात", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1596", "language": "mr", "sentence": "पोटदुखीची समस्या त्याच वेळी सुरू झाली", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1597", "language": "mr", "sentence": "पोटदुखी साधारणपणे पोटाच्या वरच्या भागात", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1598", "language": "mr", "sentence": "गॅस्ट्रिक ऍसिडची समस्या सहसा जेवणानंतर वाढते", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1601", "language": "mr", "sentence": "पोटात सतत दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1602", "language": "mr", "sentence": "सतत पोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1603", "language": "mr", "sentence": "पोटात काही दिवसांपासून सतत दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1604", "language": "mr", "sentence": "पोटात अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1605", "language": "mr", "sentence": "पोटातही अस्वस्थता", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1611", "language": "mr", "sentence": "पोट दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1612", "language": "mr", "sentence": "पोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1613", "language": "mr", "sentence": "पोट खूप दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1614", "language": "mr", "sentence": "पोटात खूप दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1615", "language": "mr", "sentence": "पोटातही दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1616", "language": "mr", "sentence": "काही दिवसांपासून पोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1617", "language": "mr", "sentence": "पोटात काही दिवसांपासून दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1618", "language": "mr", "sentence": "पोटात थोडी दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1619", "language": "mr", "sentence": "काही प्रमाणात पोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1620", "language": "mr", "sentence": "पोटात दुखणे", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1621", "language": "mr", "sentence": "पोटातील वेदना", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1622", "language": "mr", "sentence": "काही दिवसांपासून पोटात दुखणे", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1623", "language": "mr", "sentence": "पोटात दुखण्याची समस्या", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1624", "language": "mr", "sentence": "काही दिवसांपूर्वी पोटात दुखण्यास सुरुवात झाली", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1625", "language": "mr", "sentence": "पोटातही समस्या", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1626", "language": "mr", "sentence": "बहुतेक वेळा पोटात सूज", "expected": ["stomach_swelling"]}
+{"id": "mr-row-1627", "language": "mr", "sentence": "पोटासंबंधी समस्या", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1634", "language": "mr", "sentence": "मागील आठवड्यात ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1635", "language": "mr", "sentence": "ऍसिड रिफ्लक्सचा त्रास खूप", "expected": ["acidity"]}
+{"id": "mr-row-1636", "language": "mr", "sentence": "नाक चोंदणे चा त्रास", "expected": ["nasal_block"]}
+{"id": "mr-row-1637", "language": "mr", "sentence": "नाकातून पाणी येण्याचा त्रास", "expected": ["cold"]}
+{"id": "mr-row-1638", "language": "mr", "sentence": "ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1639", "language": "mr", "sentence": "काही दिवसांपासून ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1640", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1641", "language": "mr", "sentence": "पाठदुखीचा त्रास", "expected": ["back_pain"]}
+{"id": "mr-row-1643", "language": "mr", "sentence": "रक्तप्रचुर खोकला (रक्त मिसळलेला खोकला) चा त्रास", "expected": ["cough"]}
+{"id": "mr-row-1644", "language": "mr", "sentence": "श्वासोच्छवासाच्या समस्यांचा त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1645", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ होण्याचा त्रास", "expected": ["chest_burning"]}
+{"id": "mr-row-1646", "language": "mr", "sentence": "सतत डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1647", "language": "mr", "sentence": "गेल्या काही दिवसांपासून सतत डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1648", "language": "mr", "sentence": "बद्धकोष्ठतेचा त्रास", "expected": ["constipation"]}
+{"id": "mr-row-1649", "language": "mr", "sentence": "खोकला या लक्षणांचा त्रास", "expected": ["cough"]}
+{"id": "mr-row-1650", "language": "mr", "sentence": "अतिसार (Diarrhea) चा त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-1651", "language": "mr", "sentence": "जुलाब (Diarrhea) चा त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-1652", "language": "mr", "sentence": "जुलाब चा त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-1653", "language": "mr", "sentence": "जुलाबचा त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-1654", "language": "mr", "sentence": "अतिसार (पोटभर शौच) चा त्रास", "expected": ["diarrhoea"]}
+{"id": "mr-row-1655", "language": "mr", "sentence": "वारंवार ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1656", "language": "mr", "sentence": "गॅस येण्याचा त्रास", "expected": ["gas"]}
+{"id": "mr-row-1657", "language": "mr", "sentence": "डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1658", "language": "mr", "sentence": "काही दिवसांपासून डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1659", "language": "mr", "sentence": "जेवणानंतर छातीत जळजळ झाल्याचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1661", "language": "mr", "sentence": "रक्तप्रचुर श्वासोच्छ्वास (hemoptysis) चा त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1662", "language": "mr", "sentence": "रक्तप्रवाह (Hemoptysis) चा त्रास", "expected": ["cough"]}
+{"id": "mr-row-1666", "language": "mr", "sentence": "ल्युम्बॅगो (पाठीच्या कण्यातील वेदना) चा त्रास", "expected": ["back_pain"]}
+{"id": "mr-row-1667", "language": "mr", "sentence": "सौम्य पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1668", "language": "mr", "sentence": "सौम्य प्रमाणात पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1669", "language": "mr", "sentence": "काही दिवसांपासून सौम्य पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1671", "language": "mr", "sentence": "पुरळ (Suppuration) चा त्रास", "expected": ["skin_discharge"]}
+{"id": "mr-row-1674", "language": "mr", "sentence": "तीव्र डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1675", "language": "mr", "sentence": "थोडी पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1676", "language": "mr", "sentence": "काही प्रमाणात पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1677", "language": "mr", "sentence": "पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1678", "language": "mr", "sentence": "काही दिवसांपासून पोटदुखीचा त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1679", "language": "mr", "sentence": "घशातील अस्वस्थतेचा त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1682", "language": "mr", "sentence": "त्रासदायक ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1683", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप तीव्र डोकेदुखीचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1684", "language": "mr", "sentence": "उलटीचा त्रास", "expected": ["vomiting"]}
+{"id": "mr-row-1685", "language": "mr", "sentence": "उलट्यांचा त्रास", "expected": ["vomiting"]}
+{"id": "mr-row-1686", "language": "mr", "sentence": "डोक्याला मार लागल्यामुळे वेदनांचा त्रास", "expected": ["headache"]}
+{"id": "mr-row-1692", "language": "mr", "sentence": "घन पदार्थ गिळणे त्रासदायक", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1693", "language": "mr", "sentence": "घाम", "expected": ["sweating"]}
+{"id": "mr-row-1694", "language": "mr", "sentence": "घाम येणे", "expected": ["sweating"]}
+{"id": "mr-row-1697", "language": "mr", "sentence": "जेवणानंतर सूज येणे अधिक", "expected": ["bloating"]}
+{"id": "mr-row-1700", "language": "mr", "sentence": "डोळ्यांच्या आसपास सूज", "expected": ["eye_swelling"]}
+{"id": "mr-row-1701", "language": "mr", "sentence": "डोळ्यांच्या आसपास सूज येणे", "expected": ["eye_swelling"]}
+{"id": "mr-row-1702", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे सूज", "expected": ["chest_swelling"]}
+{"id": "mr-row-1703", "language": "mr", "sentence": "काही दिवसांपासून छातीच्या हाडाच्या मागे सूज", "expected": ["chest_swelling"]}
+{"id": "mr-row-1706", "language": "mr", "sentence": "दोन्ही टॉन्सिल (जीभेच्या मागच्या बाजूला असलेले) मध्ये एकाच वेळी होणारी सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1707", "language": "mr", "sentence": "कानात सूज", "expected": ["ear_swelling"]}
+{"id": "mr-row-1708", "language": "mr", "sentence": "कानात सूज येणे", "expected": ["ear_swelling"]}
+{"id": "mr-row-1709", "language": "mr", "sentence": "कानामध्ये सूज येणे", "expected": ["ear_swelling"]}
+{"id": "mr-row-1710", "language": "mr", "sentence": "डोळ्यांमध्ये सूज येणे", "expected": ["eye_swelling"]}
+{"id": "mr-row-1715", "language": "mr", "sentence": "गळ्यात सूज येणे", "expected": ["throat_swelling"]}
+{"id": "mr-row-1716", "language": "mr", "sentence": "नाकातून सूज", "expected": ["nose_swelling"]}
+{"id": "mr-row-1717", "language": "mr", "sentence": "घशात सूज", "expected": ["throat_swelling"]}
+{"id": "mr-row-1718", "language": "mr", "sentence": "डोळ्यांना सूज येणे", "expected": ["eye_swelling"]}
+{"id": "mr-row-1727", "language": "mr", "sentence": "फुगले", "expected": ["bloating"]}
+{"id": "mr-row-1728", "language": "mr", "sentence": "फुगलेले", "expected": ["bloating"]}
+{"id": "mr-row-1729", "language": "mr", "sentence": "डोळ्यांना सूज", "expected": ["eye_swelling"]}
+{"id": "mr-row-1730", "language": "mr", "sentence": "ऍसिड रिफ्लक्सची लक्षणे जाणवली", "expected": ["acidity"]}
+{"id": "mr-row-1736", "language": "mr", "sentence": "रक्ताचे अश्रू", "expected": ["eye_bleeding"]}
+{"id": "mr-row-1737", "language": "mr", "sentence": "तापमान सतत येत-जात", "expected": ["fever"]}
+{"id": "mr-row-1738", "language": "mr", "sentence": "तापमान अंदाजे 101-103 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-1739", "language": "mr", "sentence": "तापमान 100 ते 102 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-1740", "language": "mr", "sentence": "तापमान 100-102 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-1741", "language": "mr", "sentence": "तापमान 101 ते 103 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-1742", "language": "mr", "sentence": "तापमान 101-103 अंश फॅरेनहाइटच्या दरम्यान", "expected": ["fever"]}
+{"id": "mr-row-1743", "language": "mr", "sentence": "सामान्यतः तापमान सुमारे 101 अंश फॅरेनहाइट", "expected": ["fever"]}
+{"id": "mr-row-1744", "language": "mr", "sentence": "कानाच्या आसपास कोमलता", "expected": ["ear_pain"]}
+{"id": "mr-row-1750", "language": "mr", "sentence": "या स्त्राव (phlegm) चा रंग मुख्यतः पारदर्शक", "expected": ["phlegm"]}
+{"id": "mr-row-1751", "language": "mr", "sentence": "खरा त्रास म्हणजे गिळताना", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1752", "language": "mr", "sentence": "गेल्या काही दिवसांपासून या डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-1754", "language": "mr", "sentence": "ह्या वेदना प्रामुख्याने डोक्याच्या पुढील भागात", "expected": ["headache"]}
+{"id": "mr-row-1769", "language": "mr", "sentence": "गेल्या काही दिवसांपासून हे त्रासदायक खोकला", "expected": ["cough"]}
+{"id": "mr-row-1770", "language": "mr", "sentence": "घशाला देखील दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1771", "language": "mr", "sentence": "घशातही खूप दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1773", "language": "mr", "sentence": "घशातील स्त्राव", "expected": ["throat_discharge"]}
+{"id": "mr-row-1774", "language": "mr", "sentence": "घशातील अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1775", "language": "mr", "sentence": "काही दिवसांपासून घशातील अस्वस्थता", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1776", "language": "mr", "sentence": "घशातील अस्वस्थता काही आठवड्यांपासून", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1777", "language": "mr", "sentence": "घशातील अस्वस्थता देखील सतत", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1778", "language": "mr", "sentence": "घशातील अस्वस्थता ही अधिक कडक", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1779", "language": "mr", "sentence": "घशातील अस्वस्थता एखाद्या खरखरीत", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1780", "language": "mr", "sentence": "घशातील अस्वस्थता म्हणजे जळजळ किंवा खाज येणे", "expected": ["throat_burning"]}
+{"id": "mr-row-1781", "language": "mr", "sentence": "घशात जाणवणं अस्वस्थं सुमारे एक आठवड्यांपूर्वी सुरू झालं", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1784", "language": "mr", "sentence": "घशात दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1785", "language": "mr", "sentence": "घसा दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1786", "language": "mr", "sentence": "घसा गेल्या काही दिवसांपासून दुखत", "expected": ["sore_throat"]}
+{"id": "mr-row-1787", "language": "mr", "sentence": "घशात दुखणे", "expected": ["sore_throat"]}
+{"id": "mr-row-1788", "language": "mr", "sentence": "काही दिवसांपासून घशात दुखणे", "expected": ["sore_throat"]}
+{"id": "mr-row-1789", "language": "mr", "sentence": "घशाला त्रास", "expected": ["throat_discomfort"]}
+{"id": "mr-row-1794", "language": "mr", "sentence": "नाक चुरचुरणे", "expected": ["nose_numb"]}
+{"id": "mr-row-1801", "language": "mr", "sentence": "खूप जास्त कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1806", "language": "mr", "sentence": "श्वासोच्छवासाच्या वेळी घशातून काहीतरी बाहेर काढण्याचा त्रास", "expected": ["breathlessness"]}
+{"id": "mr-row-1807", "language": "mr", "sentence": "डोक्याला दुखापत झाल्यामुळे त्रास", "expected": ["head_discomfort"]}
+{"id": "mr-row-1809", "language": "mr", "sentence": "त्रास मुख्यतः डोक्याच्या पुढील भागामध्ये", "expected": ["head_discomfort"]}
+{"id": "mr-row-1810", "language": "mr", "sentence": "त्रास प्रामुख्याने पोटाच्या मधल्या भागात", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1811", "language": "mr", "sentence": "त्रास प्रामुख्याने पोटाच्या वरच्या भागात", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1812", "language": "mr", "sentence": "त्रास मुख्यतः पोटाच्या वरच्या भागात", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1813", "language": "mr", "sentence": "त्रास छातीच्या हाडाच्या अगदी मागे", "expected": ["chest_discomfort"]}
+{"id": "mr-row-1815", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ झाल्यापासून काही दिवसांपासून त्रास", "expected": ["chest_burning"]}
+{"id": "mr-row-1816", "language": "mr", "sentence": "छातीच्या हाडाच्या मागे जळजळ झाल्यापासून काही आठवड्यांपासून त्रास", "expected": ["chest_burning"]}
+{"id": "mr-row-1817", "language": "mr", "sentence": "पोटदुखीच्या त्रासाने काही आठवड्यांपासून त्रास", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1818", "language": "mr", "sentence": "त्रासदायक खोकला", "expected": ["cough"]}
+{"id": "mr-row-1819", "language": "mr", "sentence": "त्रासदायक खोकलाही", "expected": ["cough"]}
+{"id": "mr-row-1823", "language": "mr", "sentence": "ट्विच", "expected": ["itching"]}
+{"id": "mr-row-1824", "language": "mr", "sentence": "ट्विच (Twitch)", "expected": ["itching"]}
+{"id": "mr-row-1826", "language": "mr", "sentence": "झोप येत नाही", "expected": ["insomnia"]}
+{"id": "mr-row-1839", "language": "mr", "sentence": "जेवणानंतर साधारणपणे उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1840", "language": "mr", "sentence": "चक्कर येणे (Vertigo)", "expected": ["dizziness"]}
+{"id": "mr-row-1841", "language": "mr", "sentence": "व्हर्टिगो", "expected": ["dizziness"]}
+{"id": "mr-row-1842", "language": "mr", "sentence": "खूप चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-1843", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप चक्कर", "expected": ["dizziness"]}
+{"id": "mr-row-1844", "language": "mr", "sentence": "खूप जास्त प्रमाणात कफ", "expected": ["phlegm"]}
+{"id": "mr-row-1845", "language": "mr", "sentence": "मल अतिशय पातळ", "expected": ["diarrhoea"]}
+{"id": "mr-row-1850", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप तीव्र डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-1851", "language": "mr", "sentence": "गेल्या काही दिवसांपासून छातीत खूप तीव्र जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1852", "language": "mr", "sentence": "गेल्या काही आठवड्यांपासून खूप तीव्र छातीत जळजळ", "expected": ["acidity"]}
+{"id": "mr-row-1853", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप तीव्र ओटीपोटात दुखत", "expected": ["abdominal_pain"]}
+{"id": "mr-row-1856", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप त्रासदायक ऍसिड रिफ्लक्सचा त्रास", "expected": ["acidity"]}
+{"id": "mr-row-1857", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप त्रासदायक छातीत दुखत", "expected": ["chest_pain"]}
+{"id": "mr-row-1858", "language": "mr", "sentence": "गेल्या काही दिवसांपासून खूप त्रासदायक खोकला", "expected": ["cough"]}
+{"id": "mr-row-1859", "language": "mr", "sentence": "खूप त्रासदायक डोकेदुखी", "expected": ["headache"]}
+{"id": "mr-row-1860", "language": "mr", "sentence": "ताप असताना खूप त्रासदायक डोकेदुखी", "expected": ["fever"]}
+{"id": "mr-row-1861", "language": "mr", "sentence": "छातीच्या हाडाच्या अगदी मागे खूपच त्रासदायक वेदना", "expected": ["chest_pain"]}
+{"id": "mr-row-1866", "language": "mr", "sentence": "पोटात खूप अस्वस्थ", "expected": ["stomach_discomfort"]}
+{"id": "mr-row-1867", "language": "mr", "sentence": "अतिसार खूप पातळ", "expected": ["diarrhoea"]}
+{"id": "mr-row-1868", "language": "mr", "sentence": "जुलाब खूप पातळ", "expected": ["diarrhoea"]}
+{"id": "mr-row-1869", "language": "mr", "sentence": "खूप अशक्त", "expected": ["weakness"]}
+{"id": "mr-row-1870", "language": "mr", "sentence": "दृष्टी थोडी धूसर", "expected": ["blurred_vision"]}
+{"id": "mr-row-1872", "language": "mr", "sentence": "उलटीमध्ये फक्त जेवण केलेला पदार्थच", "expected": ["vomiting"]}
+{"id": "mr-row-1873", "language": "mr", "sentence": "उलट्या प्रामुख्याने द्रव स्वरूपाच्या", "expected": ["vomiting"]}
+{"id": "mr-row-1874", "language": "mr", "sentence": "बहुतेक वेळा उलटी फक्त द्रव स्वरूपा", "expected": ["vomiting"]}
+{"id": "mr-row-1875", "language": "mr", "sentence": "उलटीमध्ये फक्त पातळ द्रव", "expected": ["vomiting"]}
+{"id": "mr-row-1876", "language": "mr", "sentence": "उलट्यांमध्ये फक्त पातळ द्रव", "expected": ["vomiting"]}
+{"id": "mr-row-1877", "language": "mr", "sentence": "थोडा उलटीचा अनुभव आला", "expected": ["vomiting"]}
+{"id": "mr-row-1878", "language": "mr", "sentence": "काही वेळा उलटी केली", "expected": ["vomiting"]}
+{"id": "mr-row-1879", "language": "mr", "sentence": "काही वेळा उलट्या झाल्या", "expected": ["vomiting"]}
+{"id": "mr-row-1880", "language": "mr", "sentence": "काल दोन वेळा उलटी झाली", "expected": ["vomiting"]}
+{"id": "mr-row-1881", "language": "mr", "sentence": "उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1882", "language": "mr", "sentence": "उलटी होणे", "expected": ["vomiting"]}
+{"id": "mr-row-1883", "language": "mr", "sentence": "उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1884", "language": "mr", "sentence": "उलट्या होणे", "expected": ["vomiting"]}
+{"id": "mr-row-1885", "language": "mr", "sentence": "दररोज १-२ वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1886", "language": "mr", "sentence": "दिवसातून २-३ वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1887", "language": "mr", "sentence": "याला दिवसातून ४-५ वेळा उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1888", "language": "mr", "sentence": "दररोज काही वेळा उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1889", "language": "mr", "sentence": "दिवसातून काही वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1890", "language": "mr", "sentence": "दिवसातून काही वेळा उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1891", "language": "mr", "sentence": "दिवसातून साधारणपणे २-३ वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1892", "language": "mr", "sentence": "दिवसातून साधारणपणे ३-४ वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1893", "language": "mr", "sentence": "उलट्या एका विशिष्ट वेळेला", "expected": ["vomiting"]}
+{"id": "mr-row-1894", "language": "mr", "sentence": "काही वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1895", "language": "mr", "sentence": "रक्त उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1896", "language": "mr", "sentence": "रक्त उलटी होणे", "expected": ["vomiting"]}
+{"id": "mr-row-1897", "language": "mr", "sentence": "रक्तप्रवाह (Hematemesis)", "expected": ["vomiting"]}
+{"id": "mr-row-1898", "language": "mr", "sentence": "काही दिवसांपासून उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1899", "language": "mr", "sentence": "काही दिवसांपासून उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1900", "language": "mr", "sentence": "काही आठवड्यांपासून उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1901", "language": "mr", "sentence": "गेल्या काही दिवसांपासून उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1902", "language": "mr", "sentence": "गेल्या काही दिवसांपासून उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1903", "language": "mr", "sentence": "उलट्या दिवसातून अनेक वेळा", "expected": ["vomiting"]}
+{"id": "mr-row-1904", "language": "mr", "sentence": "दररोज अनेक वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1905", "language": "mr", "sentence": "दररोज अनेक वेळा उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1906", "language": "mr", "sentence": "दिवसातून अनेक वेळा उलटी", "expected": ["vomiting"]}
+{"id": "mr-row-1907", "language": "mr", "sentence": "दिवसातून अनेक वेळा उलट्या", "expected": ["vomiting"]}
+{"id": "mr-row-1908", "language": "mr", "sentence": "उलटी सुरू झाली", "expected": ["vomiting"]}
+{"id": "mr-row-1909", "language": "mr", "sentence": "काही दिवसांपूर्वी उलट्या सुरू झाल्या", "expected": ["vomiting"]}
+{"id": "mr-row-1910", "language": "mr", "sentence": "उलट्या सुमारे ३ दिवसांपूर्वी सुरू झाल्या", "expected": ["vomiting"]}
+{"id": "mr-row-1911", "language": "mr", "sentence": "उलटीची समस्या साधारणपणे एक आठवड्यापूर्वी सुरू झाली", "expected": ["vomiting"]}
+{"id": "mr-row-1912", "language": "mr", "sentence": "काल रात्री उलटी सुरू झाली", "expected": ["vomiting"]}
+{"id": "mr-row-1913", "language": "mr", "sentence": "उलटी सहसा सकाळी", "expected": ["vomiting"]}
+{"id": "mr-row-1914", "language": "mr", "sentence": "उलट्यांची वारंवारता खूप", "expected": ["vomiting"]}
+{"id": "mr-row-1915", "language": "mr", "sentence": "रात्री झोपेतूनही जाग", "expected": ["insomnia"]}
+{"id": "mr-row-1917", "language": "mr", "sentence": "नाकातून पाणी", "expected": ["nose_discharge"]}
+{"id": "mr-row-1922", "language": "mr", "sentence": "शौचास पाणीट पदार्थ", "expected": ["diarrhoea"]}
+{"id": "mr-row-1923", "language": "mr", "sentence": "अशक्तपणा", "expected": ["weakness"]}
+{"id": "mr-row-1926", "language": "mr", "sentence": "घरघर", "expected": ["breathlessness"]}
+{"id": "mr-row-1927", "language": "mr", "sentence": "घरघर येणे", "expected": ["breathlessness"]}
+{"id": "mr-row-1928", "language": "mr", "sentence": "श्वास घेताना घरघर ऐकू येणे", "expected": ["breathlessness"]}
+{"id": "mr-row-1929", "language": "mr", "sentence": "घरघर आवाज", "expected": ["breathlessness"]}
+{"id": "mr-row-1930", "language": "mr", "sentence": "छातीत घरघर आवाज", "expected": ["breathlessness"]}
+{"id": "mr-row-1937", "language": "mr", "sentence": "श्वास घेताना अधिक तीव्र", "expected": ["breathlessness"]}
+{"id": "mr-row-1942", "language": "mr", "sentence": "पिवळ्या रंगाचे स्त्राव (phlegm) सतत", "expected": ["phlegm"]}
+{"id": "mr-row-1943", "language": "mr", "sentence": "घसातून पिवळसर", "expected": ["throat_discharge"]}
+{"id": "mr-row-1947", "language": "mr", "sentence": "खोकला आल्यावर पिवळसर-हिरव्या रंगाचा स्त्राव", "expected": ["cough"]}

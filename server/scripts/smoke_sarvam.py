@@ -4,7 +4,8 @@
     SARVAM_API_KEY=... python server/scripts/smoke_sarvam.py
     docker compose exec app python scripts/smoke_sarvam.py
 
-Does one text-to-speech call for hi-IN and for pa-IN, and one en-IN -> pa-IN translation.
+Does one text-to-speech call for hi-IN, pa-IN and mr-IN, feeds each audio back into speech-to-text
+(a round trip in the same language), and translates en-IN -> pa-IN and en-IN -> mr-IN.
 Prints OK or the exact error. The key is read from the environment and never printed.
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ sys.path.insert(0, str(_SERVER))
 
 import httpx  # noqa: E402
 
-from app.providers.sarvam import text_to_speech  # noqa: E402
+from app.providers.sarvam import text_to_speech, transcribe  # noqa: E402
 from app.providers.translate import translate  # noqa: E402
 
 
@@ -36,7 +37,13 @@ async def main() -> int:
         print("SARVAM_API_KEY is not set.")
         return 2
     failed = 0
-    for code, text in (("hi-IN", "नमस्ते, डॉक्टर साहब आपकी बात पढ़ रहे हैं।"), ("pa-IN", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਡਾਕਟਰ ਸਾਹਿਬ ਤੁਹਾਡੀ ਗੱਲ ਪੜ੍ਹ ਰਹੇ ਹਨ।")):
+    phrases = (
+        ("hi-IN", "नमस्ते, डॉक्टर साहब आपकी बात पढ़ रहे हैं।"),
+        ("pa-IN", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਡਾਕਟਰ ਸਾਹਿਬ ਤੁਹਾਡੀ ਗੱਲ ਪੜ੍ਹ ਰਹੇ ਹਨ।"),
+        ("mr-IN", "नमस्कार, डॉक्टर तुमची माहिती वाचत आहेत."),
+    )
+    for code, text in phrases:
+        audio = b""
         try:
             audio = await text_to_speech(text, api_key=key, language_code=code)
             ok = audio[:4] == b"RIFF"
@@ -45,9 +52,18 @@ async def main() -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"text-to-speech {code}: FAILED {_why(exc)}")
             failed += 1
-    out = await translate("Do you have fever?", "en-IN", "pa-IN")   # returns None on any failure
-    print(f"translate en-IN -> pa-IN: {'OK' if out else 'FAILED (see server log; no text returned)'}")
-    failed += not out
+            continue
+        try:   # round trip: the audio we just made, read back in the same language
+            heard = await transcribe(audio, api_key=key, language_code=code)
+            print(f"speech-to-text {code}: {'OK' if heard.strip() else 'FAILED (empty transcript)'} -> {heard.strip()[:60]!r}")
+            failed += not heard.strip()
+        except Exception as exc:  # noqa: BLE001
+            print(f"speech-to-text {code}: FAILED {_why(exc)}")
+            failed += 1
+    for target in ("pa-IN", "mr-IN"):
+        out = await translate("Do you have fever?", "en-IN", target)   # None on any failure
+        print(f"translate en-IN -> {target}: {'OK -> ' + out if out else 'FAILED (see server log; no text returned)'}")
+        failed += not out
     return 1 if failed else 0
 
 

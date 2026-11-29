@@ -16,19 +16,23 @@ from ..paths import DATA_DIR
 from .normalise import normalise
 
 YES_NO_OPTIONS: list[dict[str, str]] = [
-    {"code": "yes", "label_hi": "हाँ", "label_pa": "ਹਾਂ", "label_en": "Yes", "icon": "check"},
-    {"code": "no", "label_hi": "नहीं", "label_pa": "ਨਹੀਂ", "label_en": "No", "icon": "x"},
+    {"code": "yes", "label_hi": "हाँ", "label_pa": "ਹਾਂ", "label_mr": "होय", "label_en": "Yes", "icon": "check"},
+    {"code": "no", "label_hi": "नहीं", "label_pa": "ਨਹੀਂ", "label_mr": "नाही", "label_en": "No", "icon": "x"},
 ]
 
 # Negations are checked first: "नहीं होता" must read as "no".
 _NO_WORDS = {"नहीं", "नही", "ना", "न", "नइ", "नी", "कोनी", "कोन्या", "मत", "no", "nahi", "nahin", "na",
             # Punjabi
-            "ਨਹੀਂ", "ਨਹੀ", "ਨਾ", "ਨਈਂ", "ਨਹੀਂਂ"}
+            "ਨਹੀਂ", "ਨਹੀ", "ਨਾ", "ਨਈਂ", "ਨਹੀਂਂ",
+            # Marathi
+            "नाही", "नाहीत", "नाहीये", "नको", "नव्हे", "नव्हता", "नव्हती"}
 _YES_WORDS = {
     "हाँ", "हां", "हा", "हाँजी", "जी", "हम्म", "बिल्कुल", "सही", "है", "हैं", "होता", "होती",
     "आता", "आती", "आवे", "से", "yes", "haan", "han", "ha", "ji",
     # Punjabi
     "ਹਾਂ", "ਹਾਂਜੀ", "ਜੀ", "ਹੈ", "ਹਨ", "ਹੁੰਦਾ", "ਹੁੰਦੀ", "ਆਉਂਦਾ", "ਆਉਂਦੀ", "ਬਿਲਕੁਲ", "ਠੀਕ",
+    # Marathi
+    "होय", "हो", "आहे", "आहेत", "होतो", "होते", "येतो", "येते", "होतं", "बरोबर",
 }
 
 
@@ -79,9 +83,9 @@ def resolve_answer(kind: str, options: list[dict[str, Any]], text: str) -> Optio
     norm = normalise(text, apply_dialect=True).normalised
     scored: list[tuple[float, str]] = []
     for opt in options:
-        # A patient may answer in Hindi, Haryanvi or Punjabi: compare with both labels.
+        # A patient may answer in Hindi, Haryanvi, Punjabi or Marathi: compare with every label.
         best = 0.0
-        for key in ("label_hi", "label_pa"):
+        for key in ("label_hi", "label_pa", "label_mr"):
             label = normalise(opt.get(key, ""), apply_dialect=True).normalised
             if label:
                 best = max(best, fuzz.partial_ratio(label, norm))
@@ -93,7 +97,7 @@ def resolve_answer(kind: str, options: list[dict[str, Any]], text: str) -> Optio
 
 
 def option_label(options: list[dict[str, Any]], code: str, lang: str = "en") -> str:
-    """An option's label in English, Punjabi, or Hindi (also used for Haryanvi)."""
+    """An option's label in English, Punjabi, Marathi, or Hindi (also used for Haryanvi)."""
     opt = next((o for o in options if o.get("code") == code), None)
     if not opt:
         return code
@@ -101,4 +105,6 @@ def option_label(options: list[dict[str, Any]], code: str, lang: str = "en") -> 
         return str(opt.get("label_en") or code)
     if lang == "pa" and opt.get("label_pa"):
         return str(opt["label_pa"])
+    if lang == "mr" and opt.get("label_mr"):
+        return str(opt["label_mr"])
     return str(opt.get("label_hi") or code)

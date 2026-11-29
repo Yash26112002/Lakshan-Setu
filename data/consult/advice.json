@@ -1,11 +1,11 @@
 [
-  {"code": "rest", "en": "Take rest", "hi": "आराम कीजिए।", "pa": "ਆਰਾਮ ਕਰੋ।", "verified": false},
-  {"code": "fluids", "en": "Drink plenty of water and fluids", "hi": "पानी और तरल चीज़ें ज़्यादा पीजिए।", "pa": "ਪਾਣੀ ਅਤੇ ਤਰਲ ਚੀਜ਼ਾਂ ਵੱਧ ਪੀਓ।", "verified": false},
-  {"code": "light_food", "en": "Eat light, home-cooked food", "hi": "हल्का, घर का बना खाना खाइए।", "pa": "ਹਲਕਾ, ਘਰ ਦਾ ਬਣਿਆ ਖਾਣਾ ਖਾਓ।", "verified": false},
-  {"code": "avoid_oily", "en": "Avoid oily and spicy food", "hi": "तला-भुना और मसालेदार खाना मत खाइए।", "pa": "ਤਲਿਆ ਹੋਇਆ ਅਤੇ ਮਸਾਲੇਦਾਰ ਖਾਣਾ ਨਾ ਖਾਓ।", "verified": false},
-  {"code": "less_salt", "en": "Reduce salt", "hi": "नमक कम खाइए।", "pa": "ਲੂਣ ਘੱਟ ਖਾਓ।", "verified": false},
-  {"code": "no_tobacco", "en": "Stop smoking and tobacco", "hi": "बीड़ी, सिगरेट और तंबाकू बंद कीजिए।", "pa": "ਬੀੜੀ, ਸਿਗਰਟ ਅਤੇ ਤੰਬਾਕੂ ਬੰਦ ਕਰੋ।", "verified": false},
-  {"code": "full_course", "en": "Complete the full course of medicine", "hi": "दवाई का पूरा कोर्स कीजिए, बीच में मत छोड़िए।", "pa": "ਦਵਾਈ ਦਾ ਪੂਰਾ ਕੋਰਸ ਕਰੋ, ਵਿਚਾਲੇ ਨਾ ਛੱਡੋ।", "verified": false},
-  {"code": "blood_test", "en": "Get the blood test done", "hi": "खून की जाँच करवाइए।", "pa": "ਖ਼ੂਨ ਦੀ ਜਾਂਚ ਕਰਵਾਓ।", "verified": false},
-  {"code": "come_back_if_worse", "en": "Come back immediately if it gets worse", "hi": "तकलीफ़ बढ़े तो तुरंत अस्पताल आइए।", "pa": "ਤਕਲੀਫ਼ ਵਧੇ ਤਾਂ ਤੁਰੰਤ ਹਸਪਤਾਲ ਆਓ।", "verified": false}
+  {"code": "rest", "en": "Take rest", "hi": "आराम कीजिए।", "pa": "ਆਰਾਮ ਕਰੋ।", "verified": false, "mr": "आराम करा."},
+  {"code": "fluids", "en": "Drink plenty of water and fluids", "hi": "पानी और तरल चीज़ें ज़्यादा पीजिए।", "pa": "ਪਾਣੀ ਅਤੇ ਤਰਲ ਚੀਜ਼ਾਂ ਵੱਧ ਪੀਓ।", "verified": false, "mr": "पाणी आणि द्रवपदार्थ जास्त प्या."},
+  {"code": "light_food", "en": "Eat light, home-cooked food", "hi": "हल्का, घर का बना खाना खाइए।", "pa": "ਹਲਕਾ, ਘਰ ਦਾ ਬਣਿਆ ਖਾਣਾ ਖਾਓ।", "verified": false, "mr": "हलके, घरचे जेवण घ्या."},
+  {"code": "avoid_oily", "en": "Avoid oily and spicy food", "hi": "तला-भुना और मसालेदार खाना मत खाइए।", "pa": "ਤਲਿਆ ਹੋਇਆ ਅਤੇ ਮਸਾਲੇਦਾਰ ਖਾਣਾ ਨਾ ਖਾਓ।", "verified": false, "mr": "तेलकट आणि तिखट खाणे टाळा."},
+  {"code": "less_salt", "en": "Reduce salt", "hi": "नमक कम खाइए।", "pa": "ਲੂਣ ਘੱਟ ਖਾਓ।", "verified": false, "mr": "मीठ कमी खा."},
+  {"code": "no_tobacco", "en": "Stop smoking and tobacco", "hi": "बीड़ी, सिगरेट और तंबाकू बंद कीजिए।", "pa": "ਬੀੜੀ, ਸਿਗਰਟ ਅਤੇ ਤੰਬਾਕੂ ਬੰਦ ਕਰੋ।", "verified": false, "mr": "बिडी, सिगारेट आणि तंबाखू बंद करा."},
+  {"code": "full_course", "en": "Complete the full course of medicine", "hi": "दवाई का पूरा कोर्स कीजिए, बीच में मत छोड़िए।", "pa": "ਦਵਾਈ ਦਾ ਪੂਰਾ ਕੋਰਸ ਕਰੋ, ਵਿਚਾਲੇ ਨਾ ਛੱਡੋ।", "verified": false, "mr": "औषधाचा पूर्ण कोर्स घ्या, मध्येच सोडू नका."},
+  {"code": "blood_test", "en": "Get the blood test done", "hi": "खून की जाँच करवाइए।", "pa": "ਖ਼ੂਨ ਦੀ ਜਾਂਚ ਕਰਵਾਓ।", "verified": false, "mr": "रक्ताची तपासणी करून घ्या."},
+  {"code": "come_back_if_worse", "en": "Come back immediately if it gets worse", "hi": "तकलीफ़ बढ़े तो तुरंत अस्पताल आइए।", "pa": "ਤਕਲੀਫ਼ ਵਧੇ ਤਾਂ ਤੁਰੰਤ ਹਸਪਤਾਲ ਆਓ।", "verified": false, "mr": "त्रास वाढल्यास लगेच दवाखान्यात या."}
 ]
