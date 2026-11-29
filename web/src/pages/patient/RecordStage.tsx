@@ -4,7 +4,7 @@ import { LiveTranscript, type TranscriptLine } from "@/components/LiveTranscript
 import { MedicineNotice } from "@/components/MedicineNotice";
 import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
-import { useLanguage, useT } from "@/i18n";
+import { En, useEn, useEnglishHelp, useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { StoredVisit } from "@/lib/auth";
 import type { FinishResponse, MatchResult, TurnResult } from "@/lib/types";
@@ -24,6 +24,8 @@ export function RecordStage({
   onSubmitted: () => void;
 }) {
   const t = useT();
+  const en = useEn();
+  const { on: helpOn } = useEnglishHelp();
   const { lang, htmlLang } = useLanguage();
   const [lines, setLines] = useState<TranscriptLine[]>([]);
   const [chips, setChips] = useState<MatchResult[]>([]);
@@ -139,11 +141,15 @@ export function RecordStage({
   const canSend = lines.length > 0 && !processing && !sending;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className={cn("flex flex-col", helpOn ? "gap-5" : "gap-6")}>
       <div>
-        <h1 lang={htmlLang} className="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+        <h1
+          lang={htmlLang}
+          className={cn("font-display text-[36px] leading-tight text-ink", helpOn ? "sm:text-[40px]" : "sm:text-[42px]")}
+        >
           {t.record.title(visit.name)}
         </h1>
+        <En>{en.record.title(visit.name)}</En>
         <p lang={htmlLang} className="mt-2 text-[20px] text-ink-muted">
           {t.record.subtitle}
         </p>
@@ -152,11 +158,13 @@ export function RecordStage({
       {serverError && (
         <p role="alert" lang={htmlLang} className="rounded-2xl bg-alert-soft px-5 py-3 text-[19px] font-semibold text-alert">
           {serverError}
+          <En className="font-normal text-alert">{serverError === t.record.sendError ? en.record.sendError : en.record.serverError}</En>
         </p>
       )}
       {voice.error && !["unsupported"].includes(voice.error) && (
         <p lang={htmlLang} className="rounded-2xl border border-marigold/50 bg-marigold-soft px-5 py-3 text-[18px] text-ink">
           {t.record.micError(voice.error)}
+          <En className="text-ink-muted">{en.record.micError(voice.error)}</En>
         </p>
       )}
 
@@ -170,15 +178,18 @@ export function RecordStage({
         <div className="rounded-[22px] border border-line bg-paper px-6 py-5">
           <p lang={htmlLang} className="text-[16px] font-semibold text-ink-muted">
             {t.record.chipsHeading}
+            <En size="sm" className="font-normal">{en.record.chipsHeading}</En>
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {chips.map((m, i) => (
               <li
                 key={`${m.phrase_id}-${i}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[17px]"
+                className="rounded-[18px] border border-line bg-canvas px-3.5 py-1.5 text-[17px]"
               >
                 <span className="hl">{m.patient_words}</span>
-                <span className={cn("font-semibold", m.ambiguous ? "text-ink-muted" : "text-stamp")}>{m.label_en}</span>
+                <En size="sm" className={cn("mt-0 font-semibold", m.ambiguous ? "text-ink-muted" : "text-stamp")}>
+                  {m.label_en}
+                </En>
               </li>
             ))}
           </ul>
@@ -219,6 +230,12 @@ export function RecordStage({
         ) : (
           <VoiceOffNote />
         )}
+        {/* One English line for the mic: the tap/listening hint and the subtitle together. */}
+        <En className="mt-0 text-center">
+          {voice.voiceOn
+            ? `${voice.listening ? en.record.listeningLine : en.record.tapToSpeak}. ${en.record.subtitle}`
+            : en.record.subtitle}
+        </En>
       </div>
 
       {showTyped && (
@@ -245,11 +262,14 @@ export function RecordStage({
         </form>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+      <div className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-line", helpOn ? "pt-4" : "pt-6")}>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="lg" onClick={() => void speaker.replay()}>
-            <Volume2 className="h-6 w-6" aria-hidden="true" />
-            <span lang={htmlLang}>{t.record.replay}</span>
+            <Volume2 className="h-6 w-6 shrink-0" aria-hidden="true" />
+            <span className="flex flex-col items-start leading-tight">
+              <span lang={htmlLang}>{t.record.replay}</span>
+              <En size="sm" className="mt-0">{en.record.replay}</En>
+            </span>
           </Button>
           <Button
             type="button"
@@ -259,17 +279,24 @@ export function RecordStage({
             aria-label={t.record.typeToggleAria}
             onClick={() => setShowTyped((v) => !v)}
           >
-            <Keyboard className="h-6 w-6" aria-hidden="true" />
+            <span className="flex flex-col items-center leading-tight">
+              <Keyboard className="h-6 w-6" aria-hidden="true" />
+              <En size="sm" className="mt-0">{en.record.typeToggleAria}</En>
+            </span>
           </Button>
         </div>
         <Button type="button" variant="done" size="xl" disabled={!canSend} onClick={() => void sendToDoctor()}>
-          <Check className="h-7 w-7" aria-hidden="true" />
-          <span lang={htmlLang}>{t.record.sendToDoctor}</span>
+          <Check className="h-7 w-7 shrink-0" aria-hidden="true" />
+          <span className="flex flex-col items-start leading-tight">
+            <span lang={htmlLang}>{t.record.sendToDoctor}</span>
+            <En size="sm" onDark className="mt-0.5">{en.record.sendToDoctor}</En>
+          </span>
         </Button>
       </div>
       {lines.length === 0 && (
         <p lang={htmlLang} className="-mt-3 text-right text-[16px] text-ink-faint">
           {t.record.sendHint}
+          <En>{en.record.sendHint}</En>
         </p>
       )}
     </div>

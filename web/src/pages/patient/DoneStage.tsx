@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarClock, CheckCircle2, Download, Home, Moon, RotateCcw, Sun, Sunrise, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLanguage, useT } from "@/i18n";
+import { En, useEn, useLanguage, useT } from "@/i18n";
 import type { PatientState, Prescription, RxLine } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { adviceText, durationText, explainText, followUpText, rxLang, timingText } from "@/lib/rxText";
+import { adviceText, durationText, englishLine, explainText, followUpEnglish, followUpText, rxLang, timingText } from "@/lib/rxText";
 import type { Speaker } from "./PatientApp";
 
 const SLOTS: Array<{ key: keyof RxLine["slots"]; Icon: typeof Sun }> = [
@@ -17,6 +17,7 @@ const SLOTS: Array<{ key: keyof RxLine["slots"]; Icon: typeof Sun }> = [
 // Medicine and advice text is shown, and read aloud, in the patient's own language (Hindi or Punjabi).
 function MedicineCard({ item, index, onListen }: { item: RxLine; index: number; onListen: () => void }) {
   const t = useT();
+  const en = useEn();
   const { htmlLang, lang } = useLanguage();
   const rl = rxLang(lang);
   return (
@@ -32,6 +33,7 @@ function MedicineCard({ item, index, onListen }: { item: RxLine; index: number; 
               {item.strength && <span className="ml-2 font-semibold text-ink-muted">{item.strength}</span>}
             </p>
             <p lang={rl} className="mt-2 text-[19px] leading-relaxed text-ink">{explainText(item, rl)}</p>
+            <En>{englishLine(item)}</En>
           </div>
         </div>
         <Button variant="outline" size="icon" onClick={onListen} aria-label={t.done.listenTo(item.medicine)} className="shrink-0">
@@ -53,8 +55,11 @@ function MedicineCard({ item, index, onListen }: { item: RxLine; index: number; 
                 on ? "bg-stamp text-white" : "bg-canvas text-ink-faint/70"
               )}
             >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              {label}
+              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="flex flex-col leading-tight">
+                {label}
+                <En size="sm" onDark={on} className={cn("mt-0", !on && "text-ink-faint")}>{en.done.slots[key]}</En>
+              </span>
             </span>
           );
         })}
@@ -85,6 +90,7 @@ export function DoneStage({
   onNewPatient: () => void;
 }) {
   const t = useT();
+  const en = useEn();
   const { htmlLang, lang } = useLanguage();
   const rl = rxLang(lang);
   const [highlightDownload, setHighlightDownload] = useState(false);
@@ -121,19 +127,27 @@ export function DoneStage({
         <h1 lang={htmlLang} className="mt-3 font-display text-[44px] leading-tight text-ink sm:text-[52px]">
           {t.done.heading(name)}
         </h1>
+        <En className="font-sans">{en.done.heading(name)}</En>
         <p lang={htmlLang} className="mt-2 text-[22px] text-ink-muted">
           {t.done.wrote}
           {prescription.doctor && <span className="text-ink"> {prescription.doctor.name}</span>}
         </p>
+        <En>{en.done.wrote}</En>
       </section>
 
       {prescription.items.length > 0 && (
         <section>
           <div className="mb-3 flex items-end justify-between gap-4">
-            <h2 lang={htmlLang} className="font-display text-[28px] text-ink">{t.done.yourMedicines}</h2>
-            <Button variant="outline" onClick={readAll}>
-              <Volume2 className="h-5 w-5" aria-hidden="true" />
-              <span lang={htmlLang}>{t.done.hearAll}</span>
+            <h2 lang={htmlLang} className="font-display text-[28px] leading-tight text-ink">
+              {t.done.yourMedicines}
+              <En className="font-sans">{en.done.yourMedicines}</En>
+            </h2>
+            <Button variant="outline" onClick={readAll} className="h-auto min-h-11 py-1.5">
+              <Volume2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="flex flex-col items-start leading-tight">
+                <span lang={htmlLang}>{t.done.hearAll}</span>
+                <En size="sm" className="mt-0">{en.done.hearAll}</En>
+              </span>
             </Button>
           </div>
           <ul className="flex flex-col gap-3">
@@ -146,19 +160,29 @@ export function DoneStage({
 
       {(prescription.advice.length > 0 || followUpText(prescription, rl)) && (
         <section className="rounded-[22px] border border-line bg-paper px-6 py-5">
-          <h2 lang={htmlLang} className="text-[18px] font-semibold text-ink-muted">{t.done.adviceTitle}</h2>
+          <h2 lang={htmlLang} className="text-[18px] font-semibold text-ink-muted">
+            {t.done.adviceTitle}
+            <En className="font-normal">{en.done.adviceTitle}</En>
+          </h2>
           <ul className="mt-3 flex flex-col gap-2">
             {prescription.advice.map((a) => (
-              <li key={a.code} lang={rl} className="flex items-start gap-3 text-[20px] text-ink">
+              <li key={a.code} className="flex items-start gap-3 text-[20px] text-ink">
                 <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-done" aria-hidden="true" />
-                {adviceText(a, rl)}
+                <span>
+                  <span lang={rl}>{adviceText(a, rl)}</span>
+                  {/* Custom advice with no translation is already shown in English: do not repeat it. */}
+                  {adviceText(a, rl) !== a.en && <En>{a.en}</En>}
+                </span>
               </li>
             ))}
           </ul>
           {followUpText(prescription, rl) && (
-            <p lang={rl} className="mt-4 flex items-center gap-3 rounded-xl border-l-4 border-marigold bg-marigold-soft px-4 py-3 text-[20px] font-semibold text-ink">
+            <p className="mt-4 flex items-center gap-3 rounded-xl border-l-4 border-marigold bg-marigold-soft px-4 py-3 text-[20px] font-semibold text-ink">
               <CalendarClock className="h-6 w-6 shrink-0 text-marigold-deep" aria-hidden="true" />
-              {followUpText(prescription, rl)}
+              <span>
+                <span lang={rl}>{followUpText(prescription, rl)}</span>
+                <En className="font-medium text-ink-muted">{followUpEnglish(prescription)}</En>
+              </span>
             </p>
           )}
         </section>
@@ -173,23 +197,33 @@ export function DoneStage({
           highlightDownload && "animate-soft-pulse"
         )}
       >
-        <Download className="h-8 w-8" aria-hidden="true" />
-        <span lang={htmlLang}>{t.done.download}</span>
+        <Download className="h-8 w-8 shrink-0" aria-hidden="true" />
+        <span className="flex flex-col leading-tight">
+          <span lang={htmlLang}>{t.done.download}</span>
+          <En size="sm" onDark className="mt-0.5 font-medium">{en.done.download}</En>
+        </span>
       </a>
       <p lang={htmlLang} className="-mt-3 text-center text-[17px] text-ink-muted">
         {t.done.showChemist}
+        <En>{en.done.showChemist}</En>
       </p>
 
       <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:justify-center">
         <Button asChild size="lg" onClick={onNewPatient} className="w-full sm:w-auto">
           <Link to="/">
-            <Home className="h-5 w-5" aria-hidden="true" />
-            <span lang={htmlLang}>{t.done.goHome}</span>
+            <Home className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="flex flex-col items-start leading-tight">
+              <span lang={htmlLang}>{t.done.goHome}</span>
+              <En size="sm" onDark className="mt-0">{en.done.goHome}</En>
+            </span>
           </Link>
         </Button>
         <Button variant="ghost" size="lg" onClick={onNewPatient} className="w-full sm:w-auto">
-          <RotateCcw className="h-5 w-5" aria-hidden="true" />
-          <span lang={htmlLang}>{t.done.newPatient}</span>
+          <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="flex flex-col items-start leading-tight">
+            <span lang={htmlLang}>{t.done.newPatient}</span>
+            <En size="sm" className="mt-0">{en.done.newPatient}</En>
+          </span>
         </Button>
       </div>
     </div>
@@ -206,6 +240,7 @@ export function ClosedStage({
   onNewPatient: () => void;
 }) {
   const t = useT();
+  const en = useEn();
   const { htmlLang } = useLanguage();
   const spoken = useRef(false);
   useEffect(() => {
@@ -219,10 +254,15 @@ export function ClosedStage({
     <section className="rounded-[28px] border border-line bg-paper px-7 py-10 text-center shadow-slip">
       <CheckCircle2 className="mx-auto h-12 w-12 text-done" aria-hidden="true" />
       <h1 lang={htmlLang} className="mt-3 font-display text-[44px] text-ink">{t.done.heading(state.name ?? "")}</h1>
+      <En className="font-sans">{en.done.heading(state.name ?? "")}</En>
       <p lang={htmlLang} className="mt-2 text-[22px] text-ink-muted">{t.done.closedBody}</p>
+      <En>{en.done.closedBody}</En>
       <Button size="lg" className="mt-8" onClick={onNewPatient}>
-        <RotateCcw className="h-5 w-5" aria-hidden="true" />
-        <span lang={htmlLang}>{t.done.newPatient}</span>
+        <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="flex flex-col items-start leading-tight">
+          <span lang={htmlLang}>{t.done.newPatient}</span>
+          <En size="sm" onDark className="mt-0">{en.done.newPatient}</En>
+        </span>
       </Button>
     </section>
   );

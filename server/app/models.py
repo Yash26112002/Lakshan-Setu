@@ -5,14 +5,15 @@ Session status lifecycle (patient visit):
   intake      patient is speaking or typing at the kiosk
   waiting     patient pressed "send to doctor"; in the doctor's queue
   in_consult  a doctor opened the visit
-  done        doctor sent the prescription to the patient (the only way a visit closes)
-  seen        legacy: closed without a prescription by older builds; no longer set
+  done        doctor sent the prescription to the patient
+  seen        doctor closed the visit without a prescription (a visit that is not needed)
 """
 from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Optional
 
+from sqlalchemy import CHAR, Column, Index, String, Text
 from sqlmodel import Field, SQLModel
 
 
@@ -130,3 +131,29 @@ class Prescription(SQLModel, table=True):
     notes_en: str = ""
     doctor_id: Optional[int] = Field(default=None, foreign_key="doctors.id")
     approved_at: Optional[datetime] = None
+
+
+class EmailCode(SQLModel, table=True):
+    """A pending doctor sign-up waiting for the 6-digit code that was emailed.
+
+    The code itself is never stored (only an HMAC of it), and neither is the plain password
+    (the payload carries a password hash). Times are naive UTC. Lengths are explicit because
+    MySQL needs a length on every VARCHAR; PostgreSQL and SQLite do not mind.
+    """
+
+    __tablename__ = "email_codes"
+    __table_args__ = (Index("ix_email_codes_email_purpose_created", "email", "purpose", "created_at"),)
+
+    id: str = Field(sa_column=Column(String(36), primary_key=True))  # str(uuid4()): the unguessable challenge_id
+    purpose: str = Field(sa_column=Column(String(16), nullable=False))  # "signup"; "reset" is kept for later
+    email: str = Field(sa_column=Column(String(254), nullable=False, index=True))
+    code_hash: str = Field(sa_column=Column(CHAR(64), nullable=False))
+    payload_json: str = Field(default="{}", sa_column=Column(Text, nullable=False))
+    existing_account: bool = False  # the email already has a doctor: this challenge can never succeed
+    attempts: int = 0  # wrong guesses for the current code
+    send_count: int = 0  # codes sent for this challenge
+    last_sent_at: datetime
+    expires_at: datetime
+    consumed_at: Optional[datetime] = None
+    ip: str = Field(default="", sa_column=Column(String(45), nullable=False))
+    created_at: datetime

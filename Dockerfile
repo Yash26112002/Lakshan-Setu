@@ -30,7 +30,7 @@ COPY data ./data
 # Copy React build from Stage 1
 COPY --from=web-builder /build/web/dist ./web/dist
 
-# Ensure the SQLite volume mount point exists
+# Mount point for ./var (the cached accuracy report; the database is in the PostgreSQL service)
 RUN mkdir -p ./var
 
 EXPOSE 8000

@@ -1,39 +1,122 @@
 """
-SQLite engine and session factory (file lives in ./var).
+Database engine and session factory.
+
+DATABASE_URL picks the database. Unset or empty, it is a SQLite file in ./var (local runs and tests).
+The Docker setup reads it from .env at run time (it is never baked into the image), for example the
+Supabase Session pooler:
+    postgresql+psycopg://<user>:<password>@<host>:5432/postgres
+The password is never logged: startup logs only "Database: postgresql on <host>/<name>".
+
+Connections: each app process keeps at most 3 + 2 = 5 open, so total connections = uvicorn workers x 5.
+(A free Supabase project allows about 60 in all.)
 """
 from __future__ import annotations
 
+import ipaddress
 import logging
+import time
 from pathlib import Path
 
 from sqlalchemy import inspect, text
+from sqlalchemy.engine import make_url
 from sqlmodel import Session, SQLModel, create_engine
 
 from .config import get_settings
 
 _engine = None
 log = logging.getLogger(__name__)
+# Startup messages go to uvicorn's own logger so they show up in `docker compose logs`.
+_startup_log = logging.getLogger("uvicorn.error")
+
+_LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal", "host.containers.internal"}
+
+
+def _is_local_host(host: str | None) -> bool:
+    """localhost, a compose service name ("db", no dots), a private address: a database on this machine or network
+    that we do not insist on encrypting. Anything else is a hosted database."""
+    if not host:
+        return True  # a unix socket
+    h = host.lower()
+    if h in _LOCAL_HOSTS or h.endswith((".local", ".internal")):
+        return True
+    try:
+        ip = ipaddress.ip_address(h)
+        return ip.is_loopback or ip.is_private
+    except ValueError:
+        return "." not in h
+
+
+def normalise_url(url: str) -> str:
+    """Hosting services hand out "postgres://..." or "postgresql://..."; use the psycopg 3 driver we install.
+    Options after the "?" are kept, so postgresql+psycopg://user:pw@host/db?sslmode=require works as written.
+    A hosted (non-local) Postgres with no sslmode gets sslmode=require added."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg://" + url.removeprefix(prefix)
+            break
+    if url.startswith("postgresql"):
+        parsed = make_url(url)
+        if "sslmode" not in parsed.query and not _is_local_host(parsed.host):
+            url += ("&" if "?" in url else "?") + "sslmode=require"
+    return url
 
 
 def get_engine():
     global _engine
     if _engine is None:
-        settings = get_settings()
-        if settings.database_url.startswith("sqlite:///") and ":memory:" not in settings.database_url:
-            db_path = Path(settings.database_url.removeprefix("sqlite:///"))
-            db_path.parent.mkdir(parents=True, exist_ok=True)
-        _engine = create_engine(
-            settings.database_url,
-            connect_args={"check_same_thread": False},
-        )
+        url = normalise_url(get_settings().database_url)
+        if url.startswith("sqlite"):
+            if url.startswith("sqlite:///") and ":memory:" not in url:
+                Path(url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
+            _engine = create_engine(url, connect_args={"check_same_thread": False})
+        else:
+            connect_args: dict = {"connect_timeout": 10}
+            if make_url(url).port == 6543:
+                # Supabase's transaction pooler (port 6543) cannot do prepared statements. The session pooler on
+                # 5432 needs nothing extra.
+                connect_args["prepare_threshold"] = None
+            _engine = create_engine(
+                url,
+                pool_pre_ping=True,  # a connection the database closed while we were idle is replaced quietly
+                pool_recycle=300,  # hosted databases and their proxies drop idle connections
+                pool_size=3,
+                max_overflow=2,  # small on purpose: a free Supabase plan allows about 60 connections in total
+                connect_args=connect_args,
+            )
     return _engine
+
+
+def describe_database(engine) -> str:
+    """One line for the startup log. Never contains the password (or the user name)."""
+    u = engine.url
+    if u.get_backend_name() == "sqlite":
+        return f"Database: sqlite on {u.database or ':memory:'}"
+    return f"Database: {u.get_backend_name()} on {u.host}{':' + str(u.port) if u.port not in (None, 5432) else ''}/{u.database}"
+
+
+def wait_for_database(engine, attempts: int = 5, delay: float = 2.0) -> None:
+    """Check the database answers before serving. A database that is still starting (the local container) gets a
+    few seconds. If it never answers, say so clearly, without the URL or the driver's message, and stop."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return
+        except Exception as exc:  # noqa: BLE001 - the message can name the host and user, so only the type is logged
+            if attempt < attempts:
+                _startup_log.warning("Database not ready yet (%s). Trying again in %.0f s.", type(exc).__name__, delay)
+                time.sleep(delay)
+    _startup_log.error(
+        "Could not connect to the database. Check DATABASE_URL in .env (use the Session pooler string)."
+    )
+    raise RuntimeError("Could not connect to the database.") from None
 
 
 def _add_missing_columns(engine) -> None:
     """Tiny forward-only migration: add columns that newer models define.
 
     SQLModel.create_all() never alters existing tables, so an older
-    var/db.sqlite3 would otherwise crash after an upgrade.
+    database would otherwise crash after an upgrade.
     """
     insp = inspect(engine)
     existing_tables = set(insp.get_table_names())
@@ -50,7 +133,7 @@ def _add_missing_columns(engine) -> None:
                 if col.default is not None and getattr(col.default, "is_scalar", False):
                     val = col.default.arg
                     if isinstance(val, bool):
-                        default = f" DEFAULT {1 if val else 0}"
+                        default = f" DEFAULT {'TRUE' if val else 'FALSE'}"  # SQLite 3.23+ and PostgreSQL
                     elif isinstance(val, (int, float)):
                         default = f" DEFAULT {val}"
                     elif isinstance(val, str):

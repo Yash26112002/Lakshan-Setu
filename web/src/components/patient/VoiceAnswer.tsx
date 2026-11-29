@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Keyboard, Loader2, Mic, Send, Square } from "lucide-react";
 import { VoiceOffNote } from "@/components/VoiceOffNote";
 import { Button } from "@/components/ui/button";
-import { useLanguage, useT } from "@/i18n";
+import { En, useEn, useLanguage, useT } from "@/i18n";
 import { useVoice } from "@/lib/voice/useVoice";
 import { cn } from "@/lib/utils";
 
@@ -13,14 +13,18 @@ export function VoiceAnswer({
   big = false,
   autoStart = false,
   label,
+  labelEn,
 }: {
   onSubmit: (text: string, source: "sarvam" | "typed") => void;
   disabled?: boolean;
   big?: boolean;
   autoStart?: boolean;
   label?: string;
+  /** English help line for `label`. */
+  labelEn?: string;
 }) {
   const t = useT();
+  const en = useEn();
   const { lang, htmlLang } = useLanguage();
   const shownLabel = label ?? t.voiceAnswer.defaultLabel;
   const [typed, setTyped] = useState("");
@@ -74,6 +78,13 @@ export function VoiceAnswer({
         </button>
         <div lang={htmlLang} className="max-w-[22rem] text-[19px] text-ink-muted">
           {transcribing ? t.record.understanding : listening ? t.voiceAnswer.listening : shownLabel}
+          <En>
+            {transcribing
+              ? en.record.understanding
+              : listening
+                ? en.voiceAnswer.listening
+                : (labelEn ?? en.voiceAnswer.defaultLabel)}
+          </En>
         </div>
       </div>
       <VoiceOffNote />
@@ -108,7 +119,11 @@ export function VoiceAnswer({
           onClick={() => setShowTyped(true)}
           className="inline-flex items-center gap-2 rounded-lg px-2 py-1 text-[16px] text-ink-muted hover:text-ink"
         >
-          <Keyboard className="h-4 w-4" aria-hidden="true" /> {t.voiceAnswer.typeInstead}
+          <Keyboard className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="text-left">
+            {t.voiceAnswer.typeInstead}
+            <En size="sm" className="mt-0">{en.voiceAnswer.typeInstead}</En>
+          </span>
         </button>
       )}
     </div>

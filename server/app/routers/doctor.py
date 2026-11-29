@@ -1,6 +1,7 @@
 """Doctor side: queue, stats, patient history, questions to the patient.
 
-A visit closes only when the doctor sends a prescription (see routers/rx.py).
+A visit closes when the doctor sends a prescription (routers/rx.py) or closes it without one
+(POST /doctor/sessions/{id}/close, for a visit that is not needed: a test entry, a patient who left).
 Every endpoint here needs a signed-in doctor (Authorization: Bearer <token>).
 """
 from __future__ import annotations
@@ -152,6 +153,25 @@ def open_visit(
         ps.doctor_id = doctor.id
         db.add(ps)
         db.commit()
+    return HealthResponse(ok=True)
+
+
+@router.post("/doctor/sessions/{session_id}/close", response_model=HealthResponse)
+def close_visit(
+    session_id: int,
+    db: DbSession = Depends(get_session),
+    doctor: Doctor = Depends(current_doctor),
+) -> HealthResponse:
+    """Close a visit without a prescription (status "seen"). The patient's screen shows "the doctor has seen
+    what you said". A visit that already has a prescription cannot be closed again."""
+    ps = _visit(db, session_id)
+    if ps.status in CLOSED_STATUSES:
+        raise HTTPException(status_code=409, detail="This visit is already closed")
+    ps.status = "seen"
+    ps.closed_at = datetime.now(timezone.utc)
+    ps.doctor_id = ps.doctor_id or doctor.id
+    db.add(ps)
+    db.commit()
     return HealthResponse(ok=True)
 
 

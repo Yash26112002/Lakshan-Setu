@@ -117,7 +117,7 @@ Current results: **0 false symptoms on everyday sentences in all four languages;
         routers: sessions | speech | doctor | rx | auth | config | eval
         pipeline (no network): normalise -> lexicon -> extract -> intents -> run -> summary
         providers: sarvam.py (speech to text, text to speech), translate.py
-        pdf.py (fpdf2 + HarfBuzz shaping)       SQLite (var/db.sqlite3, a mounted volume)
+        pdf.py (fpdf2 + HarfBuzz shaping)       PostgreSQL (Docker `db` service; SQLite file without Docker)
                                     |
                                     v
                       Sarvam AI (optional; only external service)
@@ -217,7 +217,7 @@ Sending the prescription (`POST /api/sessions/{id}/rx/approve`) is the **only wa
 
 ## 8. Data model and visit lifecycle
 
-Tables (SQLite, SQLModel): `Doctor`, `AuthToken`, `Session` (the patient visit), `Utterance`, `Finding`, `DoctorQuestion`, `Prescription`. A tiny forward-only migration adds new columns to older databases, so upgrading never needs a fresh file.
+Tables (PostgreSQL in Docker, SQLite without it; SQLModel): `Doctor`, `AuthToken`, `Session` (the patient visit), `Utterance`, `Finding`, `DoctorQuestion`, `Prescription`. A tiny forward-only migration adds new columns to older databases, so upgrading never needs a fresh file.
 
 ```
 intake  --(patient sends / says "बस")-->  waiting  --(doctor opens)-->  in_consult

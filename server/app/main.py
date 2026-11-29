@@ -6,6 +6,7 @@ Mounts:
 """
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -15,8 +16,8 @@ from sqlmodel import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .auth import ensure_demo_doctor
-from .config import get_settings
-from .db import create_db_and_tables, get_engine
+from .config import check_startup_settings, get_settings
+from .db import create_db_and_tables, describe_database, get_engine, wait_for_database
 from .routers import auth as auth_router
 from .routers import config as config_router
 from .routers import doctor as doctor_router
@@ -28,6 +29,10 @@ from .routers import speech as speech_router
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    check_startup_settings()
+    engine = get_engine()
+    logging.getLogger("uvicorn.error").info(describe_database(engine))  # no password in this line
+    wait_for_database(engine)  # exits with a clear message if the database cannot be reached
     create_db_and_tables()
     if get_settings().demo_doctor:
         with Session(get_engine()) as db:

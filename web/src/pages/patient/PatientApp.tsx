@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, RotateCcw, Volume2 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { EnglishToggle } from "@/components/patient/EnglishToggle";
 import { StepRail } from "@/components/patient/StepRail";
 import { ApiError, api } from "@/lib/api";
 import { getStoredVisit, setStoredVisit, type StoredVisit } from "@/lib/auth";
 import type { PatientLang, PatientState } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { useSpeaker } from "@/lib/voice/useSpeaker";
-import { LanguageProvider, useLanguage, useT } from "@/i18n";
+import { EnglishHelpProvider, LanguageProvider, useEnglishHelp, useLanguage, useT } from "@/i18n";
 import { ClosedStage, DoneStage } from "./DoneStage";
 import { QuestionStage } from "./QuestionStage";
 import { RecordStage } from "./RecordStage";
@@ -49,9 +51,11 @@ export default function PatientApp() {
   const lang = visit?.language ?? draftLang;
 
   return (
-    <LanguageProvider lang={lang} setLang={setDraftLang}>
-      <PatientScreens visit={visit} setVisit={setVisit} />
-    </LanguageProvider>
+    <EnglishHelpProvider>
+      <LanguageProvider lang={lang} setLang={setDraftLang}>
+        <PatientScreens visit={visit} setVisit={setVisit} />
+      </LanguageProvider>
+    </EnglishHelpProvider>
   );
 }
 
@@ -63,6 +67,7 @@ function PatientScreens({
   setVisit: (v: StoredVisit | null) => void;
 }) {
   const { lang, htmlLang } = useLanguage();
+  const { on: helpOn } = useEnglishHelp();
   const t = useT();
   const speaker = useSpeaker(lang);
   const queryClient = useQueryClient();
@@ -107,11 +112,14 @@ function PatientScreens({
     <div lang={htmlLang} className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-[1100px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5">
-          <Logo to="/" compact className="shrink-0" />
+          <div className="shrink-0">
+            <Logo to="/" compact />
+          </div>
           <StepRail current={STEP_INDEX[stage]} />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <EnglishToggle />
             {visit && (
-              <span className="hidden rounded-xl bg-canvas px-3 py-1 text-center leading-tight md:block">
+              <span className="hidden rounded-xl bg-canvas px-3 py-1 text-center leading-tight lg:block">
                 <span lang={htmlLang} className="block text-[12px] text-ink-muted">{t.app.number}</span>
                 <span className="tabular text-[20px] font-bold text-ink">#{visit.token_no}</span>
               </span>
@@ -134,7 +142,7 @@ function PatientScreens({
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[860px] px-5 pb-16 pt-8 sm:pt-10">
+      <main className={cn("mx-auto w-full max-w-[860px] px-5 pb-16", helpOn ? "pt-6" : "pt-8 sm:pt-10")}>
         {stage === "signup" && (
           <SignupStage
             speaker={speaker}
@@ -179,13 +187,15 @@ function NewPatientButton({ onConfirm, confirmFirst }: { onConfirm: () => void; 
     <button
       type="button"
       lang={htmlLang}
+      aria-label={armed ? t.app.newPatientConfirm : t.app.newPatient}
       onClick={() => (confirmFirst && !armed ? setArmed(true) : onConfirm())}
-      className={`inline-flex h-11 items-center gap-2 rounded-xl px-3 text-[16px] font-semibold transition-colors ${
+      className={`inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 text-[16px] font-semibold transition-colors ${
         armed ? "bg-alert text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
       }`}
     >
-      <RotateCcw className="h-4 w-4" aria-hidden="true" />
-      {armed ? t.app.newPatientConfirm : t.app.newPatient}
+      <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {/* Icon only on small screens, unless it is asking "are you sure?". */}
+      <span className={armed ? undefined : "hidden lg:inline"}>{armed ? t.app.newPatientConfirm : t.app.newPatient}</span>
     </button>
   );
 }

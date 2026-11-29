@@ -34,6 +34,11 @@ export interface LanguageEntry {
   tagline?: string;
   /** Optional, same as `tagline`. */
   principleLine?: string;
+  /** "Choose your language" in this language: the rotating heading on the kiosk's language screen.
+   *  Empty means skip it (Haryanvi patients read the Hindi line). Written by AI. A native speaker must check these lines. */
+  chooseLine?: string;
+  /** "Talk in <language>": the line under the name on that language's tile. Written by AI. A native speaker must check these lines. */
+  pickLine?: string;
 }
 
 /** The ONE list of patient languages. Every language-specific line on the homepage is read from
@@ -47,21 +52,29 @@ export const languages = [
     code: "hi", htmlLang: "hi", name: "Hindi", native: "हिन्दी", status: "live",
     tagline: "आपकी बोली, डॉक्टर की समझ।",
     principleLine: "फ़ैसला डॉक्टर का। ऐप सिर्फ़ सुनता और समझाता है।",
+    chooseLine: "अपनी भाषा चुनिए",
+    pickLine: "हिन्दी में बात करें",
   },
   {
     code: "hr", htmlLang: "hi", name: "Haryanvi", native: "हरियाणवी", status: "live",
     tagline: "थारी बोली, डागदर की समझ।",
     principleLine: "फैसला डागदर का। सुणना अर समझाणा म्हारा काम।",
+    chooseLine: "",
+    pickLine: "हरियाणवी में बात करो",
   },
   {
     code: "pa", htmlLang: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", status: "live",
     tagline: "ਤੁਹਾਡੀ ਬੋਲੀ, ਡਾਕਟਰ ਦੀ ਸਮਝ।",
     principleLine: "ਫ਼ੈਸਲਾ ਡਾਕਟਰ ਦਾ। ਸੁਣਨਾ ਤੇ ਸਮਝਾਉਣਾ ਸਾਡਾ।",
+    chooseLine: "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
+    pickLine: "ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰੋ",
   },
   {
     code: "mr", htmlLang: "mr", name: "Marathi", native: "मराठी", status: "live",
     tagline: "तुमची बोली, डॉक्टरांची समज.",
     principleLine: "निर्णय डॉक्टरांचा. ॲप फक्त ऐकते आणि समजावते.",
+    chooseLine: "तुमची भाषा निवडा",
+    pickLine: "मराठीत बोला",
   },
 ] as const satisfies readonly LanguageEntry[];
 

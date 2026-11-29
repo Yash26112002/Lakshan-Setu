@@ -8,6 +8,10 @@ export interface ConfigResponse {
   voice: boolean;
   lexicon_size: number;
   translate: boolean;
+  /** SMTP is set up: sign-up codes are emailed. */
+  email: boolean;
+  /** No SMTP and not production: sign-up codes are printed in the server log instead. */
+  dev_email_log: boolean;
 }
 
 export interface HealthResponse {

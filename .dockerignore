@@ -5,9 +5,11 @@
 **/.pytest_cache
 web/dist
 web/tsconfig.tsbuildinfo
-var
+var/
 server/var
 .env
+.env.*
+!.env.example
 .git
 .vexp
 .vscode

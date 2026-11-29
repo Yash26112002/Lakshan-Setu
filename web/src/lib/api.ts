@@ -5,9 +5,12 @@ const BASE = "/api";
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  /** The rest of the error body, e.g. attempts_left or retry_after on the sign-up code calls. */
+  data: Record<string, unknown>;
+  constructor(status: number, message: string, data: Record<string, unknown> = {}) {
     super(message);
     this.status = status;
+    this.data = data;
   }
 }
 
@@ -25,8 +28,10 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 
   if (!res.ok) {
     let message = `${method} ${path} failed (${res.status})`;
+    let extra: Record<string, unknown> = {};
     try {
       const data = (await res.json()) as { detail?: unknown };
+      extra = data as Record<string, unknown>;
       if (typeof data.detail === "string") message = data.detail;
       else if (Array.isArray(data.detail)) {
         message = data.detail
@@ -40,7 +45,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     if (res.status === 401 && token) {
       window.dispatchEvent(new Event("ls:doctor-signed-out"));
     }
-    throw new ApiError(res.status, message);
+    throw new ApiError(res.status, message, extra);
   }
   return res.json() as Promise<T>;
 }

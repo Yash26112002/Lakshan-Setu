@@ -28,10 +28,17 @@ Requires **Docker** and **Docker Compose**. No API keys needed to start.
 ```bash
 git clone https://github.com/your-org/lakshan-setu
 cd lakshan-setu
-docker compose up --build
+cp .env.example .env
 ```
 
-Open **[http://localhost:8000](http://localhost:8000)** in any modern browser.
+1. Put the **Supabase Session pooler** URL in `DATABASE_URL` in `.env` (Supabase > Connect > Session pooler, port 5432). Ask the team for the dev URL privately. `.env` is git-ignored and is never copied into the image: the app reads it when the container starts.
+2. `docker compose up --build`, then open **[http://localhost:8000](http://localhost:8000)**. The first log line from the app says which database it is using (host and name, never the password), and `http://localhost:8000/api/health` shows `"database": "ok"`.
+3. Demo data (dev database only): `docker compose exec app python scripts/seed_demo.py`.
+
+- **No `.env`, or `DATABASE_URL` empty:** the app still starts, on a SQLite file in `./var`.
+- **A local database instead of Supabase:** `docker compose --profile localdb up --build`, with `DATABASE_URL=postgresql+psycopg://lakshan:<POSTGRES_PASSWORD>@db:5432/lakshan` in `.env`.
+- **Connections:** each app process keeps at most 5 open (pool of 3, 2 extra). If you run uvicorn with several workers, connections = workers x 5; a free Supabase project allows about 60 in all.
+- **SSL:** for a hosted database `sslmode=require` is added for you. If the app cannot reach the database it logs "Could not connect to the database. Check DATABASE_URL in .env (use the Session pooler string)." and stops.
 
 > **A Sarvam key is needed for voice, the English gist and translation.** Speech-to-text, the spoken replies and questions, the English gist under each transcript line, and the translation of the doctor's typed English into Hindi, Punjabi or Marathi all come from Sarvam. **Without `SARVAM_API_KEY` the app is typing-only**: the mic buttons are disabled with the line "Voice needs a Sarvam key. You can type instead.", every voice screen has a text box, nothing is spoken, and there is no English gist or machine translation. Symptom matching, the ready-made questions and advice, prescriptions and the PDF all still work. Add the key to `.env` to switch voice on.
 
@@ -75,7 +82,7 @@ Patient picks a language (Hindi / Haryanvi / Punjabi / Marathi), then speaks or 
    Patient hears "धन्यवाद", sees the medicines, downloads a bilingual PDF (server/app/pdf.py)
 ```
 
-One container: FastAPI serves `/api` and the built React app at `/`. SQLite database in `./var/`.
+Two containers: the app (FastAPI serves `/api` and the built React app at `/`) and PostgreSQL (`db`, data in the `pgdata` Docker volume). Without Docker the app uses a SQLite file in `./var/` instead.
 
 ---
 
@@ -171,7 +178,11 @@ cp .env.example .env
 | `SARVAM_TTS_MODEL` | `bulbul:v3` | Sarvam text-to-speech model |
 | `SARVAM_TTS_SPEAKER` | `shubh` | Sarvam TTS voice — `shubh` (male) or `ishita` (female) |
 | `DEMO_DOCTOR` | `1` | Creates the demo doctor account. Set `0` for a real deployment |
-| `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | SQLite path (created automatically; older databases are upgraded on start) |
+| `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | Database. Empty means the default. Docker Compose builds it for its PostgreSQL service from `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`. Any `postgresql+psycopg://user:password@host:5432/name?sslmode=require` works (`postgres://` and `postgresql://` are accepted too). Older databases are upgraded on start |
+| `APP_ENV` | `development` | `production` on the live server: `SECRET_KEY` becomes required and sign-up refuses to run without working email |
+| `SECRET_KEY` | _(made once, saved in `var/secret_key`)_ | Signs the sign-up codes. Required in production: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURITY`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | empty (port 587, `starttls`) | Email for the doctor sign-up code. With `SMTP_HOST` empty, codes are printed in the server log (development only) |
+| `POSTGRES_PASSWORD` | `lakshan` | Password of the Docker PostgreSQL service (not published to your machine; change it on a shared server) |
 
 ### With and without a key
 
@@ -214,7 +225,14 @@ pytest
 python server/scripts/seed_demo.py
 ```
 
-Creates four patients waiting for the doctor (one Hindi, one Haryanvi, one Punjabi, one Marathi) so the dashboard is not empty when you record the demo video on `/demo`.
+Creates four patients waiting for the doctor (one Hindi, one Haryanvi, one Punjabi, one Marathi) so the dashboard is not empty when you record the demo video on `/demo`. In Docker: `docker compose exec app python scripts/seed_demo.py`.
+
+### Clear test data, close a visit, change database
+
+- **Close a visit without a prescription:** on a patient's screen the doctor presses **Close visit** (twice, to confirm). The visit leaves the queue and the patient sees that the doctor has seen their message.
+- **Clear all test visits:** `python server/scripts/clear_test_data.py` shows what would go; add `--yes` to delete. Doctor accounts stay. With SQLite it copies the database file first; in Docker use `docker compose exec app python scripts/clear_test_data.py --yes`.
+- **Move from SQLite to the Docker PostgreSQL:** the Postgres database starts empty. To keep your doctor account: `docker compose exec app python scripts/import_doctors_from_sqlite.py var/db.sqlite3` (the `./var` folder is mounted into the container).
+- **Run the tests on PostgreSQL** instead of in-memory SQLite: start a throwaway database, then `TEST_DATABASE_URL=<url> DATABASE_URL=<same url> pytest` (it drops and recreates the tables, so never point it at real data).
 
 ---
 
@@ -260,14 +278,15 @@ lakshan-setu/
 │   │   ├── routers/      # auth, sessions, doctor, speech, rx, eval
 │   │   ├── pdf.py        # bilingual prescription slip (fpdf2 + HarfBuzz)
 │   │   └── assets/fonts/ # Mukta, Tiro Devanagari Hindi, Noto Sans Gurmukhi (SIL OFL)
-│   └── scripts/          # translate_templates.py, run_eval.py, import_dataset.py, import_pa_dataset.py, seed_demo.py
+│   └── scripts/          # translate_templates.py, run_eval.py, import_dataset.py, import_pa_dataset.py, seed_demo.py,
+│                         # clear_test_data.py, import_doctors_from_sqlite.py, smoke_sarvam.py, check_homepage_examples.py
 ├── web/src/
 │   ├── content/site.ts   # homepage text, founders, demo video id
 │   ├── i18n/             # patient strings: hi.ts, pa.ts, useT()
 │   ├── pages/            # Home, patient/*, doctor/*, Demo, Eval
 │   ├── components/       # patient/*, doctor/* (AskPanel, PrescribePanel), …
 │   └── lib/voice/        # wavRecorder, stt, speak, useVoice, useDictation, useSpeaker (all Sarvam via /api)
-├── var/                  # SQLite DB and eval results (git-ignored)
+├── var/                  # eval results, and the SQLite DB when running without Docker (git-ignored)
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example

@@ -1,4 +1,4 @@
-import { useLanguage, useT } from "@/i18n";
+import { En, useEn, useLanguage, useT } from "@/i18n";
 import type { MatchResult } from "@/lib/types";
 
 export interface TranscriptLine {
@@ -37,6 +37,7 @@ export function LiveTranscript({
   processing?: boolean;
 }) {
   const t = useT();
+  const en = useEn();
   const { htmlLang } = useLanguage();
   return (
     <div
@@ -49,9 +50,19 @@ export function LiveTranscript({
           <HighlightedLine line={line} />
         </p>
       ))}
-      {interimText && <p className="text-ink-faint">{interimText}</p>}
+      {interimText && (
+        <p className="text-ink-faint">
+          {interimText}
+          <En size="sm">{en.record.understanding}</En>
+        </p>
+      )}
       {lines.length === 0 && !interimText && <p className="text-[22px] text-ink-faint">{t.record.transcriptPlaceholder}</p>}
-      {processing && <span className="text-[16px] text-ink-muted">{t.record.understanding}</span>}
+      {processing && (
+        <span className="text-[16px] text-ink-muted">
+          {t.record.understanding}
+          <En size="sm">{en.record.understanding}</En>
+        </span>
+      )}
     </div>
   );
 }

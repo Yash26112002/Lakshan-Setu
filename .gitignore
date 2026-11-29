@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 var/
 __pycache__/
 *.pyc
@@ -15,4 +17,3 @@ web/dist/
 .claude/
 .agents/
 .vscode/
-.env.local

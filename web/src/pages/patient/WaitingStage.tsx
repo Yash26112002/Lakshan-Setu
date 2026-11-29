@@ -2,12 +2,13 @@ import { useState } from "react";
 import { MessageSquarePlus, Stethoscope } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
-import { useLanguage, useT } from "@/i18n";
+import { En, useEn, useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { PatientState, TurnResult } from "@/lib/types";
 
 export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefresh: () => void }) {
   const t = useT();
+  const en = useEn();
   const { htmlLang } = useLanguage();
   const [adding, setAdding] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
@@ -18,6 +19,11 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
     : state.queue_ahead > 0
       ? t.waiting.ahead(state.queue_ahead)
       : t.waiting.next;
+  const titleEn = reading
+    ? en.waiting.reading
+    : state.queue_ahead > 0
+      ? en.waiting.ahead(state.queue_ahead)
+      : en.waiting.next;
 
   const addMore = async (text: string, source: string) => {
     await api.post<TurnResult>(`/sessions/${state.id}/utterances`, { text, source });
@@ -43,6 +49,7 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
 
           <h1 lang={htmlLang} className="mt-6 font-display text-[34px] leading-tight text-ink sm:text-[40px]" aria-live="polite">
             {title}
+            <En className="font-sans">{titleEn}</En>
           </h1>
           {reading && state.doctor && (
             <p className="mt-3 inline-flex items-center gap-2.5 text-[18px] text-ink-muted">
@@ -55,11 +62,15 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
           )}
           <p lang={htmlLang} className="mt-4 max-w-[32rem] text-[20px] leading-relaxed text-ink-muted">
             {t.waiting.body}
+            <En>{en.waiting.body}</En>
           </p>
         </div>
 
         <div className="flex items-center justify-center gap-3 border-t border-dashed border-line bg-canvas py-4">
-          <span lang={htmlLang} className="text-[17px] text-ink-muted">{t.waiting.yourNumber}</span>
+          <span className="text-center text-[17px] text-ink-muted">
+            <span lang={htmlLang}>{t.waiting.yourNumber}</span>
+            <En size="sm" className="mt-0">{en.waiting.yourNumber}</En>
+          </span>
           <span className="tabular text-[32px] font-bold leading-none text-ink">#{state.token_no}</span>
         </div>
       </section>
@@ -68,6 +79,7 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
         <section className="rounded-[22px] border border-line bg-paper px-6 py-5">
           <h2 lang={htmlLang} className="text-[17px] font-semibold text-ink-muted">
             {t.waiting.toldDoctor}
+            <En className="font-normal">{en.waiting.toldDoctor}</En>
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {state.symptoms.map((s, i) => (
@@ -90,6 +102,7 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
           <VoiceAnswer
             autoStart
             label={t.waiting.addMorePrompt}
+            labelEn={en.waiting.addMorePrompt}
             onSubmit={(text, source) => void addMore(text, source)}
           />
         ) : (
@@ -98,8 +111,11 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
             onClick={() => setAdding(true)}
             className="flex w-full items-center justify-center gap-3 rounded-xl py-2 text-[20px] font-semibold text-stamp hover:bg-stamp-soft/50"
           >
-            <MessageSquarePlus className="h-6 w-6" aria-hidden="true" />
-            <span lang={htmlLang}>{t.waiting.addMore}</span>
+            <MessageSquarePlus className="h-6 w-6 shrink-0" aria-hidden="true" />
+            <span className="text-left leading-tight">
+              <span lang={htmlLang}>{t.waiting.addMore}</span>
+              <En size="sm">{en.waiting.addMore}</En>
+            </span>
           </button>
         )}
       </section>

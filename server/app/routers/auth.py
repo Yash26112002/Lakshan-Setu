@@ -1,9 +1,21 @@
-"""Doctor sign-up, sign-in, profile and sign-out."""
+"""Doctor sign-up (with an emailed code), sign-in, profile and sign-out.
+
+Sign-up is three calls: /signup/start (details; we email a 6-digit code), /signup/verify (the code; the account
+is created and signed in), /signup/resend (a new code). The old one-step /signup answers 410.
+Errors are {"detail": "..."}; code errors may add attempts_left, rate-limit errors add retry_after.
+"""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+import json
+import uuid
+from datetime import timedelta
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session as DbSession, select
 
+from .. import email_codes as ec
 from ..auth import (
     DEMO_DOCTOR_EMAIL,
     DEMO_DOCTOR_PASSWORD,
@@ -15,16 +27,23 @@ from ..auth import (
 )
 from ..config import get_settings
 from ..db import get_session
-from ..models import AuthToken, Doctor
+from ..models import AuthToken, Doctor, EmailCode
 from ..schemas import (
     AuthResponse,
     DoctorLoginRequest,
     DoctorOut,
-    DoctorSignupRequest,
     HealthResponse,
+    SignupResendRequest,
+    SignupResendResponse,
+    SignupStartRequest,
+    SignupStartResponse,
+    SignupVerifyRequest,
 )
 
 router = APIRouter()
+
+PURPOSE = "signup"
+WRONG_CODE = "That code is not right. Check the email and try again."
 
 
 def doctor_out(d: Doctor) -> DoctorOut:
@@ -38,26 +57,178 @@ def doctor_out(d: Doctor) -> DoctorOut:
     )
 
 
-@router.post("/auth/doctor/signup", response_model=AuthResponse, status_code=201)
-def signup(body: DoctorSignupRequest, db: DbSession = Depends(get_session)) -> AuthResponse:
-    email = body.email.strip().lower()
-    if db.exec(select(Doctor).where(Doctor.email == email)).first():
-        raise HTTPException(status_code=409, detail="An account with this email already exists. Sign in instead.")
+def _problem(status: int, detail: str, **extra: object) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"detail": detail, **extra})
+
+
+def _require_email_ready() -> None:
+    if get_settings().is_production and not get_settings().email_enabled:
+        raise HTTPException(status_code=503, detail="Sign-up is not available yet. Email is not set up.")
+
+
+def _client_ip(request: Request) -> str:
+    # Behind a reverse proxy this is the proxy unless uvicorn runs with --proxy-headers (see docs/DECISIONS.md).
+    return (request.client.host if request.client else "")[:45]
+
+
+def _too_many(detail: str, retry_after: int) -> JSONResponse:
+    return _problem(429, detail, retry_after=retry_after)
+
+
+@router.post("/auth/doctor/signup", include_in_schema=False)
+def signup_gone() -> None:
+    raise HTTPException(status_code=410, detail="Sign-up now needs an email code. Update the app.")
+
+
+@router.post("/auth/doctor/signup/start", response_model=SignupStartResponse, status_code=202)
+async def signup_start(
+    body: SignupStartRequest, request: Request, db: DbSession = Depends(get_session)
+) -> SignupStartResponse | JSONResponse:
+    _require_email_ready()
     name = body.name.strip()
+    if not 2 <= len(name) <= 80:
+        raise HTTPException(status_code=422, detail="Name must be 2 to 80 characters.")
+    email = ec.normalise_email(body.email)
+
+    ip = _client_ip(request)
+    wait = ec.ip_limit_retry_after(ip)
+    if wait is None:
+        wait = ec.email_limit_retry_after(db, email)
+    if wait is not None:
+        return _too_many("Too many codes for this email. Try again later.", wait)
+
+    ec.delete_old_codes(db)
+
+    existing = db.exec(select(Doctor).where(Doctor.email == email)).first() is not None
+    # Hash the password in both cases so the two answers take about the same time.
+    password_hash = hash_password(body.password)
     if not name.lower().startswith("dr"):
         name = f"Dr. {name}"
-    doctor = Doctor(
-        name=name,
+    payload = {} if existing else {
+        "name": name,
+        "specialty": body.specialty.strip() or "General Physician",
+        "clinic": body.clinic.strip(),
+        "reg_no": body.reg_no.strip(),
+        "password_hash": password_hash,
+    }
+
+    challenge_id = str(uuid.uuid4())
+    code = ec.make_code()
+    sent_at = ec.now()
+    row = EmailCode(
+        id=challenge_id,
+        purpose=PURPOSE,
         email=email,
-        password_hash=hash_password(body.password),
-        specialty=body.specialty.strip() or "General Physician",
-        clinic=body.clinic.strip(),
-        reg_no=body.reg_no.strip(),
+        code_hash=ec.hash_code(challenge_id, code),
+        payload_json=json.dumps(payload),
+        existing_account=existing,
+        attempts=0,
+        send_count=1,
+        last_sent_at=sent_at,
+        expires_at=sent_at + ec.CODE_LIFETIME,
+        ip=ip,
+        created_at=sent_at,
     )
-    db.add(doctor)
+    db.add(row)
     db.commit()
+    try:
+        await ec.send_code_email(email, code, existing)
+    except ec.EmailSendError:
+        db.delete(row)
+        db.commit()
+        return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
+
+    # The same answer whether or not the address already has an account.
+    return SignupStartResponse(
+        challenge_id=challenge_id,
+        email_masked=ec.mask_email(email),
+        expires_in=int(ec.CODE_LIFETIME.total_seconds()),
+        resend_in=ec.RESEND_AFTER,
+    )
+
+
+@router.post("/auth/doctor/signup/verify", response_model=AuthResponse, status_code=201)
+def signup_verify(body: SignupVerifyRequest, db: DbSession = Depends(get_session)) -> AuthResponse | JSONResponse:
+    _require_email_ready()
+    code = "".join(body.code.split())
+    row = db.get(EmailCode, body.challenge_id)
+    if not row or row.purpose != PURPOSE or row.consumed_at is not None or row.existing_account:
+        return _problem(400, WRONG_CODE)
+    if ec.aware(row.expires_at) <= ec.now():
+        return _problem(410, "This code has expired. Send a new one.")
+    if row.attempts >= ec.MAX_WRONG_GUESSES:
+        return _problem(429, "Too many wrong codes. Send a new one.")
+    if len(code) != 6 or not code.isdigit() or not ec.code_matches(row.id, code, row.code_hash):
+        row.attempts += 1
+        db.add(row)
+        db.commit()
+        return _problem(400, WRONG_CODE, attempts_left=max(0, ec.MAX_WRONG_GUESSES - row.attempts))
+
+    # Right code: use it up and create the doctor in one transaction.
+    taken = _problem(409, "This email already has an account. Sign in instead.")
+    if db.exec(select(Doctor).where(Doctor.email == row.email)).first():
+        row.consumed_at = ec.now()
+        db.add(row)
+        db.commit()
+        return taken
+    data = json.loads(row.payload_json)
+    doctor = Doctor(
+        name=data["name"],
+        email=row.email,
+        password_hash=data["password_hash"],
+        specialty=data.get("specialty", "General Physician"),
+        clinic=data.get("clinic", ""),
+        reg_no=data.get("reg_no", ""),
+    )
+    row.consumed_at = ec.now()
+    db.add(row)
+    db.add(doctor)
+    try:
+        db.commit()
+    except IntegrityError:  # someone signed up with this email between the check and the commit
+        db.rollback()
+        return taken
     db.refresh(doctor)
     return AuthResponse(token=issue_token(db, doctor), doctor=doctor_out(doctor))
+
+
+@router.post("/auth/doctor/signup/resend", response_model=SignupResendResponse, status_code=202)
+async def signup_resend(
+    body: SignupResendRequest, request: Request, db: DbSession = Depends(get_session)
+) -> SignupResendResponse | JSONResponse:
+    _require_email_ready()
+    row = db.get(EmailCode, body.challenge_id)
+    if not row or row.purpose != PURPOSE or row.consumed_at is not None:
+        return _problem(400, "That sign-up was not found. Start again.")
+
+    wait = ec.ip_limit_retry_after(_client_ip(request))
+    if wait is not None:
+        return _too_many("Too many codes requested. Try again later.", wait)
+
+    since = int((ec.now() - ec.aware(row.last_sent_at)).total_seconds())
+    if since < ec.RESEND_AFTER:
+        return _too_many("Wait a moment before asking for another code.", ec.RESEND_AFTER - since)
+    if row.send_count >= ec.MAX_SENDS_PER_CHALLENGE:
+        left = int((ec.aware(row.created_at) + ec.WINDOW - ec.now()).total_seconds())
+        return _too_many("Too many codes sent for this sign-up. Start again later.", max(60, left))
+    wait = ec.email_limit_retry_after(db, row.email)
+    if wait is not None:
+        return _too_many("Too many codes for this email. Try again later.", wait)
+
+    code = ec.make_code()
+    try:
+        await ec.send_code_email(row.email, code, row.existing_account)
+    except ec.EmailSendError:
+        return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
+    sent_at = ec.now()
+    row.code_hash = ec.hash_code(row.id, code)
+    row.attempts = 0
+    row.expires_at = sent_at + ec.CODE_LIFETIME
+    row.last_sent_at = sent_at
+    row.send_count += 1
+    db.add(row)
+    db.commit()
+    return SignupResendResponse(expires_in=int(ec.CODE_LIFETIME.total_seconds()), resend_in=ec.RESEND_AFTER)
 
 
 @router.post("/auth/doctor/login", response_model=AuthResponse)

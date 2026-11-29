@@ -43,4 +43,5 @@ export function useT(): Strings {
   return stringsFor(useContext(LanguageContext).lang);
 }
 
+export { En, EnglishHelpProvider, useEn, useEnglishHelp } from "./english";
 export type { Strings };

@@ -1,16 +1,84 @@
 services:
+  # A local PostgreSQL, off by default. The app normally uses the database in DATABASE_URL (Supabase) from .env.
+  # To use this one instead:  docker compose --profile localdb up --build
+  # and put this in .env (user, password and database name as set below; the host is the service name `db`):
+  #   DATABASE_URL=postgresql+psycopg://lakshan:<POSTGRES_PASSWORD>@db:5432/lakshan
+  # The app does not wait for it, so on a first start it may restart once or twice until the database is ready.
+  db:
+    profiles: ["localdb"]
+    # (The alpine build is kept on purpose: switching an existing volume between alpine and Debian images can
+    # break text indexes.)
+    image: postgres:16-alpine
+    environment:
+      # Credentials come from .env (see .env.example). The defaults only protect a database that is not
+      # published to your machine; change POSTGRES_PASSWORD on any shared server.
+      POSTGRES_USER: ${POSTGRES_USER:-lakshan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lakshan}
+      POSTGRES_DB: ${POSTGRES_DB:-lakshan}
+    volumes:
+      # Patient visits live here. `docker compose down` keeps them; `docker compose down -v` deletes them.
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # Not published to the host: only the app talks to it. Look inside with:
+    #   docker compose exec db psql -U lakshan lakshan      (user and database as set in .env)
+    restart: unless-stopped
+
+  # For reference only: MySQL instead of PostgreSQL. The app has no MySQL-specific code, but it is not tested
+  # on MySQL and its driver is not installed. To try it: add `pymysql` to server/pyproject.toml, set the app's
+  # DATABASE_URL to mysql+pymysql://app:<password>@mysql:3306/lakshan?charset=utf8mb4, and use this service
+  # in place of `db` (including depends_on and the volume below).
+  # mysql:
+  #   image: mysql:8.4
+  #   environment:
+  #     MYSQL_DATABASE: lakshan
+  #     MYSQL_USER: app
+  #     MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+  #     MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-too}
+  #   command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+  #   volumes:
+  #     - mysqldata:/var/lib/mysql
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     interval: 3s
+  #     timeout: 3s
+  #     retries: 20
+  #   restart: unless-stopped
+
   app:
     build: .
     ports:
       - "8000:8000"
+    # DATABASE_URL (and every other secret) is read from .env when the container starts. It is not in this file,
+    # not in the image and not a build argument. With no .env at all the app still starts, on its built-in
+    # fallback (a SQLite file in ./var).
+    env_file:
+      - path: .env
+        required: false
     volumes:
-      # Persist the SQLite database between container restarts.
+      # The cached accuracy report (eval.json), and the SQLite file when DATABASE_URL is not set.
       - ./var:/app/var
     environment:
-      # All env vars are optional. Without a Sarvam key the app is typing-only.
+      # Defaults for the settings below; a value in .env wins. All optional. Without a Sarvam key the app is typing-only.
       - SARVAM_API_KEY=${SARVAM_API_KEY:-}
       - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saaras:v4}
       - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v3}
       - SARVAM_TTS_SPEAKER=${SARVAM_TTS_SPEAKER:-shubh}
       - DEMO_DOCTOR=${DEMO_DOCTOR:-1}
+      # Email for the doctor sign-up code. All optional on your own computer (codes then go to the server log).
+      - APP_ENV=${APP_ENV:-development}
+      - SECRET_KEY=${SECRET_KEY:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SECURITY=${SMTP_SECURITY:-starttls}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - EMAIL_FROM=${EMAIL_FROM:-}
     restart: unless-stopped
+
+volumes:
+  pgdata:
+  # mysqldata:

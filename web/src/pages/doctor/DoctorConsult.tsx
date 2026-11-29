@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Download, Loader2, MessageCircleQuestion, Pill, XCircle } from "lucide-react";
 import { AskPanel } from "@/components/doctor/AskPanel";
 import { DoctorShell } from "@/components/doctor/DoctorShell";
 import { LanguageBadge } from "@/components/doctor/LanguageBadge";
@@ -97,6 +97,36 @@ function SentSummary({ rx, sessionId, language, onNext }: { rx: Prescription; se
   );
 }
 
+/** Closes a visit that is not needed (a test entry, a patient who left) without a prescription.
+ *  Two taps, so it cannot be hit by accident: the first asks "Close this visit?", the second does it. */
+function CloseVisitButton({ onConfirm, busy }: { onConfirm: () => void; busy: boolean }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = window.setTimeout(() => setArmed(false), 5000);
+    return () => window.clearTimeout(t);
+  }, [armed]);
+
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <Button
+        type="button"
+        variant={armed ? "destructive" : "outline"}
+        disabled={busy}
+        onClick={() => (armed ? onConfirm() : setArmed(true))}
+      >
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <XCircle className="h-4 w-4" aria-hidden="true" />}
+        {armed ? "Yes, close it" : "Close visit"}
+      </Button>
+      {armed && (
+        <p role="status" className="max-w-[16rem] text-right text-[13px] text-ink-muted">
+          Closes this visit without a prescription. The patient sees that the doctor has seen their message.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function DoctorConsult() {
   const { sessionId = "" } = useParams<{ sessionId: string }>();
   const navigate = useNavigate();
@@ -133,6 +163,15 @@ export default function DoctorConsult() {
     const next = queue.find((e) => String(e.id) !== sessionId && e.status !== "intake");
     navigate(next ? `/doctor/${next.id}` : "/doctor");
   }, [navigate, queue, sessionId]);
+
+  const closeVisit = useMutation({
+    mutationFn: () => api.post(`/doctor/sessions/${sessionId}/close`),
+    onSuccess: () => {
+      for (const key of ["queue", "completed", "stats"]) void queryClient.invalidateQueries({ queryKey: [key] });
+      void queryClient.invalidateQueries({ queryKey: ["history", sessionId] });
+      nextPatient();
+    },
+  });
 
   // J / K move through the queue.
   const idx = queue.findIndex((e) => String(e.id) === sessionId);
@@ -217,7 +256,13 @@ export default function DoctorConsult() {
                     )}
                   </div>
                 </div>
+                {!closed && <CloseVisitButton busy={closeVisit.isPending} onConfirm={() => closeVisit.mutate()} />}
               </div>
+              {closeVisit.isError && (
+                <p role="alert" className="text-[14px] font-semibold text-alert">
+                  Could not close the visit. Try again.
+                </p>
+              )}
 
               <Card title="Chief complaint">
                 <p className="text-[24px] font-semibold leading-snug text-ink">{history.chief_complaint_en}</p>

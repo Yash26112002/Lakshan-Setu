@@ -13,6 +13,7 @@ dependencies = [
     "python-multipart>=0.0.9",
     "fpdf2>=2.8.0",
     "uharfbuzz>=0.39.0",
+    "psycopg[binary]>=3.1",   # PostgreSQL driver (Docker Compose runs Postgres; SQLite needs nothing)
 ]
 
 [project.optional-dependencies]

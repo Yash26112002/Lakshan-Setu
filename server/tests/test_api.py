@@ -1,6 +1,7 @@
 """Full end-to-end API tests with no environment variables (typing-only mode)."""
 from __future__ import annotations
 
+import os
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -8,17 +9,25 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
-from app.db import get_session
+from app.db import get_session, normalise_url
 from app.main import app
+
+
+def _test_engine():
+    """In-memory SQLite by default. Set TEST_DATABASE_URL (and DATABASE_URL to the same value) to run the
+    suite on PostgreSQL instead: docker compose up -d db, then see docs/DECISIONS.md. The tables are
+    dropped and recreated for every test, so use a throwaway database."""
+    url = os.getenv("TEST_DATABASE_URL")
+    if url:
+        engine = create_engine(normalise_url(url), pool_pre_ping=True)
+        SQLModel.metadata.drop_all(engine)
+        return engine
+    return create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 
 
 @pytest.fixture()
 def client() -> TestClient:
-    engine = create_engine(
-        "sqlite:///:memory:",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
+    engine = _test_engine()
     SQLModel.metadata.create_all(engine)
 
     def _override_session():
@@ -34,13 +43,13 @@ def client() -> TestClient:
 def test_health_and_config_without_a_key(client: TestClient) -> None:
     r_health = client.get("/api/health")
     assert r_health.status_code == 200
-    assert r_health.json() == {"ok": True}
+    assert r_health.json() == {"ok": True, "database": "ok"}
 
     cfg = client.get("/api/config").json()
     assert cfg["voice"] is False
     assert cfg["translate"] is False
     assert cfg["lexicon_size"] >= 12
-    assert set(cfg) == {"voice", "translate", "lexicon_size"}
+    assert set(cfg) == {"voice", "translate", "lexicon_size", "email", "dev_email_log"}
 
 
 def test_speech_endpoints_return_501_without_a_key(client: TestClient) -> None:
@@ -224,3 +233,18 @@ def test_a_longer_goodbye_finishes_the_visit_but_a_bus_does_not(client: TestClie
     done = client.post(f"/api/sessions/{sid}/utterances", json={"text": "बस इतना ही बताना है", "source": "typed"}).json()
     assert done["finished"] is True
     assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "waiting"
+
+
+def test_health_reports_a_database_that_does_not_answer(client: TestClient) -> None:
+    class BrokenSession:
+        def execute(self, *_a, **_k):
+            raise RuntimeError("connection to server at secret-host.example.com failed (password=hunter2)")
+
+        def close(self) -> None:
+            pass
+
+    app.dependency_overrides[get_session] = lambda: iter([BrokenSession()])
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    assert r.json() == {"ok": False, "database": "error"}  # no host, no message, nothing to leak
+    assert "secret-host" not in r.text and "hunter2" not in r.text

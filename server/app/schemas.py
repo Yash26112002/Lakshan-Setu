@@ -15,10 +15,19 @@ class ConfigResponse(BaseModel):
     voice: bool        # a Sarvam key is set: speech and translation work
     lexicon_size: int
     translate: bool = False   # doctor free text can be written in English and translated
+    email: bool = False       # SMTP is set up: sign-up codes are emailed
+    dev_email_log: bool = False  # no SMTP and not production: codes are printed in the server log instead
 
 
 class HealthResponse(BaseModel):
     ok: bool = True
+
+
+class HealthStatus(BaseModel):
+    """GET /api/health: is the server up, and does the database answer. No details on purpose."""
+
+    ok: bool = True
+    database: str = "ok"  # "ok" or "error"
 
 
 # ── Sessions ──────────────────────────────────────────────────────────────────
@@ -69,13 +78,36 @@ class TurnResult(BaseModel):
 
 # ── Doctor accounts ───────────────────────────────────────────────────────────
 
-class DoctorSignupRequest(BaseModel):
-    name: str = Field(min_length=2, max_length=80)
-    email: str = Field(min_length=5, max_length=120, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-    password: str = Field(min_length=6, max_length=128)
-    specialty: str = ""
-    clinic: str = ""
-    reg_no: str = ""
+class SignupStartRequest(BaseModel):
+    """Step 1 of doctor sign-up: the details. Nothing is created until the emailed code is entered."""
+
+    name: str = Field(max_length=80)
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=8, max_length=128)
+    specialty: str = Field(default="", max_length=120)
+    clinic: str = Field(default="", max_length=200)
+    reg_no: str = Field(default="", max_length=60)
+
+
+class SignupStartResponse(BaseModel):
+    challenge_id: str
+    email_masked: str
+    expires_in: int
+    resend_in: int
+
+
+class SignupVerifyRequest(BaseModel):
+    challenge_id: str = Field(max_length=64)
+    code: str = Field(max_length=32)
+
+
+class SignupResendRequest(BaseModel):
+    challenge_id: str = Field(max_length=64)
+
+
+class SignupResendResponse(BaseModel):
+    expires_in: int
+    resend_in: int
 
 
 class DoctorLoginRequest(BaseModel):

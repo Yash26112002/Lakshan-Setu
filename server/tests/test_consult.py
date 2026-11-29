@@ -19,21 +19,18 @@ def test_patient_signup_requires_name_and_age(client: TestClient) -> None:
     assert client.post("/api/sessions", json={"name": "राम", "age": 30}).status_code == 201
 
 
-def test_doctor_signup_and_login(client: TestClient) -> None:
-    r = client.post(
-        "/api/auth/doctor/signup",
-        json={"name": "Anil Kumar", "email": "anil@example.com", "password": "secret12", "clinic": "PHC Jind"},
-    )
-    assert r.status_code == 201, r.text
-    assert r.json()["doctor"]["name"] == "Dr. Anil Kumar"
-    dup = client.post(
-        "/api/auth/doctor/signup",
-        json={"name": "Anil", "email": "anil@example.com", "password": "secret12"},
-    )
-    assert dup.status_code == 409
+def test_doctor_signup_and_login(client: TestClient, sent_emails) -> None:
+    from tests.test_email_signup import START, signup_with_code
+
+    out = signup_with_code(client, sent_emails, "anil@example.com")
+    assert out["doctor"]["name"] == "Dr. Anil Kumar"
+    # The same email cannot be used again: the start call looks normal but no code is sent for it.
+    n = len(sent_emails)
+    dup = client.post(START, json={"name": "Anil", "email": "anil@example.com", "password": "secret-pass-1"})
+    assert dup.status_code == 202 and sent_emails[n].existing_account
     bad = client.post("/api/auth/doctor/login", json={"email": "anil@example.com", "password": "wrong"})
     assert bad.status_code == 401
-    ok = client.post("/api/auth/doctor/login", json={"email": "ANIL@example.com", "password": "secret12"})
+    ok = client.post("/api/auth/doctor/login", json={"email": "ANIL@example.com", "password": "secret-pass-1"})
     me = client.get("/api/auth/doctor/me", headers={"Authorization": f"Bearer {ok.json()['token']}"})
     assert me.json()["clinic"] == "PHC Jind"
 
@@ -496,3 +493,35 @@ def test_marathi_yes_no_and_custom_question_without_a_key(client: TestClient) ->
     assert state["status"] == "in_consult"
     hist = client.get(f"/api/doctor/sessions/{sid}", headers=doc).json()
     assert hist["questions"][0]["answer_text"] == "नाही" and hist["questions"][0]["answer_en"] == "No"
+
+
+def test_doctor_can_close_a_visit_without_a_prescription(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _new_patient(client, name="test")
+    client.post(f"/api/sessions/{sid}/finish")
+    assert any(e["id"] == sid for e in client.get("/api/doctor/queue", headers=doc).json())
+
+    assert client.post(f"/api/doctor/sessions/{sid}/close").status_code == 401  # doctors only
+    r = client.post(f"/api/doctor/sessions/{sid}/close", headers=doc)
+    assert r.status_code == 200, r.text
+
+    # Leaves the queue, shows under "completed", and the patient's screen says the visit is closed.
+    assert all(e["id"] != sid for e in client.get("/api/doctor/queue", headers=doc).json())
+    assert any(e["id"] == sid for e in client.get("/api/doctor/completed", headers=doc).json())
+    assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "seen"
+    # It does not count as a prescription sent today.
+    assert client.get("/api/doctor/stats", headers=doc).json()["done_today"] == 0
+    # Closing twice, or asking a question on a closed visit, is refused.
+    assert client.post(f"/api/doctor/sessions/{sid}/close", headers=doc).status_code == 409
+    assert client.post(f"/api/doctor/sessions/{sid}/questions", json={"template_id": "fever"}, headers=doc).status_code == 409
+
+
+def test_a_visit_with_a_prescription_cannot_be_closed_again(client: TestClient) -> None:
+    doc = _doctor_headers(client)
+    sid = _new_patient(client)
+    client.post(f"/api/sessions/{sid}/finish")
+    item = {"medicine": "Paracetamol", "strength": "500 mg", "dose_count": "1", "form": "tablet", "frequency": "1-0-1",
+            "timing": "after_food", "duration_days": 3, "duration_weeks": None}
+    assert client.post(f"/api/sessions/{sid}/rx/approve", json={"items": [item]}, headers=doc).status_code == 200
+    assert client.post(f"/api/doctor/sessions/{sid}/close", headers=doc).status_code == 409
+    assert client.get(f"/api/sessions/{sid}/state").json()["status"] == "done"

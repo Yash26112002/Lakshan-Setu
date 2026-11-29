@@ -15,7 +15,7 @@ import {
 import { Avatar } from "@/components/Avatar";
 import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
 import { Button } from "@/components/ui/button";
-import { htmlLangFor, useLanguage, useT } from "@/i18n";
+import { En, htmlLangFor, useEn, useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
 import type { ConsultQuestion, PatientLang, PatientState, QuestionOption } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -58,6 +58,7 @@ export function QuestionStage({
   onAnswered: () => void;
 }) {
   const t = useT();
+  const en = useEn();
   const { lang, htmlLang } = useLanguage();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -109,7 +110,10 @@ export function QuestionStage({
       <div className="flex items-center justify-between gap-4 bg-marigold-soft px-7 py-4">
         <p className="inline-flex items-center gap-3 text-[18px] font-semibold text-ink">
           <Avatar name={doctorName} className="h-10 w-10 text-[14px]" />
-          <span lang={htmlLang}>{t.question.header(doctorName)}</span>
+          <span>
+            <span lang={htmlLang} className="block leading-tight">{t.question.header(doctorName)}</span>
+            <En size="sm" className="mt-0 font-medium text-ink-muted">{en.question.header(doctorName)}</En>
+          </span>
         </p>
         <Button variant="outline" onClick={() => void speaker.say(text, spokenLang)}>
           <Volume2 className="h-5 w-5" aria-hidden="true" />
@@ -120,13 +124,18 @@ export function QuestionStage({
       <div className="flex flex-col gap-8 px-7 pb-9 pt-7">
         <h1 lang={htmlLangFor(spokenLang)} className="font-display text-[36px] leading-snug text-ink sm:text-[44px]">
           {text}
+          {/* The doctor's own words, exactly as written in the doctor's screen. */}
+          <En className="font-sans text-[18px]">{question.text_en}</En>
         </h1>
 
         <div>
           {busy ? (
             <p className="flex items-center justify-center gap-3 text-[20px] text-ink-muted">
               <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
-              <span lang={htmlLang}>{t.question.sending}</span>
+              <span className="text-center">
+                <span lang={htmlLang}>{t.question.sending}</span>
+                <En size="sm">{en.question.sending}</En>
+              </span>
             </p>
           ) : (
             <div className="flex flex-col gap-8">
@@ -146,7 +155,10 @@ export function QuestionStage({
                         className="flex min-h-[88px] items-center justify-center gap-3 rounded-2xl border-2 border-line bg-paper px-5 py-4 text-[28px] font-semibold text-ink transition-colors hover:border-stamp/40 hover:bg-stamp-soft/40 active:border-stamp active:bg-stamp-soft"
                       >
                         {Icon && <Icon className="h-8 w-8 shrink-0 text-stamp" aria-hidden="true" />}
-                        <span lang={htmlLangFor(optionLang)}>{optionLabel(o, optionLang)}</span>
+                        <span className="flex flex-col items-start leading-tight">
+                          <span lang={htmlLangFor(optionLang)}>{optionLabel(o, optionLang)}</span>
+                          {o.label_en && <En size="sm" className="mt-0.5 font-medium">{o.label_en}</En>}
+                        </span>
                       </button>
                     );
                   })}
@@ -157,11 +169,17 @@ export function QuestionStage({
                 big={options.length === 0}
                 autoStart={readyToListen}
                 label={options.length > 0 ? t.question.orSpeak : t.question.answerLabel}
+                labelEn={options.length > 0 ? en.question.orSpeak : en.question.answerLabel}
                 onSubmit={(answer, source) => void send({ text: answer, source })}
               />
             </div>
           )}
-          {error && <p className="mt-3 text-center text-[18px] font-semibold text-alert">{error}</p>}
+          {error && (
+            <p className="mt-3 text-center text-[18px] font-semibold text-alert">
+              {error}
+              <En className="font-normal text-alert">{en.question.sendError}</En>
+            </p>
+          )}
         </div>
       </div>
     </section>

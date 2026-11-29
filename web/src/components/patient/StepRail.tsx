@@ -1,18 +1,19 @@
 import { Check } from "lucide-react";
-import { useT } from "@/i18n";
+import { En, useEn, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 /** Where the patient is in the visit. Four real stages, so numbers are earned. */
 export function StepRail({ current }: { current: number }) {
   const t = useT();
   const STEPS = t.app.steps;
+  const en = useEn();
   return (
-    <ol className="flex items-center gap-1.5 sm:gap-3" aria-label={t.app.stepsLabel}>
+    <ol className="flex items-center gap-1.5 lg:gap-3" aria-label={t.app.stepsLabel}>
       {STEPS.map((label, i) => {
         const done = i < current;
         const active = i === current;
         return (
-          <li key={label} className="flex items-center gap-1.5 sm:gap-3">
+          <li key={label} className={cn("flex items-center gap-1.5 lg:gap-3", !active && "hidden sm:flex")}>
             <span
               aria-current={active ? "step" : undefined}
               className={cn(
@@ -28,9 +29,16 @@ export function StepRail({ current }: { current: number }) {
               >
                 {done ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}
               </span>
-              <span className={cn(!active && "hidden sm:inline")}>{label}</span>
+              <span className={cn("leading-tight", !active && "hidden lg:inline")}>
+                {label}
+                {active && (
+                  <En onDark className="mt-0 text-[11px] font-medium">
+                    {en.app.steps[i]}
+                  </En>
+                )}
+              </span>
             </span>
-            {i < STEPS.length - 1 && <span aria-hidden="true" className="h-px w-4 bg-line sm:w-8" />}
+            {i < STEPS.length - 1 && <span aria-hidden="true" className="hidden h-px w-4 bg-line sm:block lg:w-8" />}
           </li>
         );
       })}
