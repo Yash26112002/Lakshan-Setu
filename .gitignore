@@ -17,3 +17,5 @@ web/dist/
 .claude/
 .agents/
 .vscode/
+web/tsconfig.tsbuildinfo
+server/uv.lock
