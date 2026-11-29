@@ -47,7 +47,7 @@ class Settings(BaseModel):
 
     # New patient visits one IP address may start per hour. Generous on purpose: all of a clinic's kiosks usually
     # share one address, and a busy OPD starts a visit every minute or two.
-    max_new_visits_per_hour: int = 120
+    max_new_visits_per_hour: int = 40
 
     # "production" turns on the strict rules: SECRET_KEY is required and sign-up needs working email.
     app_env: str = "development"
