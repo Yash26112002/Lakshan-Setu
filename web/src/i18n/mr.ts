@@ -103,6 +103,11 @@ export const mr: Strings = {
     adviceTitle: "डॉक्टरांचा सल्ला", // TODO verify
     download: "औषधांची चिठ्ठी डाउनलोड करा (PDF)", // TODO verify
     showChemist: "ही चिठ्ठी केमिस्ट आणि घरच्यांना दाखवू शकता.", // TODO verify
+    askDownload: "तुम्हाला औषधांची चिठ्ठी डाउनलोड करायची आहे का?", // TODO verify
+    yesNoLabel: "होय किंवा नाही म्हणा", // TODO verify
+    downloadStarted: "ठीक आहे. चिठ्ठी डाउनलोड होत आहे.", // TODO verify
+    downloadSkipped: "ठीक आहे. हवे तेव्हा खालचे हिरवे बटण दाबा.", // TODO verify
+    askAgain: "समजले नाही. होय किंवा नाही म्हणा.", // TODO verify
     goHome: "मुख्य पानावर जा", // TODO verify
     newPatient: "नवीन रुग्ण सुरू करा", // TODO verify
     closedThanks: (name: string): string => `धन्यवाद ${name}. डॉक्टरांनी तुमची माहिती पाहिली आहे.`, // TODO verify

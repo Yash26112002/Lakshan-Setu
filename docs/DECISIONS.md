@@ -210,3 +210,11 @@ Marathi is a live language: patients can pick it, speak and type, answer questio
 - **Fallback.** Unchanged: with no `DATABASE_URL` (or an empty one) the app uses the SQLite file in `./var`. The local PostgreSQL service is now behind the `localdb` profile.
 - **Tests never touch it.** `tests/conftest.py` sets `DATABASE_URL` to in-memory SQLite (or `TEST_DATABASE_URL`) before the app is imported, whatever `.env` or the shell say, and stops the run if the test URL contains `supabase.co` or `supabase.com`.
 
+## Kiosk asks "download the slip?" out loud
+
+- On the done screen, after the thank-you and the "tap the green button" line, the kiosk asks (in the patient's language) whether they want the slip and opens the microphone. A yes presses the same download button the patient could tap (`<a download>`), and the kiosk says it is downloading. A no says the button is below. Anything else is asked once more ("say yes or no"), then left alone. Tapping the button yourself ends the question.
+- Typing works too (the panel has the usual "type instead" box).
+- It only runs when voice works (a Sarvam key). On a typing-only server nothing is asked and the button is there as before.
+- `web/src/lib/yesNo.ts` decides yes / no / unclear: whole words after folding spelling variants, "no" wins over "yes" ("नहीं चाहिए"), Hindi words are accepted from Punjabi and Marathi speakers, English "yes/ok/sure" from everyone. The Punjabi and Marathi word lists and the five new lines are AI-written and need a native speaker (TODO verify).
+- Browsers allow a download started by script from the same site, but Safari can ask for a tap first; the green button is always there.
+

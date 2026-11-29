@@ -102,6 +102,12 @@ export const hi = {
     adviceTitle: "डॉक्टर साहब की सलाह",
     download: "दवाई की पर्ची डाउनलोड करें (PDF)",
     showChemist: "यह पर्ची केमिस्ट और घरवालों को दिखा सकते हैं।",
+    // The kiosk asks, out loud, whether to download the slip, and listens for "हाँ" or "नहीं".
+    askDownload: "क्या आप दवाई की पर्ची डाउनलोड करना चाहते हैं?",
+    yesNoLabel: "हाँ या नहीं बोलिए",
+    downloadStarted: "ठीक है। पर्ची डाउनलोड हो रही है।",
+    downloadSkipped: "ठीक है। जब चाहें, नीचे का हरा बटन दबाइए।",
+    askAgain: "समझ नहीं आया। हाँ या नहीं बोलिए।",
     goHome: "होम पेज पर जाएँ",
     newPatient: "नया मरीज़ शुरू करें",
     closedThanks: (name: string): string => `धन्यवाद ${name} जी। डॉक्टर साहब ने आपकी बात देख ली है।`,

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarClock, CheckCircle2, Download, Home, Moon, RotateCcw, Sun, Sunrise, Volume2 } from "lucide-react";
+import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
 import { Button } from "@/components/ui/button";
 import { En, useEn, useLanguage, useT } from "@/i18n";
 import type { PatientState, Prescription, RxLine } from "@/lib/types";
+import { useConfig } from "@/lib/useConfig";
+import { answerKind } from "@/lib/yesNo";
 import { cn } from "@/lib/utils";
 import { adviceText, durationText, englishLine, explainText, followUpEnglish, followUpText, rxLang, timingText } from "@/lib/rxText";
 import type { Speaker } from "./PatientApp";
@@ -95,9 +98,18 @@ export function DoneStage({
   const rl = rxLang(lang);
   const [highlightDownload, setHighlightDownload] = useState(false);
   const downloadRef = useRef<HTMLAnchorElement>(null);
+  const askRef = useRef<HTMLElement>(null);
   const name = state.name ?? "";
 
-  // Thank the patient, then point at the download button (once per visit).
+  // "Do you want to download the slip?" is asked out loud, so it needs working voice.
+  const { data: config } = useConfig();
+  const voiceOn = useRef(false);
+  voiceOn.current = !!config?.voice;
+  // idle: not asked (yet). asking: listening for the answer. yes / no: answered.
+  const [ask, setAsk] = useState<"idle" | "asking" | "yes" | "no">("idle");
+  const [attempt, setAttempt] = useState(0);
+
+  // Thank the patient, point at the download button, then ask whether they want it (once per visit).
   const spoken = useRef(false);
   useEffect(() => {
     if (spoken.current) return;
@@ -107,9 +119,40 @@ export function DoneStage({
       setHighlightDownload(true);
       downloadRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       await speaker.say(t.done.pointDownload);
+      if (voiceOn.current) {
+        await speaker.say(t.done.askDownload);
+        setAsk("asking");
+      }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (ask === "asking") askRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [ask]);
+
+  /** The patient answered the download question, by voice or by typing. A yes presses the download button. */
+  const onDownloadAnswer = (text: string) => {
+    const kind = answerKind(text, lang);
+    if (kind === "yes") {
+      setAsk("yes");
+      downloadRef.current?.click(); // the same anchor the patient could tap
+      void speaker.say(t.done.downloadStarted);
+    } else if (kind === "no") {
+      setAsk("no");
+      void speaker.say(t.done.downloadSkipped);
+    } else if (attempt === 0) {
+      // Not a yes or a no: ask once more, then leave the button for them.
+      setAttempt(1);
+      setAsk("idle");
+      void (async () => {
+        await speaker.say(t.done.askAgain);
+        setAsk("asking");
+      })();
+    } else {
+      setAsk("no");
+    }
+  };
 
   const readAll = () => {
     const parts = [
@@ -188,10 +231,37 @@ export function DoneStage({
         </section>
       )}
 
+      {ask !== "idle" && (
+        <section
+          ref={askRef}
+          aria-label={t.done.askDownload}
+          className="rounded-[22px] border-2 border-marigold bg-marigold-soft px-6 py-5"
+        >
+          <p lang={htmlLang} className="text-[22px] font-semibold leading-snug text-ink" aria-live="polite">
+            {ask === "yes" ? t.done.downloadStarted : ask === "no" ? t.done.downloadSkipped : t.done.askDownload}
+            <En className="font-medium text-ink-muted">
+              {ask === "yes" ? en.done.downloadStarted : ask === "no" ? en.done.downloadSkipped : en.done.askDownload}
+            </En>
+          </p>
+          {ask === "asking" && (
+            <div className="mt-4">
+              <VoiceAnswer
+                key={attempt}
+                autoStart
+                label={t.done.yesNoLabel}
+                labelEn={en.done.yesNoLabel}
+                onSubmit={(text) => onDownloadAnswer(text)}
+              />
+            </div>
+          )}
+        </section>
+      )}
+
       <a
         ref={downloadRef}
         href={`/api/sessions/${state.id}/prescription.pdf`}
         download={`lakshan-setu-prescription-${state.token_no}.pdf`}
+        onClick={() => setAsk((a) => (a === "asking" ? "yes" : a))} // tapping it yourself ends the question
         className={cn(
           "flex h-[84px] items-center justify-center gap-3 rounded-[22px] bg-done px-6 text-[24px] font-bold text-white transition-colors hover:bg-done/90",
           highlightDownload && "animate-soft-pulse"

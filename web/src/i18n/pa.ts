@@ -103,6 +103,11 @@ export const pa: Strings = {
     adviceTitle: "ਡਾਕਟਰ ਸਾਹਿਬ ਦੀ ਸਲਾਹ", // TODO verify
     download: "ਦਵਾਈ ਦੀ ਪਰਚੀ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)", // TODO verify
     showChemist: "ਇਹ ਪਰਚੀ ਕੈਮਿਸਟ ਅਤੇ ਘਰਦਿਆਂ ਨੂੰ ਦਿਖਾ ਸਕਦੇ ਹੋ।", // TODO verify
+    askDownload: "ਕੀ ਤੁਸੀਂ ਦਵਾਈ ਦੀ ਪਰਚੀ ਡਾਊਨਲੋਡ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", // TODO verify
+    yesNoLabel: "ਹਾਂ ਜਾਂ ਨਹੀਂ ਬੋਲੋ", // TODO verify
+    downloadStarted: "ਠੀਕ ਹੈ। ਪਰਚੀ ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ।", // TODO verify
+    downloadSkipped: "ਠੀਕ ਹੈ। ਜਦੋਂ ਚਾਹੋ, ਹੇਠਾਂ ਹਰਾ ਬਟਨ ਦਬਾਓ।", // TODO verify
+    askAgain: "ਸਮਝ ਨਹੀਂ ਆਇਆ। ਹਾਂ ਜਾਂ ਨਹੀਂ ਬੋਲੋ।", // TODO verify
     goHome: "ਹੋਮ ਪੇਜ ਤੇ ਜਾਓ", // TODO verify
     newPatient: "ਨਵਾਂ ਮਰੀਜ਼ ਸ਼ੁਰੂ ਕਰੋ", // TODO verify
     closedThanks: (name: string): string => `ਧੰਨਵਾਦ ${name} ਜੀ। ਡਾਕਟਰ ਸਾਹਿਬ ਨੇ ਤੁਹਾਡੀ ਗੱਲ ਦੇਖ ਲਈ ਹੈ।`, // TODO verify
