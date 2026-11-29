@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { liveLanguageList, site } from "@/content/site";
+import { useDemoEnabled } from "@/lib/useDoctor";
 import { Container } from "./Section";
 
 /** "लक्षण सेतु means ...": the native name gets its own lang attribute. */
@@ -17,6 +18,7 @@ function Meaning({ text }: { text: string }) {
 }
 
 export function Footer() {
+  const demoOn = useDemoEnabled() === true;
   return (
     <footer className="border-t border-line bg-canvas pb-8 pt-14">
       <Container>
@@ -35,7 +37,7 @@ export function Footer() {
             <p className="font-semibold text-ink">Product</p>
             <Link className="text-ink-muted hover:text-ink" to="/patient">Patient kiosk</Link>
             <Link className="text-ink-muted hover:text-ink" to="/doctor/login">Doctor sign in</Link>
-            <Link className="text-ink-muted hover:text-ink" to="/demo">Live demo</Link>
+            {demoOn && <Link className="text-ink-muted hover:text-ink" to="/demo">Live demo</Link>}
           </nav>
           <nav aria-label="Resources" className="flex flex-col gap-2 text-[15px]">
             <p className="font-semibold text-ink">Resources</p>

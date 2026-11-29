@@ -5,6 +5,7 @@ import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
 import { Button } from "@/components/ui/button";
 import { En, useEn, useLanguage, useT } from "@/i18n";
 import type { PatientState, Prescription, RxLine } from "@/lib/types";
+import { downloadPrescription } from "@/lib/prescription";
 import { useConfig } from "@/lib/useConfig";
 import { answerKind } from "@/lib/yesNo";
 import { cn } from "@/lib/utils";
@@ -97,7 +98,8 @@ export function DoneStage({
   const { htmlLang, lang } = useLanguage();
   const rl = rxLang(lang);
   const [highlightDownload, setHighlightDownload] = useState(false);
-  const downloadRef = useRef<HTMLAnchorElement>(null);
+  const downloadRef = useRef<HTMLButtonElement>(null);
+  const [downloadFailed, setDownloadFailed] = useState(false);
   const askRef = useRef<HTMLElement>(null);
   const name = state.name ?? "";
 
@@ -136,7 +138,7 @@ export function DoneStage({
     const kind = answerKind(text, lang);
     if (kind === "yes") {
       setAsk("yes");
-      downloadRef.current?.click(); // the same anchor the patient could tap
+      downloadRef.current?.click(); // the same button the patient could tap
       void speaker.say(t.done.downloadStarted);
     } else if (kind === "no") {
       setAsk("no");
@@ -257,13 +259,17 @@ export function DoneStage({
         </section>
       )}
 
-      <a
+      <button
         ref={downloadRef}
-        href={`/api/sessions/${state.id}/prescription.pdf`}
-        download={`lakshan-setu-prescription-${state.token_no}.pdf`}
-        onClick={() => setAsk((a) => (a === "asking" ? "yes" : a))} // tapping it yourself ends the question
+        type="button"
+        onClick={() => {
+          setAsk((a) => (a === "asking" ? "yes" : a)); // tapping it yourself ends the question
+          setDownloadFailed(false);
+          // The PDF address is signed for 5 minutes, so a fresh one is asked for at every tap.
+          downloadPrescription(state.id).catch(() => setDownloadFailed(true));
+        }}
         className={cn(
-          "flex h-[84px] items-center justify-center gap-3 rounded-[22px] bg-done px-6 text-[24px] font-bold text-white transition-colors hover:bg-done/90",
+          "flex h-[84px] w-full items-center justify-center gap-3 rounded-[22px] bg-done px-6 text-[24px] font-bold text-white transition-colors hover:bg-done/90",
           highlightDownload && "animate-soft-pulse"
         )}
       >
@@ -272,7 +278,13 @@ export function DoneStage({
           <span lang={htmlLang}>{t.done.download}</span>
           <En size="sm" onDark className="mt-0.5 font-medium">{en.done.download}</En>
         </span>
-      </a>
+      </button>
+      {downloadFailed && (
+        <p role="alert" lang={htmlLang} className="-mt-3 text-center text-[18px] font-semibold text-alert">
+          {t.done.downloadError}
+          <En className="font-normal text-alert">{en.done.downloadError}</En>
+        </p>
+      )}
       <p lang={htmlLang} className="-mt-3 text-center text-[17px] text-ink-muted">
         {t.done.showChemist}
         <En>{en.done.showChemist}</En>

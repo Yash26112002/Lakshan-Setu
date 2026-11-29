@@ -35,6 +35,9 @@ from app.pipeline.lexicon import load_concepts, match_phrases  # noqa: E402
 
 EVAL_DIR = _REPO_ROOT / "data" / "eval"
 OUTPUT_FILE = _REPO_ROOT / "var" / "eval.json"
+# The copy that ships with the app (var/ is never pushed or put in the image). The /eval page uses a fresh
+# var/eval.json when there is one, and this file otherwise. Refresh it with:  python server/scripts/run_eval.py --publish
+PUBLISHED_FILE = _REPO_ROOT / "data" / "eval" / "eval_report.json"
 LANGUAGES = ("hi", "hr", "pa", "mr")
 
 
@@ -162,6 +165,15 @@ def run_eval(write: bool = True) -> dict:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Score the lexicon on data/eval and write var/eval.json.")
+    parser.add_argument(
+        "--publish",
+        action="store_true",
+        help="also write data/eval/eval_report.json, the copy that is committed and shipped so /eval works on a new deployment",
+    )
+    args = parser.parse_args()
     result = run_eval()
     for lang, d in result["languages"].items():
         ev, sp, ds, ng = d["everyday"], d["speech"], d["dataset"], d["negatives"]
@@ -174,6 +186,9 @@ def main() -> None:
     s = result["summary"]
     print(f"[eval] legacy Haryanvi sentences: {s['lakshan_setu_correct']}/{s['total']} (plain translation {s['plain_translation_correct']}/{s['total']})")
     print(f"[eval] Results -> {OUTPUT_FILE}")
+    if args.publish:
+        PUBLISHED_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[eval] Published copy -> {PUBLISHED_FILE} (commit it)")
 
 
 if __name__ == "__main__":

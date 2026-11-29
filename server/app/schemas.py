@@ -43,12 +43,22 @@ class CreateSessionResponse(BaseModel):
     id: int
     token_no: int
     language: str = "hi"
+    # The secret for this visit, shown once. The kiosk sends it with every call; the server keeps only its hash.
+    visit_token: str
 
 
+class PrescriptionLink(BaseModel):
+    """A short-lived signed address for the prescription PDF."""
+
+    url: str
+    expires_in: int
+
+
+# Limits on what a stranger can send: a patient's sentence is a few hundred characters; these leave plenty of room.
 class UtteranceRequest(BaseModel):
-    text: str
-    source: str = "typed"   # sarvam | typed
-    english_gist: Optional[str] = None
+    text: str = Field(max_length=2000)  # a recording can run 29 seconds: roughly 600 characters; this leaves room
+    source: str = Field(default="typed", max_length=16)   # sarvam | typed
+    english_gist: Optional[str] = Field(default=None, max_length=4000)
 
 
 class FinishResponse(BaseModel):
@@ -152,9 +162,9 @@ class QuestionTemplate(BaseModel):
 
 
 class AskQuestionRequest(BaseModel):
-    template_id: Optional[str] = None
-    text_en: Optional[str] = None
-    text_hi: Optional[str] = None
+    template_id: Optional[str] = Field(default=None, max_length=64)
+    text_en: Optional[str] = Field(default=None, max_length=500)
+    text_hi: Optional[str] = Field(default=None, max_length=500)
 
 
 class ConsultQuestionOut(BaseModel):
@@ -173,9 +183,9 @@ class ConsultQuestionOut(BaseModel):
 
 
 class AnswerQuestionRequest(BaseModel):
-    text: Optional[str] = None
-    code: Optional[str] = None
-    source: str = "typed"   # sarvam | typed
+    text: Optional[str] = Field(default=None, max_length=2000)
+    code: Optional[str] = Field(default=None, max_length=64)
+    source: str = Field(default="typed", max_length=16)   # sarvam | typed
 
 
 # ── Doctor ────────────────────────────────────────────────────────────────────
@@ -236,9 +246,9 @@ class History(BaseModel):
 
 
 class PatchFinding(BaseModel):
-    label_en: Optional[str] = None
-    duration: Optional[str] = None
-    status: Optional[str] = None
+    label_en: Optional[str] = Field(default=None, max_length=200)
+    duration: Optional[str] = Field(default=None, max_length=60)
+    status: Optional[str] = Field(default=None, max_length=20)
 
 
 # ── Speech (needs a Sarvam key) ───────────────────────────────────────────────
@@ -249,19 +259,19 @@ class STTResponse(BaseModel):
 
 
 class TTSRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=2500)  # a whole prescription read aloud is the longest thing the kiosk speaks
     lang: str = Field(default="hi", pattern="^(hi|hr|pa|mr)$")
 
 
 # ── Prescription / Explain-back (P1) ─────────────────────────────────────────
 
 class RxItemSchema(BaseModel):
-    medicine: str
-    strength: str = ""
-    dose_count: str = "1"
-    form: str = "tablet"
-    frequency: str = ""
-    timing: str = ""
+    medicine: str = Field(max_length=120)
+    strength: str = Field(default="", max_length=60)
+    dose_count: str = Field(default="1", max_length=20)
+    form: str = Field(default="tablet", max_length=30)
+    frequency: str = Field(default="", max_length=30)
+    timing: str = Field(default="", max_length=30)
     duration_days: Optional[int] = None
     duration_weeks: Optional[int] = None
 
@@ -275,18 +285,18 @@ class AdviceItem(BaseModel):
 
 
 class RxApproveRequest(BaseModel):
-    items: list[RxItemSchema]
-    explanation_hi: str = ""
-    explanation_pa: str = ""
-    explanation_mr: str = ""
-    advice_codes: list[str] = []
-    custom_advice_en: Optional[str] = None
+    items: list[RxItemSchema] = Field(max_length=30)
+    explanation_hi: str = Field(default="", max_length=4000)
+    explanation_pa: str = Field(default="", max_length=4000)
+    explanation_mr: str = Field(default="", max_length=4000)
+    advice_codes: list[str] = Field(default=[], max_length=30)
+    custom_advice_en: Optional[str] = Field(default=None, max_length=500)
     follow_up_days: Optional[int] = Field(default=None, ge=1, le=365)
-    notes_en: str = ""
+    notes_en: str = Field(default="", max_length=1000)
 
 
 class RxPreviewRequest(BaseModel):
-    items: list[RxItemSchema]
+    items: list[RxItemSchema] = Field(max_length=30)
 
 
 class RxLineOut(BaseModel):

@@ -196,7 +196,7 @@ export function SignupStage({ speaker, onCreated }: { speaker: Speaker; onCreate
         sex: sex ?? undefined,
         language: lang,
       });
-      onCreated({ id: res.id, token_no: res.token_no, name: name.trim(), language: res.language });
+      onCreated({ id: res.id, token_no: res.token_no, name: name.trim(), language: res.language, token: res.visit_token });
     } catch {
       setErrors({ server: true });
     } finally {

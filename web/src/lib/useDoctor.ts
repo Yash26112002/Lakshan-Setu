@@ -4,6 +4,18 @@ import { api } from "./api";
 import { getDoctorToken, setDoctorToken } from "./auth";
 import type { AuthResponse, Doctor } from "./types";
 
+/** Is the demo doctor switched on on this server? undefined until the server has answered. It is off in production
+ *  (anyone could sign in to it), and then the demo button, demo links and the /demo page must not be offered. */
+export function useDemoEnabled(): boolean | undefined {
+  const q = useQuery<{ enabled: boolean }>({
+    queryKey: ["demo-enabled"],
+    queryFn: () => api.get<{ enabled: boolean }>("/auth/doctor/demo"),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  return q.data?.enabled;
+}
+
 export function useDoctor() {
   const token = getDoctorToken();
   const queryClient = useQueryClient();

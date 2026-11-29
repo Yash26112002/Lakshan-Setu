@@ -108,6 +108,7 @@ export const mr: Strings = {
     downloadStarted: "ठीक आहे. चिठ्ठी डाउनलोड होत आहे.", // TODO verify
     downloadSkipped: "ठीक आहे. हवे तेव्हा खालचे हिरवे बटण दाबा.", // TODO verify
     askAgain: "समजले नाही. होय किंवा नाही म्हणा.", // TODO verify
+    downloadError: "चिठ्ठी डाउनलोड होऊ शकली नाही. पुन्हा हिरवे बटण दाबा.", // TODO verify
     goHome: "मुख्य पानावर जा", // TODO verify
     newPatient: "नवीन रुग्ण सुरू करा", // TODO verify
     closedThanks: (name: string): string => `धन्यवाद ${name}. डॉक्टरांनी तुमची माहिती पाहिली आहे.`, // TODO verify

@@ -13,8 +13,6 @@ import logging
 import secrets
 import smtplib
 import ssl
-import threading
-import time
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import parseaddr
@@ -77,30 +75,6 @@ def mask_email(email: str) -> str:
 
 
 # ── Rate limits ───────────────────────────────────────────────────────────────
-
-_ip_calls: dict[str, list[float]] = {}
-_ip_lock = threading.Lock()
-
-
-def reset_ip_limits() -> None:
-    """For tests."""
-    with _ip_lock:
-        _ip_calls.clear()
-
-
-def ip_limit_retry_after(ip: str) -> int | None:
-    """Record one start/resend call from this IP. Returns None if allowed, else seconds to wait.
-    In memory, so it is per process: good enough for a brake, not a guarantee."""
-    cutoff = time.monotonic() - WINDOW.total_seconds()
-    with _ip_lock:
-        calls = [t for t in _ip_calls.get(ip, []) if t > cutoff]
-        if len(calls) >= MAX_CALLS_PER_IP_PER_HOUR:
-            _ip_calls[ip] = calls
-            return max(1, int(calls[0] + WINDOW.total_seconds() - time.monotonic()) + 1)
-        calls.append(time.monotonic())
-        _ip_calls[ip] = calls
-    return None
-
 
 def email_limit_retry_after(db: DbSession, email: str) -> int | None:
     """At most 5 codes per hour to one address, across all its challenges (existing-account emails count).

@@ -27,6 +27,28 @@ class Settings(BaseModel):
     # A ready-made doctor account so judges can try the doctor side instantly.
     demo_doctor: bool = True
 
+    # Who may create a doctor account: addresses ("a@b.com") and domains ("example-hospital.org" or "@example-hospital.org"),
+    # separated by commas or spaces. Empty: open in development, closed in production.
+    doctor_allowed_emails: str = ""
+
+    # Behind a proxy that sets a header holding the visitor's real address (Vercel overwrites x-forwarded-for with the real address, so there it is x-forwarded-for), name it
+    # here and the rate limits will count the visitor. ONLY set it when every request really passes through that
+    # proxy: anyone who can reach the app directly could otherwise write any address into that header.
+    client_ip_header: str = ""
+
+    # Hosting knobs. Defaults suit one long-running container. On a serverless host (Vercel) every request may
+    # start a new instance: keep each instance's database pool tiny (DB_POOL_SIZE=1, DB_MAX_OVERFLOW=0), set the audio
+    # cap under the host's request-body limit (Vercel: 4.5 MB, so MAX_AUDIO_MB=4), and run SKIP_DB_INIT=1 with
+    # scripts/init_db.py once per deploy instead of setting the database up on every cold start.
+    max_audio_mb: int = 5
+    db_pool_size: int = 3
+    db_max_overflow: int = 2
+    skip_db_init: bool = False
+
+    # New patient visits one IP address may start per hour. Generous on purpose: all of a clinic's kiosks usually
+    # share one address, and a busy OPD starts a visit every minute or two.
+    max_new_visits_per_hour: int = 120
+
     # "production" turns on the strict rules: SECRET_KEY is required and sign-up needs working email.
     app_env: str = "development"
     secret_key: str = ""
@@ -40,6 +62,10 @@ class Settings(BaseModel):
     email_from: str = "Lakshan Setu <no-reply@localhost>"
 
     @property
+    def doctor_allowlist(self) -> list[str]:
+        return [p.strip().lower() for p in self.doctor_allowed_emails.replace(",", " ").split() if p.strip()]
+
+    @property
     def is_production(self) -> bool:
         return self.app_env.strip().lower() == "production"
 
@@ -51,6 +77,13 @@ class Settings(BaseModel):
     def voice(self) -> bool:
         """Speech and translation need a Sarvam key; without one the app is typing-only."""
         return bool(self.sarvam_api_key)
+
+
+def _int_env(name: str, default: int, minimum: int = 1) -> int:
+    try:
+        return max(minimum, int(os.getenv(name, "") or default))
+    except ValueError:
+        return default
 
 
 @lru_cache
@@ -67,6 +100,13 @@ def get_settings() -> Settings:
         # An empty DATABASE_URL (as in .env.example) means "use the default", not "no database".
         database_url=os.getenv("DATABASE_URL", "").strip() or "sqlite:///./var/db.sqlite3",
         demo_doctor=os.getenv("DEMO_DOCTOR", "1").strip().lower() not in {"0", "false", "no", "off"},
+        doctor_allowed_emails=os.getenv("DOCTOR_ALLOWED_EMAILS", ""),
+        max_new_visits_per_hour=_int_env("MAX_NEW_VISITS_PER_HOUR", 120),
+        client_ip_header=os.getenv("CLIENT_IP_HEADER", "").strip().lower(),
+        max_audio_mb=_int_env("MAX_AUDIO_MB", 5),
+        db_pool_size=_int_env("DB_POOL_SIZE", 3),
+        db_max_overflow=_int_env("DB_MAX_OVERFLOW", 2, minimum=0),
+        skip_db_init=os.getenv("SKIP_DB_INIT", "").strip().lower() in {"1", "true", "yes", "on"},
         app_env=os.getenv("APP_ENV", "development"),
         secret_key=os.getenv("SECRET_KEY", "").strip(),
         smtp_host=os.getenv("SMTP_HOST", "").strip(),
@@ -86,6 +126,29 @@ def check_startup_settings() -> None:
             "APP_ENV=production needs SECRET_KEY. Make one with: "
             'python -c "import secrets; print(secrets.token_urlsafe(48))"'
         )
+    if s.is_production and s.demo_doctor:
+        # The demo account's password is shown to every visitor, and a doctor can read every patient.
+        raise RuntimeError("APP_ENV=production needs DEMO_DOCTOR=0: the demo doctor is a public login to all patient data.")
+    if s.is_production and not s.doctor_allowlist:
+        log.warning("DOCTOR_ALLOWED_EMAILS is empty in production: nobody can create a doctor account.")
+
+
+def doctor_signup_allowed(email: str) -> bool:
+    """May this address create a doctor account? Exact addresses and whole domains from DOCTOR_ALLOWED_EMAILS.
+    With no list, sign-up is open in development and closed in production."""
+    s = get_settings()
+    allow = s.doctor_allowlist
+    if not allow:
+        return not s.is_production
+    email = email.strip().lower()
+    domain = email.rpartition("@")[2]
+    for entry in allow:
+        if "@" in entry.lstrip("@"):  # a full address
+            if email == entry:
+                return True
+        elif domain == entry.lstrip("@"):  # a whole domain: exact match, so evilexample-hospital.org does not pass
+            return True
+    return False
 
 
 def secret_key() -> bytes:

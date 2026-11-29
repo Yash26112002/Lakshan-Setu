@@ -10,6 +10,7 @@ import { StatusPill, demographics } from "@/components/doctor/StatusPill";
 import { PatientQuote } from "@/components/PatientQuote";
 import { explainText, rxLang, rxLanguageName } from "@/lib/rxText";
 import { questionIn } from "@/lib/questionText";
+import { downloadPrescription } from "@/lib/prescription";
 import { SymptomTable } from "@/components/SymptomTable";
 import { TranscriptPanel } from "@/components/TranscriptPanel";
 import { Button } from "@/components/ui/button";
@@ -86,10 +87,8 @@ function SentSummary({ rx, sessionId, language, onNext }: { rx: Prescription; se
         <p className="text-[15px] text-ink-muted">Advice: {rx.advice.map((a) => a.en).join("; ")}</p>
       )}
       <div className="flex flex-wrap gap-2">
-        <Button asChild variant="outline">
-          <a href={`/api/sessions/${sessionId}/prescription.pdf`} download>
-            <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
-          </a>
+        <Button variant="outline" onClick={() => void downloadPrescription(sessionId)}>
+          <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
         </Button>
         <Button onClick={onNext}>Next patient</Button>
       </div>

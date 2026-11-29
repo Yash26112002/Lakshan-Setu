@@ -11,17 +11,20 @@ export function RequireDoctor({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [autoBusy, setAutoBusy] = useState(false);
+  const [demoFailed, setDemoFailed] = useState(false);
   const [, force] = useState(0);
   const { token, error } = useDoctor();
   const wantsDemo = params.get("demo") === "1";
 
   useEffect(() => {
-    if (token || !wantsDemo || autoBusy) return;
+    if (token || !wantsDemo || autoBusy || demoFailed) return;
     setAutoBusy(true);
     signInAsDemo()
       .then(() => force((n) => n + 1))
-      .catch(() => setAutoBusy(false));
-  }, [token, wantsDemo, autoBusy]);
+      // Switched off (it is, in production): give up once and show the sign-in page. Trying again would repeat the
+      // request without end.
+      .catch(() => setDemoFailed(true));
+  }, [token, wantsDemo, autoBusy, demoFailed]);
 
   useEffect(() => {
     const onOut = () => {
@@ -40,7 +43,7 @@ export function RequireDoctor({ children }: { children: React.ReactNode }) {
   }, [error, location.pathname, navigate]);
 
   if (!getDoctorToken()) {
-    if (wantsDemo) {
+    if (wantsDemo && !demoFailed) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-canvas text-ink-muted">
           <Loader2 className="mr-3 h-6 w-6 animate-spin" aria-hidden="true" /> Signing in to the demo account

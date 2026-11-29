@@ -248,6 +248,7 @@ def test_production_needs_a_secret_key(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(RuntimeError, match="SECRET_KEY"):
         check_startup_settings()
     monkeypatch.setenv("SECRET_KEY", "a-real-key")
+    monkeypatch.setenv("DEMO_DOCTOR", "0")
     get_settings.cache_clear()
     check_startup_settings()
 

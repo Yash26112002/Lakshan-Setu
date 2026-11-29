@@ -10,7 +10,7 @@ from sqlalchemy import create_engine, inspect, text
 from app.db import _add_missing_columns, create_db_and_tables
 from app.languages import reply_language, sarvam_code
 from app.providers.translate import translate
-from tests.test_api import client  # noqa: F401  (pytest fixture)
+from tests.test_api import _doctor_headers, client  # noqa: F401  (pytest fixture)
 
 
 def test_language_mapping_matches_the_brief() -> None:
@@ -60,7 +60,7 @@ def test_stt_maps_language_and_runs_both_calls_in_parallel(
 
     monkeypatch.setattr("app.routers.speech.transcribe", fake_transcribe)
     monkeypatch.setattr("app.routers.speech.translate_to_english", fake_gist)
-    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": language})
+    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": language}, headers=_doctor_headers(client))
     assert r.status_code == 200, r.text
     assert r.json() == {"text": "ਟੈਕਸਟ", "english_gist": "text"}
 
@@ -77,12 +77,12 @@ def test_stt_english_dictation_makes_one_call(
 
     monkeypatch.setattr("app.routers.speech.transcribe", fake_transcribe)
     monkeypatch.setattr("app.routers.speech.translate_to_english", boom)
-    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": "en"})
+    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": "en"}, headers=_doctor_headers(client))
     assert r.json()["text"] == "paracetamol twice a day"
 
 
 def test_stt_rejects_unknown_language(client: TestClient, with_key) -> None:  # noqa: F811
-    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": "fr"})
+    r = client.post("/api/stt", files={"file": ("a.wav", b"RIFF", "audio/wav")}, data={"language": "fr"}, headers=_doctor_headers(client))
     assert r.status_code == 422
 
 
@@ -95,10 +95,10 @@ def test_tts_maps_language(client: TestClient, with_key, monkeypatch: pytest.Mon
 
     monkeypatch.setattr("app.routers.speech.text_to_speech", fake_tts)
     for lang, code in (("hi", "hi-IN"), ("hr", "hi-IN"), ("pa", "pa-IN"), ("mr", "mr-IN")):
-        r = client.post("/api/tts", json={"text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "lang": lang})
+        r = client.post("/api/tts", json={"text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "lang": lang}, headers=_doctor_headers(client))
         assert r.status_code == 200 and r.headers["content-type"] == "audio/wav"
         assert seen["code"] == code
-    assert client.post("/api/tts", json={"text": "x", "lang": "xx"}).status_code == 422
+    assert client.post("/api/tts", json={"text": "x", "lang": "xx"}, headers=_doctor_headers(client)).status_code == 422
 
 
 def test_translate_is_sarvam_only_and_en_paired() -> None:

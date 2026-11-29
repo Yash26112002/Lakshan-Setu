@@ -218,3 +218,53 @@ Marathi is a live language: patients can pick it, speak and type, answer questio
 - `web/src/lib/yesNo.ts` decides yes / no / unclear: whole words after folding spelling variants, "no" wins over "yes" ("नहीं चाहिए"), Hindi words are accepted from Punjabi and Marathi speakers, English "yes/ok/sure" from everyone. The Punjabi and Marathi word lists and the five new lines are AI-written and need a native speaker (TODO verify).
 - Browsers allow a download started by script from the same site, but Safari can ask for a tap first; the green button is always there.
 
+## Security, phase 1: who can reach patient data
+
+An audit found that anyone could read and change any patient's visit by counting 1, 2, 3 in the address, that anyone could become a doctor (and every doctor sees every patient), that the Supabase tables were open to the public `anon` role, and that sign-in tokens were stored in plain text and never expired. Fixes:
+
+- **A secret for each visit.** `POST /api/sessions` returns `visit_token` once; the database keeps only its SHA-256 (`sessions.visit_token_hash`). The kiosk stores it with the visit and sends it as `X-Visit-Token` on every patient-side call (state, utterances, finish, answers, rx). A wrong, missing or other visit's secret answers `404 Session not found`, the same as a visit that does not exist, so real numbers cannot be told apart. A visit from before this change has no secret and is closed to the patient side (the doctor still sees it); a kiosk with such a visit saved just starts over. Visits seeded by `seed_demo.py` are doctor-side only.
+- **The prescription PDF.** A plain link cannot carry a header, so `POST /api/sessions/{id}/prescription-link` (visit secret or doctor sign-in) returns an address signed for that visit and valid for 5 minutes (HMAC with `SECRET_KEY`). `GET .../prescription.pdf` opens only with it: a bad signature is 404, an expired one 410. The kiosk and the doctor's panel ask for a fresh link at every download.
+- **Speech costs money.** `/api/stt` and `/api/tts` now need a visit (`X-Visit-Id` + secret) or a doctor sign-in. (Pulled forward from phase 2; the size and rate limits are still to do.)
+- **Only approved doctors.** `DOCTOR_ALLOWED_EMAILS` lists addresses and whole domains. Anyone else gets exactly the same sign-up screens, but no email and no code that can ever work (a stranger cannot learn the list, and cannot use us to send mail). An existing doctor off the list still gets the "you already have an account" note, and can still sign in; the list governs creating accounts. It is checked again when the code is entered. Empty list: open in development, closed in production. With `APP_ENV=production` the server refuses to start unless `DEMO_DOCTOR=0` (the demo account's password is public).
+- **Sign-in tokens** are stored as SHA-256 and expire after 24 hours; startup deletes expired ones and any plain-text ones from older builds (those doctors sign in once more).
+
+### Database exposure
+
+On PostgreSQL, startup runs `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` on every table and revokes all access from the `anon` and `authenticated` roles (Supabase hands them full access to new tables, through its public data API). With the security on and no policy they can read and write nothing; the app connects as the table owner, which is exempt, so nothing changes for it. It runs on every start, so a table added later is covered. If startup logs "Could not turn on row level security", run once in the Supabase SQL editor, for each table: `ALTER TABLE public.<table> ENABLE ROW LEVEL SECURITY;` and then `REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;`.
+
+## Security, phase 2: abuse limits and hardening
+
+- **Limits live in the database** (`rate_events`), so they hold across restarts and across several app processes. Keys are short hashes, never addresses or IPs; rows older than a day are deleted. Every limit answers `429` with `retry_after` (and a `Retry-After` header).
+
+  | What | Limit |
+  |---|---|
+  | Wrong sign-ins | 10 per account **from one address**, 30 per address (any accounts), 50 per account (any addresses), each per 15 minutes. A right password wipes that account's own count. Counted this way so someone else cannot lock a doctor out from the doctor's own address. |
+  | New visits | 120 per address per hour (`MAX_NEW_VISITS_PER_HOUR`). Higher than the plan's 30 on purpose: a clinic's kiosks share one address and a busy OPD starts a visit every minute or two. |
+  | Speech (Sarvam credits) | per visit: 100 speech-to-text and 200 text-to-speech an hour; per doctor: 300 of each. Counted after sign-in, so a stranger is refused (401) before anything is counted. |
+  | Sign-up codes | unchanged: 5 per address per hour, 20 calls per address per hour. |
+
+- **Size caps.** Request bodies: 64 KB (audio upload: 6 MB), refused before they are read, including a body that does not announce its size. Audio: 5 MB, read in pieces. Text: 1,000 characters for what a patient says or answers, 2,500 for text to be spoken, 500 for the doctor's own questions, with caps on the prescription fields and lists.
+- **Browser protections** on every answer (including refusals): a Content-Security-Policy (own scripts, styles, fonts, images and connections only; blob: audio; the YouTube no-cookie player as the one outside host), `nosniff`, `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'` (the `/demo` page shows the kiosk and the doctor side by side in frames of this same site, so the site may frame itself but no other site may), `Referrer-Policy: same-origin`, `Permissions-Policy` (microphone for this site only), `Cross-Origin-Opener-Policy`, and HSTS in production. The development API docs get no CSP, because they load code from a CDN. `/docs`, `/redoc` and `/openapi.json` are off in production (`create_app()` reads the setting when it builds the app).
+- **Errors.** What Sarvam answers (status, body, host) is logged on the server and never sent to the caller, who gets "The speech service had a problem. Try again, or type instead."
+- **Container.** Runs as an ordinary user (uid 10001), not root; has a health check (server and database both answer); drops all extra Linux capabilities and cannot gain privileges. `./var` is owned by that user. On a **Linux host** that bind-mounts `./var`, run `chown -R 10001 var` once; on Docker Desktop it just works.
+- **Behind a reverse proxy.** Limits count by `request.client.host`. Set `FORWARDED_ALLOW_IPS` to the proxy's address (never `*`) so they count the visitor, not the proxy; otherwise every visitor shares one allowance.
+- **Checked in a browser** (the built image): home page (all 18 images, fonts), the kiosk through a whole visit including the PDF, the doctor screens including Download PDF, `/demo` with both frames, and `/eval` produced no blocked resource and no console error.
+
+## Security, phase 3: proof, and what a second review found
+
+The full account, with the tests that guard each fix, is in `docs/SECURITY_AUDIT.md`. Decisions made here:
+
+- **The visitor's address.** A second review found the rate limits trusted only the connection's address, which behind a proxy or Vercel is the proxy's: every visitor would share one allowance and lock the others out. `CLIENT_IP_HEADER` names a header that carries the real address (Vercel overwrites `x-forwarded-for`, so it cannot be forged there); the first address in it is used if it is a real address, otherwise the connection's. It is **off by default** and must only be set when every request goes through that proxy, because anyone who can reach the app directly could otherwise write any address into the header. Behind your own proxy use `FORWARDED_ALLOW_IPS` instead.
+- **Sign-up limit in the database.** The per-address limit on sign-up calls was in process memory and so did nothing across several instances; it now uses the same `rate_events` table as every other limit.
+- **Sign-in timing.** An unknown account now costs the same password check as a known one, so response time does not reveal which accounts exist.
+- **Hosting settings.** `MAX_AUDIO_MB` (default 5; use 4 under Vercel's 4.5 MB request limit), `DB_POOL_SIZE` and `DB_MAX_OVERFLOW` (3 and 2 by default; 1 and 0 for serverless), and `SKIP_DB_INIT=1` with `python scripts/init_db.py` to set the database up once per deploy instead of at every cold start. Defaults are unchanged for the Docker setup.
+- **CI** (`.github/workflows/ci.yml`): tests on SQLite and on PostgreSQL, the package audits, the web build, and image checks (not root, no secrets or env files inside). The commands were run locally; the workflow itself has not run on GitHub yet.
+- **Pinned** the `uv` installer in the Dockerfile to a fixed version.
+
+### Still to do
+The production deployment itself (see "Before going live" in `docs/SECURITY_AUDIT.md`). Later: per-clinic separation, an audit log, two-factor sign-in.
+
+## The accuracy page on a new deployment
+
+`/api/eval` read only `var/eval.json`. `var/` is git-ignored and kept out of the image on purpose (it holds the SQLite file, the signing key and backups), so a fresh deployment answered 404 and the home page's "See the accuracy report" link led to an error. The report now also ships as `data/eval/eval_report.json` (committed, and inside the image with the rest of `data/`); the page uses a fresh `var/eval.json` when there is one and the shipped copy otherwise. `run_eval.py --publish` refreshes it. A test fails when the shipped copy no longer matches what the matcher produces, so the page cannot quietly show old numbers. The report contains only the evaluation sentences already in `data/eval/` and the scores; a test checks it holds no paths, addresses or secret-like words.
+

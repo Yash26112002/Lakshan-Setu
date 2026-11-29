@@ -103,6 +103,7 @@ export const en: Strings = {
     downloadStarted: "Okay. The slip is downloading.",
     downloadSkipped: "Okay. Tap the green button below whenever you want it.",
     askAgain: "I did not understand. Say yes or no.",
+    downloadError: "The slip could not be downloaded. Tap the green button again.",
     goHome: "Go to the home page",
     newPatient: "Start a new patient",
     closedThanks: (name: string): string => `Thank you ${name}. The doctor has seen what you said.`,

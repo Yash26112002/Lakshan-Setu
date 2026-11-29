@@ -22,6 +22,8 @@ export interface CreateSessionResponse {
   id: number;
   token_no: number;
   language: PatientLang;
+  /** The secret for this visit, given once. Keep it with the visit. */
+  visit_token: string;
 }
 
 export interface MatchResult {

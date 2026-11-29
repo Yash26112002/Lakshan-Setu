@@ -7,12 +7,15 @@ from __future__ import annotations
 import hashlib
 import hmac
 import secrets
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, Header, HTTPException
-from sqlmodel import Session as DbSession, select
+from sqlmodel import Session as DbSession, col, select
 
 from .db import get_session
 from .models import AuthToken, Doctor
+
+TOKEN_LIFETIME = timedelta(hours=24)
 
 _ITERATIONS = 200_000
 
@@ -35,11 +38,31 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
+def hash_token(token: str) -> str:
+    """What the database stores in place of a sign-in token."""
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 def issue_token(db: DbSession, doctor: Doctor) -> str:
+    """A new sign-in token, good for 24 hours. The caller gets it once; only its hash is stored."""
     token = secrets.token_urlsafe(32)
-    db.add(AuthToken(token=token, doctor_id=doctor.id or 0))
+    now = datetime.now(timezone.utc)
+    db.add(AuthToken(token=hash_token(token), doctor_id=doctor.id or 0, created_at=now, expires_at=now + TOKEN_LIFETIME))
     db.commit()
     return token
+
+
+def purge_stale_tokens(db: DbSession) -> int:
+    """Delete expired tokens, and tokens from older builds (stored in plain text, with no expiry): those doctors
+    sign in once more. Returns how many were removed."""
+    now = datetime.now(timezone.utc)
+    stale = db.exec(
+        select(AuthToken).where((col(AuthToken.expires_at).is_(None)) | (col(AuthToken.expires_at) < now))
+    ).all()
+    for row in stale:
+        db.delete(row)
+    db.commit()
+    return len(stale)
 
 
 def _token_from_header(authorization: str | None) -> str | None:
@@ -58,7 +81,15 @@ def current_doctor(
     token = _token_from_header(authorization)
     if not token:
         raise HTTPException(status_code=401, detail="Sign in as a doctor first")
-    row = db.get(AuthToken, token)
+    row = db.get(AuthToken, hash_token(token))
+    if row is not None and (
+        row.expires_at is None
+        or (row.expires_at if row.expires_at.tzinfo else row.expires_at.replace(tzinfo=timezone.utc))
+        <= datetime.now(timezone.utc)
+    ):
+        db.delete(row)
+        db.commit()
+        row = None
     doctor = db.get(Doctor, row.doctor_id) if row else None
     if not doctor:
         raise HTTPException(status_code=401, detail="Your sign-in has expired. Sign in again.")

@@ -28,6 +28,7 @@ from ..schemas import (
     RxPreviewRequest,
 )
 from ..views import approved_prescription, prescription_out, rx_line
+from ..visit_auth import visit_or_doctor
 
 router = APIRouter()
 
@@ -110,6 +111,7 @@ async def rx_approve(
 @router.get("/sessions/{session_id}/rx", response_model=PrescriptionOut)
 def rx_poll(
     session_id: int,
+    _visit: PatientSession = Depends(visit_or_doctor),
     db: DbSession = Depends(get_session),
 ) -> PrescriptionOut:
     rx = approved_prescription(db, session_id)

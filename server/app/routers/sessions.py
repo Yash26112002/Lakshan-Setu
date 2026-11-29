@@ -4,10 +4,12 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
-from fastapi.responses import Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session as DbSession, func, select
 
+from .. import ratelimit as rl
+from ..config import get_settings
 from ..db import get_session
 from ..languages import sarvam_code
 from ..models import Doctor, DoctorQuestion, Session as PatientSession
@@ -21,54 +23,71 @@ from ..schemas import (
     CreateSessionResponse,
     FinishResponse,
     PatientState,
+    PrescriptionLink,
     TurnResult,
     UtteranceRequest,
 )
 from ..views import approved_prescription, patient_state, prescription_out
+from ..visit_auth import (
+    LINK_LIFETIME,
+    check_pdf_link,
+    hash_secret,
+    new_visit_token,
+    patient_visit,
+    sign_pdf_link,
+    visit_or_doctor,
+)
 
 router = APIRouter()
-
-
-def _get_visit(db: DbSession, session_id: int) -> PatientSession:
-    ps = db.get(PatientSession, session_id)
-    if not ps:
-        raise HTTPException(status_code=404, detail="Session not found")
-    return ps
 
 
 @router.post("/sessions", response_model=CreateSessionResponse, status_code=201)
 def create_session(
     body: CreateSessionRequest,
+    request: Request,
     db: DbSession = Depends(get_session),
-) -> CreateSessionResponse:
+) -> CreateSessionResponse | JSONResponse:
+    # Anyone can start a visit, so one address may only start so many an hour (MAX_NEW_VISITS_PER_HOUR).
+    key = rl.hashed(rl.client_ip(request))
+    wait = rl.retry_after(db, "visit-new", key, get_settings().max_new_visits_per_hour, rl.HOUR)
+    if wait is not None:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Too many visits started from here. Try again later.", "retry_after": wait},
+            headers={"Retry-After": str(wait)},
+        )
+    rl.record(db, "visit-new", key)
     max_token = db.exec(select(func.max(PatientSession.token_no))).one() or 0
+    visit_token = new_visit_token()
     ps = PatientSession(
         token_no=max_token + 1,
         name=body.name.strip(),
         age=body.age,
         sex=body.sex,
         language=body.language,
+        visit_token_hash=hash_secret(visit_token),
     )
     db.add(ps)
     db.commit()
     db.refresh(ps)
     assert ps.id is not None
-    return CreateSessionResponse(id=ps.id, token_no=ps.token_no, language=ps.language)
+    return CreateSessionResponse(id=ps.id, token_no=ps.token_no, language=ps.language, visit_token=visit_token)
 
 
 @router.get("/sessions/{session_id}/state", response_model=PatientState)
-def get_state(session_id: int, db: DbSession = Depends(get_session)) -> PatientState:
+def get_state(
+    ps: PatientSession = Depends(patient_visit), db: DbSession = Depends(get_session)
+) -> PatientState:
     """The patient screen polls this to follow the visit live."""
-    return patient_state(db, _get_visit(db, session_id))
+    return patient_state(db, ps)
 
 
 @router.post("/sessions/{session_id}/utterances", response_model=TurnResult)
 async def add_utterance(
-    session_id: int,
     body: UtteranceRequest,
+    ps: PatientSession = Depends(patient_visit),
     db: DbSession = Depends(get_session),
 ) -> TurnResult:
-    ps = _get_visit(db, session_id)
     # The doctor reads English, so give every line the patient adds an English gist.
     english_gist = body.english_gist
     if not english_gist:
@@ -85,11 +104,10 @@ async def add_utterance(
 
 @router.post("/sessions/{session_id}/finish", response_model=FinishResponse)
 def finish_session(
-    session_id: int,
+    ps: PatientSession = Depends(patient_visit),
     db: DbSession = Depends(get_session),
 ) -> FinishResponse:
     """Patient pressed "send to doctor"."""
-    ps = _get_visit(db, session_id)
     mark_submitted(db, ps)
     return FinishResponse(token_no=ps.token_no, say=reply_text(ps.language, "finish"))
 
@@ -99,9 +117,9 @@ async def answer_doctor_question(
     session_id: int,
     question_id: int,
     body: AnswerQuestionRequest,
+    ps: PatientSession = Depends(patient_visit),
     db: DbSession = Depends(get_session),
 ) -> PatientState:
-    ps = _get_visit(db, session_id)
     q = db.get(DoctorQuestion, question_id)
     if not q or q.session_id != session_id:
         raise HTTPException(status_code=404, detail="Question not found")
@@ -152,9 +170,35 @@ async def answer_doctor_question(
     return patient_state(db, ps)
 
 
+@router.post("/sessions/{session_id}/prescription-link", response_model=PrescriptionLink)
+def prescription_link(
+    session_id: int,
+    _visit: PatientSession = Depends(visit_or_doctor),
+    db: DbSession = Depends(get_session),
+) -> PrescriptionLink:
+    """A 5-minute signed address for the PDF. Asked for by the kiosk (visit secret) or a doctor (sign-in)."""
+    if not approved_prescription(db, session_id):
+        raise HTTPException(status_code=404, detail="The doctor has not sent a prescription yet")
+    exp, sig = sign_pdf_link(session_id)
+    return PrescriptionLink(
+        url=f"/api/sessions/{session_id}/prescription.pdf?exp={exp}&sig={sig}", expires_in=LINK_LIFETIME
+    )
+
+
 @router.get("/sessions/{session_id}/prescription.pdf")
-def prescription_pdf(session_id: int, db: DbSession = Depends(get_session)) -> Response:
-    ps = _get_visit(db, session_id)
+def prescription_pdf(
+    session_id: int,
+    exp: int = Query(...),
+    sig: str = Query(..., max_length=128),
+    db: DbSession = Depends(get_session),
+) -> Response:
+    """Opens only with a link from /prescription-link: signed for this visit and still within its 5 minutes."""
+    verdict = check_pdf_link(session_id, exp, sig)
+    if verdict == "expired":
+        raise HTTPException(status_code=410, detail="This download link has expired. Tap download again.")
+    ps = db.get(PatientSession, session_id)
+    if verdict != "ok" or ps is None:
+        raise HTTPException(status_code=404, detail="Not found")
     rx = approved_prescription(db, session_id)
     if not rx:
         raise HTTPException(status_code=404, detail="The doctor has not sent a prescription yet")

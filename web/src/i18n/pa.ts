@@ -108,6 +108,7 @@ export const pa: Strings = {
     downloadStarted: "ਠੀਕ ਹੈ। ਪਰਚੀ ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ।", // TODO verify
     downloadSkipped: "ਠੀਕ ਹੈ। ਜਦੋਂ ਚਾਹੋ, ਹੇਠਾਂ ਹਰਾ ਬਟਨ ਦਬਾਓ।", // TODO verify
     askAgain: "ਸਮਝ ਨਹੀਂ ਆਇਆ। ਹਾਂ ਜਾਂ ਨਹੀਂ ਬੋਲੋ।", // TODO verify
+    downloadError: "ਪਰਚੀ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਫਿਰ ਹਰਾ ਬਟਨ ਦਬਾਓ।", // TODO verify
     goHome: "ਹੋਮ ਪੇਜ ਤੇ ਜਾਓ", // TODO verify
     newPatient: "ਨਵਾਂ ਮਰੀਜ਼ ਸ਼ੁਰੂ ਕਰੋ", // TODO verify
     closedThanks: (name: string): string => `ਧੰਨਵਾਦ ${name} ਜੀ। ਡਾਕਟਰ ਸਾਹਿਬ ਨੇ ਤੁਹਾਡੀ ਗੱਲ ਦੇਖ ਲਈ ਹੈ।`, // TODO verify

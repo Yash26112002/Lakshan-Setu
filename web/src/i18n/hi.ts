@@ -108,6 +108,7 @@ export const hi = {
     downloadStarted: "ठीक है। पर्ची डाउनलोड हो रही है।",
     downloadSkipped: "ठीक है। जब चाहें, नीचे का हरा बटन दबाइए।",
     askAgain: "समझ नहीं आया। हाँ या नहीं बोलिए।",
+    downloadError: "पर्ची डाउनलोड नहीं हो पाई। फिर से हरा बटन दबाइए।",
     goHome: "होम पेज पर जाएँ",
     newPatient: "नया मरीज़ शुरू करें",
     closedThanks: (name: string): string => `धन्यवाद ${name} जी। डॉक्टर साहब ने आपकी बात देख ली है।`,

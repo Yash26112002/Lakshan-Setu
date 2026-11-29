@@ -111,7 +111,7 @@ export const site = {
       name: "Yash Sangwan",
       role: "Application developer",
       bio: "",
-      photo: "/founders/yash.jpg",
+      photo: "/founders/yash-sangwan.jpg",
       linkedin: "",
       github: "",
     },

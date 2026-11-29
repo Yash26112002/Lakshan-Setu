@@ -79,8 +79,8 @@ def get_engine():
                 url,
                 pool_pre_ping=True,  # a connection the database closed while we were idle is replaced quietly
                 pool_recycle=300,  # hosted databases and their proxies drop idle connections
-                pool_size=3,
-                max_overflow=2,  # small on purpose: a free Supabase plan allows about 60 connections in total
+                pool_size=get_settings().db_pool_size,  # small on purpose: a free Supabase plan allows about 60 in total
+                max_overflow=get_settings().db_max_overflow,
                 connect_args=connect_args,
             )
     return _engine
@@ -150,12 +150,39 @@ def _add_missing_columns(engine) -> None:
             )
 
 
+def harden_postgres(engine) -> None:
+    """PostgreSQL only: switch on row level security for every table and take public access away.
+
+    Hosts like Supabase put every table in `public` behind a web API that the public `anon` key can call, and they
+    grant that role full access to new tables. With row level security on and no policy, `anon` and `authenticated`
+    can read and write nothing. This app connects as the table owner, which row level security does not apply to,
+    so it is unaffected. Safe to run on every start; a table added later is covered next start."""
+    if engine.dialect.name != "postgresql":
+        return
+    tables = [t.name for t in SQLModel.metadata.sorted_tables]
+    try:
+        with engine.begin() as conn:
+            for name in tables:
+                conn.execute(text(f'ALTER TABLE "{name}" ENABLE ROW LEVEL SECURITY'))
+            roles = [r for (r,) in conn.execute(text("SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')"))]
+            for role in roles:  # names come from the catalogue above, not from outside
+                conn.execute(text(f'REVOKE ALL ON ALL TABLES IN SCHEMA public FROM "{role}"'))
+                conn.execute(text(f'REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM "{role}"'))
+                conn.execute(text(f'ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM "{role}"'))
+    except Exception as exc:  # noqa: BLE001 - the message can name the host and user, so only the type is logged
+        _startup_log.warning(
+            "Could not turn on row level security (%s). Do it by hand: see docs/DECISIONS.md, 'Database exposure'.",
+            type(exc).__name__,
+        )
+
+
 def create_db_and_tables(engine=None) -> None:
     from . import models  # noqa: F401  (registers every table on the metadata)
 
     engine = engine or get_engine()
     SQLModel.metadata.create_all(engine)
     _add_missing_columns(engine)
+    harden_postgres(engine)
 
 
 def get_session():

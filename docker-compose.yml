@@ -52,6 +52,10 @@ services:
     build: .
     ports:
       - "8000:8000"
+    # Fewer powers for the container: no extra Linux capabilities, and no way to gain privileges.
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     # DATABASE_URL (and every other secret) is read from .env when the container starts. It is not in this file,
     # not in the image and not a build argument. With no .env at all the app still starts, on its built-in
     # fallback (a SQLite file in ./var).
@@ -62,6 +66,8 @@ services:
       # The cached accuracy report (eval.json), and the SQLite file when DATABASE_URL is not set.
       - ./var:/app/var
     environment:
+      # Behind a reverse proxy set this to the proxy's address, so rate limits count the visitor, not the proxy.
+      - FORWARDED_ALLOW_IPS=${FORWARDED_ALLOW_IPS:-127.0.0.1}
       # Defaults for the settings below; a value in .env wins. All optional. Without a Sarvam key the app is typing-only.
       - SARVAM_API_KEY=${SARVAM_API_KEY:-}
       - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saaras:v4}

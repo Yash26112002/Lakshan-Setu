@@ -1,3 +1,4 @@
+import { authHeaders } from "@/lib/api";
 import type { PatientLang } from "@/lib/types";
 
 /** Patient languages, plus "en" for the doctor's dictation. */
@@ -18,7 +19,7 @@ export async function transcribe(clip: Blob, language: SttLanguage): Promise<Stt
   const form = new FormData();
   form.append("file", clip, "audio.wav");
   form.append("language", language);
-  const res = await fetch("/api/stt", { method: "POST", body: form });
+  const res = await fetch("/api/stt", { method: "POST", headers: authHeaders(), body: form });
   if (!res.ok) throw new Error(`stt-${res.status}`);
   return (await res.json()) as SttResult;
 }

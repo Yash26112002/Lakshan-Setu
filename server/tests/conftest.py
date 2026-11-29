@@ -46,11 +46,10 @@ def _no_sarvam_key(monkeypatch: pytest.MonkeyPatch):
 @pytest.fixture(autouse=True)
 def sent_emails(monkeypatch: pytest.MonkeyPatch) -> list[SentEmail]:
     """No test sends a real email or touches var/secret_key: the sender is a fake that records what it was given."""
-    for name in ("APP_ENV", "SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"):
+    for name in ("APP_ENV", "SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "DOCTOR_ALLOWED_EMAILS"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("SECRET_KEY", "test-secret-key-used-by-the-test-suite-only")
     get_settings.cache_clear()
-    email_codes.reset_ip_limits()
     sent: list[SentEmail] = []
 
     async def fake_send(to: str, code: str, existing_account: bool) -> None:

@@ -2,14 +2,29 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { setStoredVisit } from "@/lib/auth";
+import { useDemoEnabled } from "@/lib/useDoctor";
 
 /** Both screens side by side in one window, for the demo video. */
 export default function Demo() {
+  const demoOn = useDemoEnabled();
   const resetPatient = () => {
     setStoredVisit(null);
     const frame = document.getElementById("patient-frame") as HTMLIFrameElement | null;
     frame?.contentWindow?.location.reload();
   };
+
+  if (demoOn === false) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink p-6 text-center text-white">
+        <p className="font-display text-[28px]">The live demo is switched off on this site.</p>
+        <p className="max-w-md text-[17px] text-white/70">It signs in as a shared demo doctor, so it only runs on test copies. You can still try the patient kiosk.</p>
+        <div className="flex gap-3">
+          <Link to="/patient" className="rounded-xl bg-marigold px-5 py-3 text-[16px] font-semibold text-ink">Try the kiosk</Link>
+          <Link to="/" className="rounded-xl px-5 py-3 text-[16px] text-white/80 hover:bg-white/10">Home</Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen flex-col bg-ink">

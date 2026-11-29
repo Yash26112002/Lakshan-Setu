@@ -7,8 +7,10 @@ Errors are {"detail": "..."}; code errors may add attempts_left, rate-limit erro
 from __future__ import annotations
 
 import json
+import secrets
 import uuid
 from datetime import timedelta
+from functools import lru_cache
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -16,16 +18,18 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session as DbSession, select
 
 from .. import email_codes as ec
+from .. import ratelimit as rl
 from ..auth import (
     DEMO_DOCTOR_EMAIL,
     DEMO_DOCTOR_PASSWORD,
     current_doctor,
     ensure_demo_doctor,
     hash_password,
+    hash_token,
     issue_token,
     verify_password,
 )
-from ..config import get_settings
+from ..config import doctor_signup_allowed, get_settings
 from ..db import get_session
 from ..models import AuthToken, Doctor, EmailCode
 from ..schemas import (
@@ -67,8 +71,18 @@ def _require_email_ready() -> None:
 
 
 def _client_ip(request: Request) -> str:
-    # Behind a reverse proxy this is the proxy unless uvicorn runs with --proxy-headers (see docs/DECISIONS.md).
-    return (request.client.host if request.client else "")[:45]
+    # See ratelimit.client_ip: the connection's address, or the header named in CLIENT_IP_HEADER behind a proxy.
+    return rl.client_ip(request)
+
+
+def _ip_allows_a_call(db: DbSession, request: Request) -> int | None:
+    """Sign-up start and resend calls: 20 an hour per address, counted in the database so it holds across restarts
+    and instances. Returns None if this call may go ahead (and counts it), else seconds to wait."""
+    key = rl.hashed(_client_ip(request))
+    wait = rl.retry_after(db, "signup-ip", key, ec.MAX_CALLS_PER_IP_PER_HOUR, rl.HOUR)
+    if wait is None:
+        rl.record(db, "signup-ip", key)
+    return wait
 
 
 def _too_many(detail: str, retry_after: int) -> JSONResponse:
@@ -91,7 +105,7 @@ async def signup_start(
     email = ec.normalise_email(body.email)
 
     ip = _client_ip(request)
-    wait = ec.ip_limit_retry_after(ip)
+    wait = _ip_allows_a_call(db, request)
     if wait is None:
         wait = ec.email_limit_retry_after(db, email)
     if wait is not None:
@@ -100,11 +114,14 @@ async def signup_start(
     ec.delete_old_codes(db)
 
     existing = db.exec(select(Doctor).where(Doctor.email == email)).first() is not None
+    # Only approved addresses may create a doctor account (DOCTOR_ALLOWED_EMAILS). Everyone else gets the same
+    # answer as everyone else, but no email: a challenge that can never succeed, like an existing account's.
+    approved = doctor_signup_allowed(email)
     # Hash the password in both cases so the two answers take about the same time.
     password_hash = hash_password(body.password)
     if not name.lower().startswith("dr"):
         name = f"Dr. {name}"
-    payload = {} if existing else {
+    payload = {} if (existing or not approved) else {
         "name": name,
         "specialty": body.specialty.strip() or "General Physician",
         "clinic": body.clinic.strip(),
@@ -121,7 +138,7 @@ async def signup_start(
         email=email,
         code_hash=ec.hash_code(challenge_id, code),
         payload_json=json.dumps(payload),
-        existing_account=existing,
+        existing_account=existing or not approved,
         attempts=0,
         send_count=1,
         last_sent_at=sent_at,
@@ -131,12 +148,13 @@ async def signup_start(
     )
     db.add(row)
     db.commit()
-    try:
-        await ec.send_code_email(email, code, existing)
-    except ec.EmailSendError:
-        db.delete(row)
-        db.commit()
-        return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
+    if existing or approved:
+        try:
+            await ec.send_code_email(email, code, existing)
+        except ec.EmailSendError:
+            db.delete(row)
+            db.commit()
+            return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
 
     # The same answer whether or not the address already has an account.
     return SignupStartResponse(
@@ -164,7 +182,9 @@ def signup_verify(body: SignupVerifyRequest, db: DbSession = Depends(get_session
         db.commit()
         return _problem(400, WRONG_CODE, attempts_left=max(0, ec.MAX_WRONG_GUESSES - row.attempts))
 
-    # Right code: use it up and create the doctor in one transaction.
+    # Right code: use it up and create the doctor in one transaction. (Checked again here in case the list changed.)
+    if not doctor_signup_allowed(row.email):
+        return _problem(400, WRONG_CODE)
     taken = _problem(409, "This email already has an account. Sign in instead.")
     if db.exec(select(Doctor).where(Doctor.email == row.email)).first():
         row.consumed_at = ec.now()
@@ -201,7 +221,7 @@ async def signup_resend(
     if not row or row.purpose != PURPOSE or row.consumed_at is not None:
         return _problem(400, "That sign-up was not found. Start again.")
 
-    wait = ec.ip_limit_retry_after(_client_ip(request))
+    wait = _ip_allows_a_call(db, request)
     if wait is not None:
         return _too_many("Too many codes requested. Try again later.", wait)
 
@@ -216,10 +236,14 @@ async def signup_resend(
         return _too_many("Too many codes for this email. Try again later.", wait)
 
     code = ec.make_code()
-    try:
-        await ec.send_code_email(row.email, code, row.existing_account)
-    except ec.EmailSendError:
-        return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
+    # An "existing account" challenge is either a real doctor (email them the sign-in note) or an address that is not
+    # approved (email nobody). The answer to the caller is the same either way.
+    sends_email = not row.existing_account or db.exec(select(Doctor).where(Doctor.email == row.email)).first() is not None
+    if sends_email:
+        try:
+            await ec.send_code_email(row.email, code, row.existing_account)
+        except ec.EmailSendError:
+            return _problem(502, "We couldn't send the email. Check the address and try again in a minute.")
     sent_at = ec.now()
     row.code_hash = ec.hash_code(row.id, code)
     row.attempts = 0
@@ -231,14 +255,41 @@ async def signup_resend(
     return SignupResendResponse(expires_in=int(ec.CODE_LIFETIME.total_seconds()), resend_in=ec.RESEND_AFTER)
 
 
+# Wrong sign-ins are counted three ways over 15 minutes. The first stops guessing one account from one place without
+# locking the real doctor out from theirs; the second stops one place trying many accounts; the third is a
+# high ceiling for a guess spread across many places.
+LOGIN_WINDOW = timedelta(minutes=15)
+
+
+@lru_cache
+def _unknown_account_hash() -> str:
+    """A real password hash that nobody's password matches, checked when the address is not an account."""
+    return hash_password(secrets.token_urlsafe(16))
+LOGIN_LIMITS = (("login-pair", 10), ("login-ip", 30), ("login-email", 50))
+
+
+def _login_keys(email: str, ip: str) -> dict[str, str]:
+    return {"login-pair": rl.hashed(email, ip), "login-ip": rl.hashed(ip), "login-email": rl.hashed(email)}
+
+
 @router.post("/auth/doctor/login", response_model=AuthResponse)
-def login(body: DoctorLoginRequest, db: DbSession = Depends(get_session)) -> AuthResponse:
+def login(body: DoctorLoginRequest, request: Request, db: DbSession = Depends(get_session)) -> AuthResponse | JSONResponse:
     email = body.email.strip().lower()
+    keys = _login_keys(email, rl.client_ip(request))
+    waits = [w for bucket, limit in LOGIN_LIMITS if (w := rl.retry_after(db, bucket, keys[bucket], limit, LOGIN_WINDOW))]
+    if waits:
+        wait = max(waits)
+        return _too_many(f"Too many wrong sign-in attempts. Try again in {max(1, round(wait / 60))} minutes.", wait)
     if email == DEMO_DOCTOR_EMAIL and get_settings().demo_doctor:
         ensure_demo_doctor(db)
     doctor = db.exec(select(Doctor).where(Doctor.email == email)).first()
-    if not doctor or not verify_password(body.password, doctor.password_hash):
+    # An unknown address must take as long as a known one, or the time it takes to answer says which accounts exist.
+    password_ok = verify_password(body.password, doctor.password_hash if doctor else _unknown_account_hash())
+    if not doctor or not password_ok:
+        for bucket, _limit in LOGIN_LIMITS:
+            rl.record(db, bucket, keys[bucket])
         raise HTTPException(status_code=401, detail="Email or password is wrong.")
+    rl.clear(db, "login-pair", keys["login-pair"])  # a right password wipes this doctor's own count
     return AuthResponse(token=issue_token(db, doctor), doctor=doctor_out(doctor))
 
 
@@ -265,7 +316,7 @@ def logout(
 ) -> HealthResponse:
     if authorization:
         token = authorization.partition(" ")[2].strip()
-        row = db.get(AuthToken, token)
+        row = db.get(AuthToken, hash_token(token))
         if row:
             db.delete(row)
             db.commit()

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -25,6 +26,33 @@ def _test_engine():
     return create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 
 
+class VisitAwareClient(TestClient):
+    """A TestClient that behaves like the kiosk: it remembers the secret each new visit is given and sends it
+    with every later call for that visit, and it fetches a signed link before downloading a prescription PDF.
+    Pass your own `X-Visit-Token` header (even an empty one) to test what happens without it."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.visit_tokens: dict[int, str] = {}
+
+    def request(self, method, url, **kwargs):  # type: ignore[override]
+        path = str(url).split("?")[0]
+        headers = dict(kwargs.get("headers") or {})
+        match = re.match(r"^/api/sessions/(\d+)(/.*)?$", path)
+        if match:
+            sid = int(match.group(1))
+            if method.upper() == "GET" and path.endswith("/prescription.pdf") and "sig=" not in str(url):
+                link = self.request("POST", f"/api/sessions/{sid}/prescription-link", headers=kwargs.get("headers"))
+                return link if link.status_code != 200 else self.request("GET", link.json()["url"])
+            if "X-Visit-Token" not in headers and sid in self.visit_tokens:
+                headers["X-Visit-Token"] = self.visit_tokens[sid]
+        kwargs["headers"] = headers or None
+        response = super().request(method, url, **kwargs)
+        if method.upper() == "POST" and path == "/api/sessions" and response.status_code == 201:
+            self.visit_tokens[response.json()["id"]] = response.json()["visit_token"]
+        return response
+
+
 @pytest.fixture()
 def client() -> TestClient:
     engine = _test_engine()
@@ -35,7 +63,7 @@ def client() -> TestClient:
             yield session
 
     app.dependency_overrides[get_session] = _override_session
-    with TestClient(app) as tc:
+    with VisitAwareClient(app) as tc:
         yield tc
     app.dependency_overrides.clear()
 
@@ -53,7 +81,8 @@ def test_health_and_config_without_a_key(client: TestClient) -> None:
 
 
 def test_speech_endpoints_return_501_without_a_key(client: TestClient) -> None:
-    for resp in (client.post("/api/stt"), client.post("/api/tts")):
+    doctor = _doctor_headers(client)
+    for resp in (client.post("/api/stt", headers=doctor), client.post("/api/tts", headers=doctor)):
         assert resp.status_code == 501
         assert resp.json()["detail"] == "Voice needs a Sarvam key. You can type instead."
 
@@ -248,3 +277,16 @@ def test_health_reports_a_database_that_does_not_answer(client: TestClient) -> N
     assert r.status_code == 200
     assert r.json() == {"ok": False, "database": "error"}  # no host, no message, nothing to leak
     assert "secret-host" not in r.text and "hunter2" not in r.text
+
+
+def test_pages_are_revalidated_but_real_files_are_not_forced(client: TestClient) -> None:
+    from app.main import _DIST
+
+    if not (_DIST / "index.html").exists():
+        pytest.skip("web/dist is not built")
+    home = client.get("/")
+    missing = client.get("/founders/not-added-yet.jpg")  # not a file: the site answers with the app page
+    assert home.headers["content-type"].startswith("text/html") and home.headers["cache-control"] == "no-cache"
+    assert missing.headers["content-type"].startswith("text/html") and missing.headers["cache-control"] == "no-cache"
+    asset = next((_DIST / "assets").glob("*.css"))
+    assert "cache-control" not in client.get(f"/assets/{asset.name}").headers  # a real file is left alone

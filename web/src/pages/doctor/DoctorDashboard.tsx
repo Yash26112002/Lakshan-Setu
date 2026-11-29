@@ -7,7 +7,7 @@ import { StatusPill, demographics } from "@/components/doctor/StatusPill";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import type { DoctorStats, QueueEntry } from "@/lib/types";
-import { useDoctor } from "@/lib/useDoctor";
+import { useDemoEnabled, useDoctor } from "@/lib/useDoctor";
 import { cn } from "@/lib/utils";
 import { htmlLangFor } from "@/i18n";
 
@@ -72,6 +72,7 @@ function QueueRow({ e }: { e: QueueEntry }) {
 }
 
 export default function DoctorDashboard() {
+  const demoOn = useDemoEnabled() === true;
   const { doctor } = useDoctor();
   const { data: queue = [], isLoading } = useQuery<QueueEntry[]>({
     queryKey: ["queue"],
@@ -127,7 +128,7 @@ export default function DoctorDashboard() {
                     Open patient kiosk <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
-                {window.self === window.top && (
+                {window.self === window.top && demoOn && (
                   <Button asChild variant="ghost">
                     <Link to="/demo">Open split-screen demo</Link>
                   </Button>

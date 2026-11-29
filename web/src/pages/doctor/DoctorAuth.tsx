@@ -7,7 +7,7 @@ import { ApiError, api } from "@/lib/api";
 import { getDoctorToken, setDoctorToken } from "@/lib/auth";
 import type { AuthResponse } from "@/lib/types";
 import { useConfig } from "@/lib/useConfig";
-import { signInAsDemo, signInWith } from "@/lib/useDoctor";
+import { signInAsDemo, signInWith, useDemoEnabled } from "@/lib/useDoctor";
 import { cn } from "@/lib/utils";
 
 const SPECIALTIES = [
@@ -146,7 +146,8 @@ function CodeStep({
   return (
     <div>
       <p className="mt-2 text-[17px] text-ink-muted">
-        We sent a 6-digit code to <span className="font-semibold text-ink">{challenge.masked}</span>. It expires in 10 minutes.
+        If <span className="font-semibold text-ink">{challenge.masked}</span> is approved for doctor accounts, we sent it a
+        6-digit code. It expires in 10 minutes.
       </p>
       {emailNote && (
         <p className="mt-3 rounded-xl bg-marigold-soft px-4 py-3 text-[15px] text-ink">
@@ -220,7 +221,9 @@ function CodeStep({
         <button type="button" onClick={onBack} className="font-semibold text-stamp hover:underline">
           Use a different email
         </button>
-        <p className="text-ink-faint">Can't find it? Check your spam folder.</p>
+        <p className="text-ink-faint">
+          Can't find it? Check your spam folder. If it still does not come, ask your administrator to approve this address.
+        </p>
       </div>
     </div>
   );
@@ -235,6 +238,7 @@ export default function DoctorAuth() {
   const [error, setError] = useState<string | null>(null);
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const { data: config } = useConfig();
+  const demoOn = useDemoEnabled() === true;
   const emailNote = !!config && !config.email && config.dev_email_log;
   const [form, setForm] = useState({
     name: "",
@@ -353,24 +357,29 @@ export default function DoctorAuth() {
                 </button>
               </p>
 
-              <button
-                type="button"
-                onClick={() => void demo()}
-                disabled={busy !== null}
-                className="mt-7 flex w-full items-center gap-4 rounded-2xl border-2 border-dashed border-marigold bg-marigold-soft px-5 py-4 text-left transition-colors hover:bg-marigold-soft/70 disabled:opacity-60"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-marigold text-ink">
-                  {busy === "demo" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Stethoscope className="h-5 w-5" />}
-                </span>
-                <span>
-                  <span className="block text-[17px] font-bold text-ink">Try it with the demo doctor</span>
-                  <span className="block text-[15px] text-ink-muted">One click, no sign-up. For judges and quick tests.</span>
-                </span>
-              </button>
+              {/* Only offered where the demo doctor is switched on (never in production). */}
+              {demoOn && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void demo()}
+                    disabled={busy !== null}
+                    className="mt-7 flex w-full items-center gap-4 rounded-2xl border-2 border-dashed border-marigold bg-marigold-soft px-5 py-4 text-left transition-colors hover:bg-marigold-soft/70 disabled:opacity-60"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-marigold text-ink">
+                      {busy === "demo" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Stethoscope className="h-5 w-5" />}
+                    </span>
+                    <span>
+                      <span className="block text-[17px] font-bold text-ink">Try it with the demo doctor</span>
+                      <span className="block text-[15px] text-ink-muted">One click, no sign-up. For judges and quick tests.</span>
+                    </span>
+                  </button>
 
-              <div className="my-7 flex items-center gap-4 text-[14px] text-ink-faint">
-                <span className="h-px flex-1 bg-line" /> or use your own account <span className="h-px flex-1 bg-line" />
-              </div>
+                  <div className="my-7 flex items-center gap-4 text-[14px] text-ink-faint">
+                    <span className="h-px flex-1 bg-line" /> or use your own account <span className="h-px flex-1 bg-line" />
+                  </div>
+                </>
+              )}
 
               <form onSubmit={submit} className="flex flex-col gap-4">
                 {mode === "signup" && (
@@ -422,7 +431,12 @@ export default function DoctorAuth() {
                   </>
                 )}
 
-                {mode === "signup" && emailNote && (
+                {mode === "signup" && (
+              <p className="text-[14px] text-ink-muted">
+                Doctor accounts are for approved email addresses only. We email a code to confirm it is yours.
+              </p>
+            )}
+            {mode === "signup" && emailNote && (
                   <p className="rounded-xl bg-marigold-soft px-4 py-3 text-[15px] text-ink">
                     Email is not set up on this server. Codes appear in the server log.
                   </p>

@@ -41,9 +41,11 @@ class Doctor(SQLModel, table=True):
 class AuthToken(SQLModel, table=True):
     __tablename__ = "auth_tokens"
 
+    # The SHA-256 of the token the doctor holds (never the token itself), so a copy of this table signs nobody in.
     token: str = Field(primary_key=True)
     doctor_id: int = Field(foreign_key="doctors.id", index=True)
     created_at: datetime = Field(default_factory=_utcnow)
+    expires_at: Optional[datetime] = None  # empty only on rows from older builds, which are removed at startup
 
 
 class Session(SQLModel, table=True):
@@ -62,6 +64,9 @@ class Session(SQLModel, table=True):
     doctor_id: Optional[int] = Field(default=None, foreign_key="doctors.id")
     submitted_at: Optional[datetime] = None
     closed_at: Optional[datetime] = None
+    # SHA-256 of the secret the kiosk got when the visit was created. Empty on visits made before this existed:
+    # nobody can reach those from the patient side (the doctor still can).
+    visit_token_hash: str = ""
 
 
 class Utterance(SQLModel, table=True):
@@ -157,3 +162,17 @@ class EmailCode(SQLModel, table=True):
     consumed_at: Optional[datetime] = None
     ip: str = Field(default="", sa_column=Column(String(45), nullable=False))
     created_at: datetime
+
+
+class RateEvent(SQLModel, table=True):
+    """One thing that counts against a limit: a failed sign-in, a new visit, a speech call. Rows are removed after
+    a day. `key` is a short hash (of an address, an IP or a visit), never the address or IP itself."""
+
+    __tablename__ = "rate_events"
+    __table_args__ = (Index("ix_rate_events_bucket_key_created", "bucket", "key", "created_at"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    bucket: str = Field(sa_column=Column(String(24), nullable=False))
+    key: str = Field(sa_column=Column(String(64), nullable=False))
+    created_at: datetime = Field(index=True)
+

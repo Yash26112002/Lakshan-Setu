@@ -1,3 +1,4 @@
+import { authHeaders } from "@/lib/api";
 // Text-to-speech through /api/tts (Sarvam). Without a key, or if the call fails,
 // nothing is spoken and the text simply stays on screen.
 import type { PatientLang } from "@/lib/types";
@@ -19,7 +20,7 @@ export async function speak(text: string, lang: PatientLang): Promise<boolean> {
   try {
     res = await fetch("/api/tts", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify({ text, lang }),
     });
   } catch {

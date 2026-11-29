@@ -153,7 +153,8 @@ It writes `data/source/<lang>_review.csv` (a reader fixes `final_<lang>` and tic
 ## Accuracy
 
 ```bash
-python server/scripts/run_eval.py     # writes var/eval.json; also runs in pytest
+python server/scripts/run_eval.py     # writes var/eval.json (not pushed); also runs in pytest
+python server/scripts/run_eval.py --publish   # also writes data/eval/eval_report.json: commit it, so /eval works on a new deployment
 ```
 
 Then open **[http://localhost:8000/eval](http://localhost:8000/eval)** for the four languages side by side. The first number is **false symptoms per 100 everyday sentences** (`everyday_*.jsonl`, must be 0). Then: complaints wrapped in filler words (`filler_*.jsonl`), recall on hand-written first-person sentences (`data/eval/{hi,hr,pa}_speech.jsonl`), recall on the spreadsheet rows, sentences with no symptom that must match nothing (`negatives.jsonl`), and the first 30 Haryanvi sentences against plain machine translation. `pytest` fails if recall drops below the thresholds in `server/tests/test_eval.py`.
@@ -179,6 +180,13 @@ cp .env.example .env
 | `SARVAM_TTS_SPEAKER` | `shubh` | Sarvam TTS voice — `shubh` (male) or `ishita` (female) |
 | `DEMO_DOCTOR` | `1` | Creates the demo doctor account. Set `0` for a real deployment |
 | `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | Database. Empty means the default. Docker Compose builds it for its PostgreSQL service from `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`. Any `postgresql+psycopg://user:password@host:5432/name?sslmode=require` works (`postgres://` and `postgresql://` are accepted too). Older databases are upgraded on start |
+| `DOCTOR_ALLOWED_EMAILS` | empty | Who may create a doctor account: full addresses and whole domains, comma-separated (`hospital.com, me@gmail.com`). Empty means open in development and closed in production |
+| `CLIENT_IP_HEADER` | empty | Header holding the visitor's real address, for hosts that set it trustworthily (Vercel: `x-forwarded-for`). Only when every request passes through that host |
+| `MAX_AUDIO_MB` | `5` | Largest voice recording (use `4` on Vercel, whose request limit is 4.5 MB) |
+| `DB_POOL_SIZE`, `DB_MAX_OVERFLOW` | `3`, `2` | Database connections per app instance (serverless: `1`, `0`) |
+| `SKIP_DB_INIT` | off | Skip table set-up at startup; run `python scripts/init_db.py` once per deploy instead |
+| `MAX_NEW_VISITS_PER_HOUR` | `120` | Visits one address may start per hour (a clinic's kiosks usually share one address) |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Behind a reverse proxy: the proxy's address, so rate limits count the visitor (never `*`) |
 | `APP_ENV` | `development` | `production` on the live server: `SECRET_KEY` becomes required and sign-up refuses to run without working email |
 | `SECRET_KEY` | _(made once, saved in `var/secret_key`)_ | Signs the sign-up codes. Required in production: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURITY`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | empty (port 587, `starttls`) | Email for the doctor sign-up code. With `SMTP_HOST` empty, codes are printed in the server log (development only) |
@@ -230,6 +238,7 @@ Creates four patients waiting for the doctor (one Hindi, one Haryanvi, one Punja
 ### Clear test data, close a visit, change database
 
 - **Close a visit without a prescription:** on a patient's screen the doctor presses **Close visit** (twice, to confirm). The visit leaves the queue and the patient sees that the doctor has seen their message.
+- **Security:** what was found and fixed, and what to set before going live, is in `docs/SECURITY_AUDIT.md`.
 - **Clear all test visits:** `python server/scripts/clear_test_data.py` shows what would go; add `--yes` to delete. Doctor accounts stay. With SQLite it copies the database file first; in Docker use `docker compose exec app python scripts/clear_test_data.py --yes`.
 - **Move from SQLite to the Docker PostgreSQL:** the Postgres database starts empty. To keep your doctor account: `docker compose exec app python scripts/import_doctors_from_sqlite.py var/db.sqlite3` (the `./var` folder is mounted into the container).
 - **Run the tests on PostgreSQL** instead of in-memory SQLite: start a throwaway database, then `TEST_DATABASE_URL=<url> DATABASE_URL=<same url> pytest` (it drops and recreates the tables, so never point it at real data).
@@ -240,7 +249,7 @@ Creates four patients waiting for the doctor (one Hindi, one Haryanvi, one Punja
 
 Everything editable lives in **`web/src/content/site.ts`**:
 
-- `founders`: names, roles, two-line backgrounds, LinkedIn/GitHub links. Put photos in `web/public/founders/` (square JPG/PNG, at least 600 px) and set `photo` to e.g. `/founders/yash.jpg`. Initials show until a photo exists.
+- `founders`: names, roles, two-line backgrounds, LinkedIn/GitHub links. Put photos in `web/public/founders/` (square JPG/PNG, at least 600 px) and set `photo` to e.g. `/founders/yash-sangwan.jpg`. Use a new file name when you replace a photo, so browsers do not show an old copy. Initials show until a photo exists.
 - `demoYoutubeId`: after uploading the video, paste the id (the part after `v=`). The homepage embeds it.
 - `repoUrl`: your public GitHub link for the footer.
 - `heroExamples` and `stories`: the examples on the homepage, built from the lexicon.

@@ -1,7 +1,10 @@
-"""GET /api/eval — returns the contents of var/eval.json.
+"""GET /api/eval: the accuracy report shown on the /eval page.
 
-Run server/scripts/run_eval.py first to generate the file.
-Returns 404 with a helpful message until the script has been run.
+Two places are tried, in this order:
+  1. var/eval.json         a fresh run on this machine (python server/scripts/run_eval.py); never pushed or shipped
+  2. data/eval/eval_report.json   the copy that is committed and shipped, so a new deployment has a report too
+                           (refresh it with: python server/scripts/run_eval.py --publish)
+Returns 404 only if neither exists.
 """
 from __future__ import annotations
 
@@ -20,17 +23,20 @@ _CANDIDATE_VAR_DIRS = [
 ]
 _VAR_DIR = next((p for p in _CANDIDATE_VAR_DIRS if p.exists()), _CANDIDATE_VAR_DIRS[0])
 _EVAL_FILE = _VAR_DIR / "eval.json"
+# data/ sits next to app/ in Docker (/app/data) and at the repo root locally.
+_CANDIDATE_DATA_DIRS = [Path(__file__).parents[2] / "data", Path(__file__).parents[3] / "data"]
+_DATA_DIR = next((p for p in _CANDIDATE_DATA_DIRS if p.exists()), _CANDIDATE_DATA_DIRS[0])
+_PUBLISHED_FILE = _DATA_DIR / "eval" / "eval_report.json"
+# In the order they are tried (a list so tests can point it elsewhere).
+_REPORT_FILES = [_EVAL_FILE, _PUBLISHED_FILE]
 
 
 @router.get("/eval")
 def get_eval() -> JSONResponse:
-    if not _EVAL_FILE.exists():
+    report = next((p for p in _REPORT_FILES if p.exists()), None)
+    if report is None:
         raise HTTPException(
             status_code=404,
-            detail=(
-                "Evaluation results not found. "
-                "Run: python server/scripts/run_eval.py"
-            ),
+            detail="Evaluation results not found. Run: python server/scripts/run_eval.py --publish",
         )
-    data = json.loads(_EVAL_FILE.read_text(encoding="utf-8"))
-    return JSONResponse(content=data)
+    return JSONResponse(content=json.loads(report.read_text(encoding="utf-8")))

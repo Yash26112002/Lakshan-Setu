@@ -1,5 +1,5 @@
 // Typed fetch helpers for every API endpoint. Mirrors server/app/schemas.py.
-import { getDoctorToken } from "./auth";
+import { getDoctorToken, getStoredVisit } from "./auth";
 
 const BASE = "/api";
 
@@ -14,11 +14,30 @@ export class ApiError extends Error {
   }
 }
 
+/** Who is calling, as headers: the signed-in doctor, and the patient's own visit. For fetch calls that do not go
+ *  through `api` (speech). The server decides what each one may do. */
+export function authHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {};
+  const doctor = getDoctorToken();
+  if (doctor) headers.Authorization = `Bearer ${doctor}`;
+  const visit = getStoredVisit();
+  if (visit) {
+    headers["X-Visit-Id"] = String(visit.id);
+    headers["X-Visit-Token"] = visit.token;
+  }
+  return headers;
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getDoctorToken();
   if (token) headers.Authorization = `Bearer ${token}`;
+  if (path.startsWith("/sessions/")) {
+    // Patient-side calls carry the visit's secret (the number in the address is not enough).
+    const visit = getStoredVisit();
+    if (visit) headers["X-Visit-Token"] = visit.token;
+  }
 
   const res = await fetch(`${BASE}${path}`, {
     method,
