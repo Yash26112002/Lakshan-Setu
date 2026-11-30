@@ -1,16 +1,23 @@
 import { useState } from "react";
-import { MessageSquarePlus, Stethoscope } from "lucide-react";
+import { Check, Loader2, MessageSquarePlus, Stethoscope } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { VoiceAnswer } from "@/components/patient/VoiceAnswer";
+import { Button } from "@/components/ui/button";
 import { En, useEn, useLanguage, useT } from "@/i18n";
 import { api } from "@/lib/api";
-import type { PatientState, TurnResult } from "@/lib/types";
+import type { FinishResponse, PatientState } from "@/lib/types";
+
+/** Something the patient added. It stays on the kiosk until they press "send to doctor". */
+type KeptLine = { text: string; source: string; english_gist?: string };
 
 export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefresh: () => void }) {
   const t = useT();
   const en = useEn();
   const { htmlLang } = useLanguage();
   const [adding, setAdding] = useState(false);
+  const [kept, setKept] = useState<KeptLine[]>([]);
+  const [sending, setSending] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
   const reading = state.status === "in_consult";
 
@@ -25,11 +32,23 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
       ? en.waiting.ahead(state.queue_ahead)
       : en.waiting.next;
 
-  const addMore = async (text: string, source: string) => {
-    await api.post<TurnResult>(`/sessions/${state.id}/utterances`, { text, source });
-    setSent((s) => [...s, text]);
-    setAdding(false);
-    onRefresh();
+  const keep = (text: string, source: string, englishGist?: string) =>
+    setKept((k) => [...k, { text, source, english_gist: englishGist }]);
+
+  const sendToDoctor = async () => {
+    setSending(true);
+    setSendFailed(false);
+    try {
+      await api.post<FinishResponse>(`/sessions/${state.id}/finish`, { lines: kept });
+      setSent((s) => [...s, ...kept.map((l) => l.text)]);
+      setKept([]);
+      setAdding(false);
+      onRefresh();
+    } catch {
+      setSendFailed(true); // what they said is still here: pressing the button again sends it
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -99,12 +118,37 @@ export function WaitingStage({ state, onRefresh }: { state: PatientState; onRefr
 
       <section className="rounded-[22px] border border-line bg-paper px-6 py-5">
         {adding ? (
-          <VoiceAnswer
-            autoStart
-            label={t.waiting.addMorePrompt}
-            labelEn={en.waiting.addMorePrompt}
-            onSubmit={(text, source) => void addMore(text, source)}
-          />
+          <div className="flex flex-col gap-5">
+            <VoiceAnswer
+              autoStart
+              disabled={sending}
+              label={t.waiting.addMorePrompt}
+              labelEn={en.waiting.addMorePrompt}
+              onSubmit={keep}
+            />
+            {kept.length > 0 && (
+              <div className="flex flex-col gap-3 border-t border-line pt-4">
+                <ul lang={htmlLang} className="flex flex-col gap-1.5 text-[22px] leading-snug text-ink">
+                  {kept.map((l, i) => (
+                    <li key={i}>{l.text}</li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p lang={htmlLang} className="text-[16px] font-semibold text-marigold-deep">
+                    {sendFailed ? t.record.sendError : t.record.notSentYet}
+                    <En className="font-normal">{sendFailed ? en.record.sendError : en.record.notSentYet}</En>
+                  </p>
+                  <Button type="button" variant="done" size="xl" disabled={sending} onClick={() => void sendToDoctor()}>
+                    {sending ? <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" /> : <Check className="h-6 w-6" aria-hidden="true" />}
+                    <span className="flex flex-col items-start leading-tight">
+                      <span lang={htmlLang}>{t.record.sendToDoctor}</span>
+                      <En size="sm" onDark className="mt-0.5">{en.record.sendToDoctor}</En>
+                    </span>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         ) : (
           <button
             type="button"

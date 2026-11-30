@@ -59,7 +59,8 @@ export const en: Strings = {
     replay: "Listen again",
     typeToggleAria: "Type instead",
     sendToDoctor: "Send to the doctor",
-    sendHint: "This button works after you say something. Saying “that's all” also sends it.",
+    sendHint: "This button works after you say something. What you say reaches the doctor only when you press it.",
+    notSentYet: "Not sent yet. Press the green button to send it to the doctor.",
   },
   waiting: {
     reading: "The doctor is reading what you said",
@@ -82,6 +83,9 @@ export const en: Strings = {
     answerLabel: "Tap the microphone and say your answer",
     chooseAnswer: "Choose an answer",
     orSpeak: "Or tap the microphone and say your answer",
+    yourAnswer: "Your answer",
+    clear: "Clear",
+    pressSend: "Press the green button to send your answer.",
   },
   done: {
     thanks: (name: string): string =>

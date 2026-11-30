@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
+from typing import Optional
 
+from anyio import from_thread
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session as DbSession, func, select
@@ -15,12 +17,13 @@ from ..languages import sarvam_code
 from ..models import Doctor, DoctorQuestion, Session as PatientSession
 from ..pdf import build_prescription_pdf
 from ..pipeline.consult import option_label, resolve_answer
-from ..pipeline.run import mark_submitted, process_utterance, reply_text
+from ..pipeline.run import mark_submitted, preview_utterance, process_utterance, reply_text
 from ..providers.translate import translate
 from ..schemas import (
     AnswerQuestionRequest,
     CreateSessionRequest,
     CreateSessionResponse,
+    FinishRequest,
     FinishResponse,
     PatientState,
     PrescriptionLink,
@@ -102,14 +105,37 @@ async def add_utterance(
     )
 
 
+@router.post("/sessions/{session_id}/utterances/preview", response_model=TurnResult)
+def preview_line(body: UtteranceRequest, ps: PatientSession = Depends(patient_visit)) -> TurnResult:
+    """What the kiosk shows while the patient is still speaking: the symptoms to highlight, the medicine notice and a
+    short spoken reply. Nothing is saved, so the doctor sees nothing yet: the kiosk keeps the lines and sends them
+    with /finish when the patient presses "send to doctor"."""
+    return preview_utterance(body.text.strip(), ps.language)
+
+
 @router.post("/sessions/{session_id}/finish", response_model=FinishResponse)
 def finish_session(
+    body: Optional[FinishRequest] = None,
     ps: PatientSession = Depends(patient_visit),
     db: DbSession = Depends(get_session),
 ) -> FinishResponse:
-    """Patient pressed "send to doctor"."""
-    mark_submitted(db, ps)
-    return FinishResponse(token_no=ps.token_no, say=reply_text(ps.language, "finish"))
+    """Patient pressed "send to doctor". The lines the kiosk kept since the last send reach the doctor now, all
+    together, and a new visit joins the queue. The kiosk also uses it while waiting, to send what the patient adds."""
+    lines = [line for line in (body.lines if body else []) if line.text.strip()]
+    language, in_consult = ps.language, ps.status != "intake"
+    gists = [line.english_gist for line in lines]
+    if not all(gists):  # typed lines (spoken ones bring their English from speech-to-text)
+        db.commit()  # done reading: hand the database connection back while Sarvam translates
+        gists = [
+            gist or from_thread.run(translate, line.text.strip(), sarvam_code(language), "en-IN")
+            for gist, line in zip(gists, lines)
+        ]
+    for line, gist in zip(lines, gists):
+        process_utterance(
+            db, ps, line.text.strip(), source=line.source, english_gist=gist, in_consult=in_consult, commit=False
+        )
+    mark_submitted(db, ps)  # one commit: every line, its symptoms and the visit joining the queue, or none of it
+    return FinishResponse(token_no=ps.token_no, say=reply_text(language, "finish"))
 
 
 @router.post("/sessions/{session_id}/questions/{question_id}/answer", response_model=PatientState)

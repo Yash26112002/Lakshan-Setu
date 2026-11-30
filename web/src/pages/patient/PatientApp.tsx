@@ -162,7 +162,8 @@ function PatientScreens({
         )}
         {stage === "waiting" && state && <WaitingStage state={state} onRefresh={refresh} />}
         {stage === "question" && state?.question && (
-          <QuestionStage state={state} question={state.question} speaker={speaker} onAnswered={refresh} />
+          // Keyed by question: each new question starts with an empty answer.
+          <QuestionStage key={state.question.id} state={state} question={state.question} speaker={speaker} onAnswered={refresh} />
         )}
         {stage === "done" && state?.prescription && (
           <DoneStage state={state} prescription={state.prescription} speaker={speaker} onNewPatient={reset} />

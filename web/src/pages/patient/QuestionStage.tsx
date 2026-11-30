@@ -4,6 +4,7 @@ import {
   Calendar,
   Check,
   Droplets,
+  Eraser,
   HeartPulse,
   Loader2,
   RotateCw,
@@ -78,7 +79,20 @@ export function QuestionStage({
     })();
   }, [question.id, text, spokenLang, speaker, t]);
 
-  // One answer per question: a tap must not race a spoken answer that is still being transcribed.
+  // The answer stays on the kiosk until the patient presses "send to doctor": a tapped option, or what they said or
+  // typed (several pieces add up). The two replace each other, so only one kind of answer is ever sent.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ text: string; source: "sarvam" | "typed" } | null>(null);
+  const ready = chosen !== null || !!draft?.text.trim();
+  // Said once per question, the first time there is an answer to send: the patient may not read the screen.
+  const cued = useRef(false);
+  const cueSend = () => {
+    if (cued.current) return;
+    cued.current = true;
+    void speaker.say(t.question.pressSend);
+  };
+
+  // One answer per question: a second press must not send it twice.
   const answeredFor = useRef<number | null>(null);
   const send = useCallback(
     async (body: { text: string; source: string } | { code: string }) => {
@@ -147,12 +161,21 @@ export function QuestionStage({
                 >
                   {options.map((o) => {
                     const Icon = OPTION_ICONS[o.icon];
+                    const on = chosen === o.code;
                     return (
                       <button
                         key={o.code}
                         type="button"
-                        onClick={() => void send({ code: o.code })}
-                        className="flex min-h-[88px] items-center justify-center gap-3 rounded-2xl border-2 border-line bg-paper px-5 py-4 text-[28px] font-semibold text-ink transition-colors hover:border-stamp/40 hover:bg-stamp-soft/40 active:border-stamp active:bg-stamp-soft"
+                        aria-pressed={on}
+                        onClick={() => {
+                          setChosen(on ? null : o.code);
+                          setDraft(null);
+                          cueSend();
+                        }}
+                        className={cn(
+                          "flex min-h-[88px] items-center justify-center gap-3 rounded-2xl border-2 px-5 py-4 text-[28px] font-semibold text-ink transition-colors",
+                          on ? "border-stamp bg-stamp-soft" : "border-line bg-paper hover:border-stamp/40 hover:bg-stamp-soft/40"
+                        )}
                       >
                         {Icon && <Icon className="h-8 w-8 shrink-0 text-stamp" aria-hidden="true" />}
                         <span className="flex flex-col items-start leading-tight">
@@ -170,8 +193,46 @@ export function QuestionStage({
                 autoStart={readyToListen}
                 label={options.length > 0 ? t.question.orSpeak : t.question.answerLabel}
                 labelEn={options.length > 0 ? en.question.orSpeak : en.question.answerLabel}
-                onSubmit={(answer, source) => void send({ text: answer, source })}
+                onSubmit={(answer, source) => {
+                  setChosen(null);
+                  setDraft((d) => ({ text: d?.text ? `${d.text} ${answer}` : answer, source }));
+                  cueSend();
+                }}
               />
+              {draft && (
+                <div className="rounded-2xl border border-line bg-canvas px-5 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <p lang={htmlLang} className="text-[15px] font-semibold text-ink-muted">
+                      {t.question.yourAnswer}
+                      <En size="sm" className="font-normal">{en.question.yourAnswer}</En>
+                    </p>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setDraft(null)}>
+                      <Eraser className="h-4 w-4" aria-hidden="true" />
+                      <span lang={htmlLang}>{t.question.clear}</span>
+                    </Button>
+                  </div>
+                  <p lang={htmlLang} className="mt-1 text-[26px] leading-snug text-ink">{draft.text}</p>
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+                <p lang={htmlLang} className="text-[16px] font-semibold text-marigold-deep">
+                  {ready && t.record.notSentYet}
+                  {ready && <En className="font-normal">{en.record.notSentYet}</En>}
+                </p>
+                <Button
+                  type="button"
+                  variant="done"
+                  size="xl"
+                  disabled={!ready}
+                  onClick={() => void send(chosen ? { code: chosen } : { text: draft?.text.trim() ?? "", source: draft?.source ?? "typed" })}
+                >
+                  <Check className="h-7 w-7 shrink-0" aria-hidden="true" />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span lang={htmlLang}>{t.record.sendToDoctor}</span>
+                    <En size="sm" onDark className="mt-0.5">{en.record.sendToDoctor}</En>
+                  </span>
+                </Button>
+              </div>
             </div>
           )}
           {error && (

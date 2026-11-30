@@ -63,7 +63,8 @@ export const hi = {
     replay: "फिर से सुनें",
     typeToggleAria: "लिखकर बताएँ",
     sendToDoctor: "डॉक्टर को भेजें",
-    sendHint: "कुछ बोलने के बाद यह बटन चालू होगा। बोलकर “बस” कहने से भी भेज दिया जाएगा।",
+    sendHint: "कुछ बोलने के बाद यह बटन चालू होगा। आपकी बात यह बटन दबाने पर ही डॉक्टर तक जाएगी।",
+    notSentYet: "अभी डॉक्टर को नहीं गया। भेजने के लिए हरा बटन दबाइए।",
   },
   waiting: {
     reading: "डॉक्टर साहब आपकी बात पढ़ रहे हैं",
@@ -86,6 +87,9 @@ export const hi = {
     answerLabel: "माइक दबाकर जवाब बोलिए",
     chooseAnswer: "जवाब चुनिए",
     orSpeak: "या माइक दबाकर जवाब बोलिए",
+    yourAnswer: "आपका जवाब",
+    clear: "मिटाएँ",
+    pressSend: "जवाब भेजने के लिए हरा बटन दबाइए।",
   },
   done: {
     thanks: (name: string): string =>
