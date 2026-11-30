@@ -101,7 +101,7 @@ export const site = {
 
   /** After uploading the demo to YouTube, paste the video id here
    *  (the part after "v=" in https://www.youtube.com/watch?v=XXXXXXXXXXX). */
-  demoYoutubeId: "Vlfib0aHM0U",
+  demoYoutubeId: "MWs1Xy77FyY",
 
   /** Public GitHub repo, shown in the footer. Leave empty to hide. */
   repoUrl: "",
