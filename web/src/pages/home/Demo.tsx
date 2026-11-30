@@ -37,6 +37,9 @@ export function Demo() {
               title="Lakshan Setu: a full visit"
               allow="accelerometer; encrypted-media; picture-in-picture"
               allowFullScreen
+              // The site's own policy sends no referrer to other sites; YouTube refuses to play an embed that sends
+              // none (error 153). Only this frame is allowed to tell YouTube which site it is on.
+              referrerPolicy="strict-origin-when-cross-origin"
               loading="lazy"
             />
           ) : poster.src ? (
