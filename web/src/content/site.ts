@@ -119,7 +119,7 @@ export const site = {
       name: "Pradyumn Bagry",
       role: "Application developer",
       bio: "",
-      photo: "/founders/pradyumn.jpg",
+      photo: "/founders/pradyumn-bagry.jpg",
       linkedin: "",
       github: "",
     },

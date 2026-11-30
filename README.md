@@ -31,12 +31,13 @@ cd lakshan-setu
 cp .env.example .env
 ```
 
-1. Put the **Supabase Session pooler** URL in `DATABASE_URL` in `.env` (Supabase > Connect > Session pooler, port 5432). Ask the team for the dev URL privately. `.env` is git-ignored and is never copied into the image: the app reads it when the container starts.
+1. Optional: add a Sarvam key (`SARVAM_API_KEY`) to `.env` to switch voice on. Nothing else is needed: with `.env` as copied, the app uses a SQLite file in `./var`, the demo doctor is on, and patients type until a key is added. `.env` is git-ignored and is never copied into the image: the app reads it when the container starts.
 2. `docker compose up --build`, then open **[http://localhost:8000](http://localhost:8000)**. The first log line from the app says which database it is using (host and name, never the password), and `http://localhost:8000/api/health` shows `"database": "ok"`.
-3. Demo data (dev database only): `docker compose exec app python scripts/seed_demo.py`.
+3. Sign in as the demo doctor with the one-click button (`demo@lakshansetu.in` / `demo1234`). Demo patients (dev database only): `docker compose exec app python scripts/seed_demo.py`.
 
-- **No `.env`, or `DATABASE_URL` empty:** the app still starts, on a SQLite file in `./var`.
-- **A local database instead of Supabase:** `docker compose --profile localdb up --build`, with `DATABASE_URL=postgresql+psycopg://lakshan:<POSTGRES_PASSWORD>@db:5432/lakshan` in `.env`.
+- **Demo doctor:** on unless `DEMO_DOCTOR=0`. A live server sets `APP_ENV=production`, which refuses to start until `DEMO_DOCTOR=0`, so the public demo login can never reach real patients.
+- **The team's Supabase database:** put its Session pooler URL in `DATABASE_URL` (Supabase > Connect > Session pooler, port 5432). Ask the team for it privately.
+- **A local PostgreSQL instead:** `docker compose --profile localdb up --build`, with `DATABASE_URL=postgresql+psycopg://lakshan:<POSTGRES_PASSWORD>@db:5432/lakshan` and `POSTGRES_PASSWORD` in `.env`.
 - **Connections:** each app process keeps at most 5 open (pool of 3, 2 extra). If you run uvicorn with several workers, connections = workers x 5; a free Supabase project allows about 60 in all.
 - **SSL:** for a hosted database `sslmode=require` is added for you. If the app cannot reach the database it logs "Could not connect to the database. Check DATABASE_URL in .env (use the Session pooler string)." and stops.
 
@@ -178,8 +179,8 @@ cp .env.example .env
 | `SARVAM_STT_MODEL` | `saaras:v4` | Sarvam speech-to-text model |
 | `SARVAM_TTS_MODEL` | `bulbul:v3` | Sarvam text-to-speech model |
 | `SARVAM_TTS_SPEAKER` | `shubh` | Sarvam TTS voice — `shubh` (male) or `ishita` (female) |
-| `DEMO_DOCTOR` | `1` | Creates the demo doctor account. Set `0` for a real deployment |
-| `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | Database. Empty means the default. Docker Compose builds it for its PostgreSQL service from `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`. Any `postgresql+psycopg://user:password@host:5432/name?sslmode=require` works (`postgres://` and `postgresql://` are accepted too). Older databases are upgraded on start |
+| `DEMO_DOCTOR` | `1` | Creates the demo doctor account (`demo@lakshansetu.in` / `demo1234`). Set `0` for a real deployment; with `APP_ENV=production` the server refuses to start while it is `1` |
+| `DATABASE_URL` | `sqlite:///./var/db.sqlite3` | Database. Empty means the default. Any `postgresql+psycopg://user:password@host:5432/name?sslmode=require` works (`postgres://` and `postgresql://` are accepted too). For the local PostgreSQL service (`--profile localdb`), see `.env.example`. Older databases are upgraded on start |
 | `DOCTOR_ALLOWED_EMAILS` | empty | Who may create a doctor account: full addresses and whole domains, comma-separated (`hospital.com, me@gmail.com`). Empty means open in development and closed in production |
 | `CLIENT_IP_HEADER` | empty | Header holding the visitor's real address, for hosts that set it trustworthily (Vercel: `x-forwarded-for`). Only when every request passes through that host |
 | `MAX_AUDIO_MB` | `5` | Largest voice recording (use `4` on Vercel, whose request limit is 4.5 MB) |
@@ -188,7 +189,7 @@ cp .env.example .env
 | `MAX_NEW_VISITS_PER_HOUR` | `120` | Visits one address may start per hour (a clinic's kiosks usually share one address) |
 | `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Behind a reverse proxy: the proxy's address, so rate limits count the visitor (never `*`) |
 | `APP_ENV` | `development` | `production` on the live server: `SECRET_KEY` becomes required and sign-up refuses to run without working email |
-| `SECRET_KEY` | _(made once, saved in `var/secret_key`)_ | Signs the sign-up codes. Required in production: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `SECRET_KEY` | _(made once, saved in `var/secret_key`)_ | Signs the sign-up codes and the PDF download links. Required in production: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURITY`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | empty (port 587, `starttls`) | Email for the doctor sign-up code. With `SMTP_HOST` empty, codes are printed in the server log (development only) |
 | `POSTGRES_PASSWORD` | `lakshan` | Password of the Docker PostgreSQL service (not published to your machine; change it on a shared server) |
 
@@ -209,9 +210,10 @@ Haryanvi has no Sarvam language code, so Haryanvi patients are transcribed, spok
 ## Development
 
 ```bash
-# Backend (Python 3.12)
+# Backend (Python 3.12). Without Docker the app does not read .env itself: load it into the shell first.
 cd server
 pip install -e ".[dev]"
+set -a; source ../.env; set +a
 uvicorn app.main:app --reload --port 8000
 
 # Frontend (Node 20+)
